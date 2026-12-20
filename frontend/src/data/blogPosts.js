@@ -66,16 +66,16 @@ Once the A-to-B switch is tested on the exact candidate, we will record the vers
 
 Em 6 de novembro de 2026, registramos uma rodada focada de validação. Este post não liga aqueles resultados a um SHA e logs públicos verificáveis; por isso não os apresentamos como evidência da versão atual.
 
-### O que ainda precisa ser validado
+### Como ler este registro
 
-O candidato de beta ainda precisa passar pelos gates de typecheck, testes do workspace, instalação e distribuição no Windows e pelos testes de continuidade entre modelos. Os resultados serão vinculados a um SHA e ao escopo exato de cada execução.`,
+Este post registra uma revisão pontual de 6 de novembro, sem ligar os resultados a um SHA e recibos públicos. O escopo e o estado do produto mudam entre candidatos; use evidência vinculada à versão para avaliar a prontidão atual.`,
     contentEn: `### A dated record
 
 On November 6, 2026, we recorded a focused validation round. This post does not link those results to a publicly verifiable SHA and logs, so we do not present them as evidence for the current version.
 
-### What still needs validation
+### How to read this record
 
-The beta candidate still needs to pass typechecks, workspace tests, Windows installation and distribution, and model-continuity tests. Results will be tied to a SHA and the exact scope of each run.`,
+This post records a focused review from November 6 without linking its results to a public SHA and receipts. Scope and product status change between candidates; use version-linked evidence to assess current readiness.`,
   },
   {
     id: "aethercore-data-paths",
