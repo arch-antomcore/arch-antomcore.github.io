@@ -149,7 +149,7 @@ const CinematicRuntime = () => {
     [shouldReduceMotion],
   );
 
-  useLayoutEffect(() => applyMotionPreferenceToDocument(), []);
+  useLayoutEffect(() => applyMotionPreferenceToDocument(), [shouldReduceMotion]);
 
   return (
     <ReactLenis key={shouldReduceMotion ? "reduced-motion" : "full-motion"} root options={lenisOptions}>

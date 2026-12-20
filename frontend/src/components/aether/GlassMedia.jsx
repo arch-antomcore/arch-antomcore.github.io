@@ -112,10 +112,10 @@ export const ImageBand = ({ media, kicker, lines, caption, testId = "image-band"
               {lines.map((ln, i) => (
                 <motion.span
                   key={i}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
+                  whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: 0.15 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.15 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                   className={
                     ln.serif
                       ? "aether-font-serif mr-3 inline-block text-4xl italic text-[#0038FF] sm:text-5xl md:text-6xl"
@@ -223,18 +223,18 @@ export const GlassShowcase = () => {
           {/* Statement */}
           <motion.div
             className="py-14 md:py-20"
-            initial="hidden"
-            whileInView="visible"
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView={shouldReduceMotion ? undefined : "visible"}
             viewport={{ once: true, amount: 0.2 }}
           >
             {c.lines.map((ln, i) => (
               <div key={i} className="overflow-hidden">
                 <motion.span
                   variants={{
-                    hidden: { y: "105%" },
+                    hidden: { y: shouldReduceMotion ? 0 : "105%" },
                     visible: {
                       y: 0,
-                      transition: { duration: 0.95, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] },
+                      transition: shouldReduceMotion ? { duration: 0 } : { duration: 0.95, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] },
                     },
                   }}
                   className={`aether-showcase-line ${ln.style === "serif" ? "aether-showcase-line--accent" : ""}`}
@@ -245,11 +245,11 @@ export const GlassShowcase = () => {
             ))}
             <motion.p
               variants={{
-                hidden: { opacity: 0, y: 24 },
+                hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
                 visible: {
                   opacity: 1,
                   y: 0,
-                  transition: { duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] },
+                  transition: shouldReduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] },
                 },
               }}
               className="mt-8 max-w-xl text-base leading-relaxed text-[#f7f4ec]/70 md:text-lg"
@@ -262,10 +262,10 @@ export const GlassShowcase = () => {
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <motion.div
               className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-3 md:max-w-2xl"
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
+              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
               {c.stats.map((s, i) => (
                 <div
