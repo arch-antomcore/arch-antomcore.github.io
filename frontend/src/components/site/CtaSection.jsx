@@ -3,6 +3,7 @@ import { ArrowUpRight, ChatCircle as MessageCircle, LinkedinLogo as Linkedin } f
 import { useTranslation } from "@/hooks/useTranslation";
 import { Container, Reveal } from "@/components/site/primitives";
 import { MEDIA, MediaCredit } from "@/components/aether/GlassMedia";
+import { useReducedMotion } from "@/lib/motionPreference";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/matheus-peres-da-silva/";
 
@@ -10,13 +11,14 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/matheus-peres-da-silva/";
 export const AnimatedVideoBackdrop = () => {
   const videoRef = useRef(null);
   const [ready, setReady] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return undefined;
     let nearby = !("IntersectionObserver" in window);
     const syncPlayback = () => {
-      if (nearby && !document.hidden) {
+      if (nearby && !document.hidden && !shouldReduceMotion) {
         if (el.paused) el.play()?.catch(() => {});
       } else {
         el.pause();
@@ -37,13 +39,13 @@ export const AnimatedVideoBackdrop = () => {
       document.removeEventListener("visibilitychange", syncPlayback);
       el.pause();
     };
-  }, []);
+  }, [shouldReduceMotion]);
 
   return (
     <video
       ref={videoRef}
       muted
-      loop
+      loop={!shouldReduceMotion}
       playsInline
       preload="none"
       poster={MEDIA.networkVideo.poster}

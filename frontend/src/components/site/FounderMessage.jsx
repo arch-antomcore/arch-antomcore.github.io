@@ -279,10 +279,10 @@ const FounderMessage = () => {
       <AnimatePresence>
         {activeImage && createPortal(
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
+            exit={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.35 }}
             className="fixed inset-0 z-[9999] bg-black/92 flex items-center justify-center p-4 cursor-zoom-out"
             onClick={() => setActiveImage(null)}
             data-testid="founder-lightbox"
@@ -296,10 +296,10 @@ const FounderMessage = () => {
               <X className="w-6 h-6" />
             </button>
             <motion.img
-              initial={{ scale: 0.96, y: 12 }}
+              initial={reducedMotion ? false : { scale: 0.96, y: 12 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.96, y: 12 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              exit={reducedMotion ? { scale: 1, y: 0 } : { scale: 0.96, y: 12 }}
+              transition={reducedMotion ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               src={activeImage}
               className="max-w-full max-h-[85vh] rounded-xl object-contain border border-white/10 shadow-2xl"
               alt="Ampliada"

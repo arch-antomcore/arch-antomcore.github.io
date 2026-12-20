@@ -188,15 +188,24 @@ const Footer = () => {
               viewport={{ once: true, margin: "-50px" }}
               variants={{
                 visible: {
-                  transition: { staggerChildren: 0.1, delayChildren: 0.2 }
+                  transition: {
+                    staggerChildren: shouldReduceMotion ? 0 : 0.1,
+                    delayChildren: shouldReduceMotion ? 0 : 0.2,
+                  }
                 }
               }}
               className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-5 p-8 md:p-12 relative z-10"
             >
               <motion.div 
                 variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+                  hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+                  }
                 }}
                 className="md:col-span-2 flex flex-col items-start gap-4"
               >
@@ -234,8 +243,14 @@ const Footer = () => {
               {/* Col 2: Produto */}
               <motion.div 
                 variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+                  hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+                  }
                 }}
                 className="flex flex-col gap-4 pointer-events-auto"
               >
@@ -271,8 +286,14 @@ const Footer = () => {
               {/* Col 3: Explorar */}
               <motion.div 
                 variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+                  hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+                  }
                 }}
                 className="flex flex-col gap-4 pointer-events-auto"
               >
@@ -297,8 +318,14 @@ const Footer = () => {
               {/* Col 4: Suporte */}
               <motion.div 
                 variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+                  hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+                  }
                 }}
                 className="flex flex-col gap-4 pointer-events-auto"
               >

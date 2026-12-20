@@ -2034,6 +2034,24 @@ a[class*="rounded-3xl"]:active {
     scroll-behavior: auto;
   }
 
+  /* Scroll-driven reveals ignore animation-duration; detach their timeline and
+     force the reading content into its final, visible state. */
+  .sda-rise,
+  .sda-fade,
+  .sda-left,
+  .sda-right,
+  .sda-scale,
+  .sda-blur,
+  .sda-drift,
+  .sda-exit-fade {
+    animation: none !important;
+    animation-timeline: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
   *,
   *::before,
   *::after {
