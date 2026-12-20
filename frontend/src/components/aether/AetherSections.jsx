@@ -42,14 +42,14 @@ export const ManifestoChapters = ({ chapters }) => {
           data-testid={`aether-manifesto-chapter-${c.n}`}
         >
           <div className="flex items-start justify-between">
-            <span className="manifesto-chapter-number text-3xl font-black text-[#0038FF] inline-block origin-left transition-transform duration-500 group-hover:-translate-y-1">
+            <span className="manifesto-chapter-number text-3xl font-black text-[#0038FF] inline-block origin-left motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-1">
               {c.n}
             </span>
           </div>
           <h3 className="aether-font-display font-bold uppercase text-xl md:text-2xl mt-4 mb-1 tracking-tight text-[#211d18]">
             {c.title}
           </h3>
-          <span className="block h-[2px] w-0 bg-[#0038FF] transition-[width] duration-500 group-hover:w-full mb-4" />
+          <span className="block h-[2px] w-0 bg-[#0038FF] motion-safe:transition-[width] motion-safe:duration-500 group-hover:w-full mb-4" />
           <p className="text-sm md:text-base text-[#211d18]/75 leading-relaxed max-w-xs">
             {c.body}
           </p>

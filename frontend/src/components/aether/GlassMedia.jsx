@@ -98,7 +98,7 @@ export const ImageBand = ({ media, kicker, lines, caption, testId = "image-band"
           loading="lazy"
           decoding="async"
           style={{ scale: shouldReduceMotion ? 1 : scale, y: shouldReduceMotion ? 0 : imgY }}
-          className="absolute inset-0 h-full w-full object-cover grayscale-[45%] transition-[filter] duration-1000 ease-out group-hover:grayscale-0"
+          className="absolute inset-0 h-full w-full object-cover grayscale-[45%] motion-safe:transition-[filter] motion-safe:duration-1000 motion-safe:ease-out group-hover:grayscale-0"
         />
         {/* Ink wash + grain */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0b0a08]/85 via-[#0b0a08]/25 to-[#0b0a08]/40" />
@@ -212,7 +212,7 @@ export const GlassShowcase = () => {
           {/* Meta strip */}
           <div className="flex items-center justify-between border-b border-white/15 pb-5">
             <span className="flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-[#f7f4ec]/70">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0038FF]" />
+              <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-[#0038FF]" />
               {c.kicker}
             </span>
             <span className="hidden font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-[#f7f4ec]/40 md:block">
