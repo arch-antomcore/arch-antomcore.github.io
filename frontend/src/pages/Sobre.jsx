@@ -36,7 +36,7 @@ const Sobre = () => {
                 <SpotlightCard
                   as="article"
                   cursorText={m.name.split(" ")[0]}
-                  className="flex h-full flex-col rounded-[28px] bg-[#fbf9f2] border border-[#211d18]/10 p-8 hover:border-[#0038FF] hover:-translate-y-1 transition-all duration-500"
+                  className="flex h-full flex-col rounded-[28px] bg-[var(--card)] border border-[#211d18]/10 p-8 hover:border-[#0038FF] hover:-translate-y-1 transition-all duration-500"
                 >
                   <div className="flex items-center gap-3">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0038FF]/10 text-[#0038FF]">

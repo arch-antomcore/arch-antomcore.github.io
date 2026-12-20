@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { BookOpen, Clock } from "@phosphor-icons/react";
 import { SpotlightCard } from "@/components/site/interactions";
+import { useReducedMotion } from "@/lib/motionPreference";
 
 export function GlassBlogCard({
   title,
@@ -18,12 +19,14 @@ export function GlassBlogCard({
   className,
   onReadClick
 }) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className={cn("w-full", className)}
     >
       <SpotlightCard 
@@ -33,7 +36,10 @@ export function GlassBlogCard({
       >
         {/* Version Banner Section */}
         <div className="relative aspect-[16/9] overflow-hidden bg-white flex items-center justify-center select-none border-b border-white/10">
-          <div className="text-black font-mono font-bold text-5xl tracking-tighter uppercase transition-transform duration-500 ease-out group-hover:scale-110">
+          <div className={cn(
+            "text-black font-mono font-bold text-5xl tracking-tighter uppercase",
+            !shouldReduceMotion && "transition-transform duration-500 ease-out group-hover:scale-110",
+          )}>
             {version || "v1.0.0"}
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-40 transition-opacity duration-300 group-hover:opacity-20" />
@@ -53,8 +59,8 @@ export function GlassBlogCard({
           {/* Hover Overlay Action */}
           <div className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[2px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-20">
             <motion.div
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
               className="flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black shadow-xl"
             >
               <BookOpen className="h-3.5 w-3.5" />

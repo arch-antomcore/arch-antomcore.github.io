@@ -376,7 +376,7 @@ export const BlogEventCarousel = () => {
                 className="text-[clamp(2.2rem,6vw,4.2rem)] font-black leading-[0.9] tracking-tighter text-[#CCFF00] uppercase m-0 p-0"
                 style={{ 
                   fontFamily: '"Arial Black", Impact, sans-serif',
-                  textShadow: '1px 1px 0 #001A99, 2px 2px 0 #001A99, 3px 3px 0 #001A99, 4px 4px 0 #001A99, 5px 5px 0 #001A99, 6px 6px 0 #001A99, 7px 7px 0 #001A99, 8px 8px 0 #001A99'
+                  textShadow: '1px 1px 0 var(--aether-blue-deep), 2px 2px 0 var(--aether-blue-deep), 3px 3px 0 var(--aether-blue-deep), 4px 4px 0 var(--aether-blue-deep), 5px 5px 0 var(--aether-blue-deep), 6px 6px 0 var(--aether-blue-deep), 7px 7px 0 var(--aether-blue-deep), 8px 8px 0 var(--aether-blue-deep)'
                 }}
               >
                 {isPt ? "#AETHERCORE BETA" : "#AETHERCORE BETA"}
@@ -385,7 +385,7 @@ export const BlogEventCarousel = () => {
                 className="text-[clamp(2rem,5.5vw,3.8rem)] font-black leading-[0.9] tracking-tighter text-[#f7f4ec] uppercase m-0 p-0"
                 style={{ 
                   fontFamily: '"Arial Black", Impact, sans-serif',
-                  textShadow: '1px 1px 0 #001A99, 2px 2px 0 #001A99, 3px 3px 0 #001A99, 4px 4px 0 #001A99, 5px 5px 0 #001A99, 6px 6px 0 #001A99, 7px 7px 0 #001A99, 8px 8px 0 #001A99'
+                  textShadow: '1px 1px 0 var(--aether-blue-deep), 2px 2px 0 var(--aether-blue-deep), 3px 3px 0 var(--aether-blue-deep), 4px 4px 0 var(--aether-blue-deep), 5px 5px 0 var(--aether-blue-deep), 6px 6px 0 var(--aether-blue-deep), 7px 7px 0 var(--aether-blue-deep), 8px 8px 0 var(--aether-blue-deep)'
                 }}
               >
                 {isPt ? "DA ARQUITETURA AO USO" : "FROM ARCHITECTURE TO USE"}
@@ -457,7 +457,7 @@ export const BlogEventCarousel = () => {
                 className={`event-carousel-card flex-shrink-0 w-[290px] sm:w-[340px] md:w-[380px] rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 cursor-pointer relative overflow-hidden group border ${
                   isSelected
                     ? "bg-[#f7f4ec] text-[#211d18] shadow-2xl border-white scale-[1.02]"
-                    : "bg-[#001a80]/80 hover:bg-[#001a80]/90 text-[#f7f4ec] backdrop-blur-xl border-white/30 hover:border-[#CCFF00]/60 shadow-lg"
+                    : "bg-[color:var(--aether-blue-deep)]/80 hover:bg-[color:var(--aether-blue-deep)]/90 text-[#f7f4ec] backdrop-blur-xl border-white/30 hover:border-[#CCFF00]/60 shadow-lg"
                 }`}
               >
                 {/* Top Card Badge & Phase */}

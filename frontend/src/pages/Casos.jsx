@@ -71,7 +71,7 @@ const Casos = () => {
                 <SpotlightCard
                   as="article"
                   cursorText={language === "en" ? "Read" : "Ler"}
-                  className="h-full rounded-[28px] bg-[#fbf9f2] border border-[#211d18]/10 p-8 hover:border-[#0038FF] hover:-translate-y-1 transition-all duration-500"
+                  className="h-full rounded-[28px] bg-[var(--card)] border border-[#211d18]/10 p-8 hover:border-[#0038FF] hover:-translate-y-1 transition-all duration-500"
                 >
                   <div className="flex items-baseline gap-3 mb-4">
                     <span className="design-number text-[#0038FF] text-4xl leading-none font-black">

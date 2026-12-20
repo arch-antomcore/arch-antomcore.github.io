@@ -6,7 +6,7 @@
 
 /* ============================================================
    AETHERCORE — OFF-WHITE EDITORIAL THEME
-   Warm bone paper + ink + deep violet brand accent
+   Warm paper, ink, electric blue and lime accents
    ============================================================ */
 
 :root {
@@ -21,24 +21,7 @@
   --font-accent: "Fraunces", Georgia, serif;
   --font-code: "Azeret Mono", "SF Mono", ui-monospace, Consolas, monospace;
 
-  /* Light palette */
-  --paper: #f4f1e8;
-  --paper-deep: #ece7da;
-  --card: #fbf9f2;
-  --ink: #211d18;
-  --ink-soft: #2e2921;
-  --ink-muted: #5d564b;
-  --ink-faint: #6f675a;
-  --ink-ghost: #837a6c;
-
-  /* Brand accents — electric tangerine editorial system */
-  --aether-tangerine: #0038FF;
-  --aether-violet: #0038FF;
-  --aether-ultraviolet: #0038FF;
-  --aether-lumen: #0038FF;
-  --aether-arc: #0e7490;
-  --aether-gold: #a16207;
-  --aether-ink: #211d18;
+  /* Color tokens are defined once in reference-theme.css. */
 }
 
 * {
@@ -1297,8 +1280,8 @@ header[data-testid="site-header"] > div.absolute div {
 
 /* ============================================================
    AETHERCORE HERO TRANSPLANT — Off-White Editorial Kit
-   Syne display + Instrument Serif accents + tangerine #0038FF
-   over the site's paper palette (#f4f1e8 / #ece7da / #fbf9f2).
+   Syne display + Instrument Serif accents + electric blue #0038FF
+   over the shared paper, paper-deep and card tokens.
    ============================================================ */
 
 .aether-font-display {
@@ -1448,7 +1431,7 @@ html.aether-cursor-active [data-cursor="hidden"] * {
   padding: 5px 11px 4px;
   border-radius: 9999px;
   background: #0038FF;
-  color: #fbf9f2;
+  color: var(--card);
   font-family: var(--font-display), sans-serif;
   font-weight: 700;
   font-size: 9px;
@@ -1643,7 +1626,7 @@ html.lenis body {
 }
 .aether-card:hover .aether-card-icon {
   background: #0038FF;
-  color: #fbf9f2;
+  color: var(--card);
   transform: rotate(-4deg) scale(1.04);
 }
 .aether-card-label {
@@ -1795,7 +1778,7 @@ html.lenis body {
   --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
   --aether-surface: rgba(255, 255, 255, 0.78);
-  --aether-surface-solid: #fbf9f2;
+  --aether-surface-solid: var(--card);
   --aether-surface-raised: rgba(255, 255, 255, 0.9);
   --aether-line-soft: rgba(33, 29, 24, 0.1);
   --aether-line-strong: rgba(33, 29, 24, 0.18);

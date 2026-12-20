@@ -140,7 +140,7 @@ const Ecossistema = () => {
                         href={p.cta.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center gap-2 bg-[#0038FF] hover:bg-[#08258f] text-[#fbf9f2] text-xs uppercase tracking-[0.15em] font-semibold px-6 py-3.5 rounded-full transition-colors duration-300"
+                        className="w-full inline-flex items-center justify-center gap-2 bg-[#0038FF] hover:bg-[#08258f] text-[var(--card)] text-xs uppercase tracking-[0.15em] font-semibold px-6 py-3.5 rounded-full transition-colors duration-300"
                       >
                         {p.cta.label}
                         <ArrowUpRight className="w-4 h-4" />
@@ -153,7 +153,7 @@ const Ecossistema = () => {
                     ) : (
                       <Link
                         to={p.cta.to}
-                        className="w-full inline-flex items-center justify-center gap-2 bg-[#0038FF] hover:bg-[#08258f] text-[#fbf9f2] text-xs uppercase tracking-[0.15em] font-semibold px-6 py-3.5 rounded-full transition-colors duration-300"
+                        className="w-full inline-flex items-center justify-center gap-2 bg-[#0038FF] hover:bg-[#08258f] text-[var(--card)] text-xs uppercase tracking-[0.15em] font-semibold px-6 py-3.5 rounded-full transition-colors duration-300"
                       >
                         {p.cta.label}
                         <ArrowRight className="w-4 h-4" />

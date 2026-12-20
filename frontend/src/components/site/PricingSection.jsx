@@ -699,7 +699,7 @@ const PricingSection = () => {
 
           {/* Hardware requirements */}
           <Reveal className="mt-8 md:mt-10">
-            <div className="relative overflow-hidden rounded-[28px] border border-[#211d18]/10 bg-[#fbf9f2]/60 p-8 text-left md:p-12">
+            <div className="relative overflow-hidden rounded-[28px] border border-[#211d18]/10 bg-[var(--card)]/60 p-8 text-left md:p-12">
               <div className="relative z-10 space-y-10">
                 <div className="max-w-4xl space-y-4">
                   <span className="aether-card-label text-[#211d18]/55">{text.techKicker}</span>

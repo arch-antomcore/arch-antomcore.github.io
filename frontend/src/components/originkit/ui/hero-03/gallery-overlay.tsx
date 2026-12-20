@@ -26,7 +26,7 @@ const TUNNEL_IMAGES = [
   { src: asset("3.png"), alt: "AetherCore Feature 3" },
 ];
 
-const AETHER_COLORS = ["#0038FF", "#211d18", "#d97706", "#7c2d12", "#ece7da", "#451a03"];
+const AETHER_COLORS = ["#0038ff", "#211d18", "#ccff00", "#08258f", "#eae6db", "#f7f4ec"];
 
 const EASE_OUT = [0.215, 0.61, 0.355, 1] as const;
 
@@ -85,7 +85,7 @@ export const GalleryOverlay = ({ open, onClose }: GalleryOverlayProps) => {
         Interactive AetherCore 3D perspective gallery tunnel
       </h2>
 
-      <div className="relative z-10 flex items-center justify-between px-6 py-4 bg-[#ece7da] border-b border-[#211d18]/10">
+      <div className="relative z-10 flex items-center justify-between px-6 py-4 bg-[var(--paper-deep)] border-b border-[#211d18]/10">
         <p className="font-mono text-xs uppercase tracking-widest text-[#211d18]/70">
           Hold click to speed up · Press Esc or click Close to return
         </p>
@@ -94,7 +94,7 @@ export const GalleryOverlay = ({ open, onClose }: GalleryOverlayProps) => {
           type="button"
           aria-label="Close gallery"
           onClick={onClose}
-          className="inline-flex items-center justify-center rounded-full border border-[#211d18] bg-[#211d18] px-5 py-2 text-xs uppercase font-semibold tracking-wider text-[#fbf9f2] transition-colors hover:bg-[#0038FF] hover:border-[#0038FF]"
+          className="inline-flex items-center justify-center rounded-full border border-[#211d18] bg-[#211d18] px-5 py-2 text-xs uppercase font-semibold tracking-wider text-[var(--card)] transition-colors hover:bg-[var(--aether-blue)] hover:border-[var(--aether-blue)]"
         >
           Fechar Galeria
         </button>

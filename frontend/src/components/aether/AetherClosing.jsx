@@ -2,10 +2,12 @@ import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { EditorialMarquee } from "./AetherSections";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useReducedMotion } from "@/lib/motionPreference";
 
 /* A kinetic blue manifesto, with product metadata from the shared copy. */
 const AetherClosing = () => {
   const { t, language } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -40,7 +42,7 @@ const AetherClosing = () => {
     >
       {/* A display-type watermark drifts behind the statement. */}
       <motion.div
-        style={{ y: yWater, opacity: opacityWater }}
+        style={{ y: shouldReduceMotion ? 0 : yWater, opacity: shouldReduceMotion ? 0.08 : opacityWater }}
         className="pointer-events-none absolute inset-x-0 top-20 md:top-24 flex justify-center select-none"
         aria-hidden="true"
       >
@@ -50,7 +52,7 @@ const AetherClosing = () => {
       </motion.div>
 
       <motion.div
-        style={{ y: yStatement }}
+        style={{ y: shouldReduceMotion ? 0 : yStatement }}
         className="relative z-10 px-6 md:px-12 max-w-[1456px] mx-auto"
       >
         {/* Eyebrow strip */}
@@ -69,10 +71,10 @@ const AetherClosing = () => {
           {lines.map((ln, i) => (
             <motion.div
               key={ln.text}
-              initial={{ y: "120%", opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
+              initial={shouldReduceMotion ? false : { y: "120%", opacity: 0 }}
+              whileInView={shouldReduceMotion ? undefined : { y: 0, opacity: 1 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{
+              transition={shouldReduceMotion ? { duration: 0 } : {
                 duration: 0.9,
                 delay: i * 0.08,
                 ease: [0.16, 1, 0.3, 1],

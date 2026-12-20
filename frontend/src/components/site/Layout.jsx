@@ -41,7 +41,9 @@ const SiteContent = ({ lenis = null, previousNavigation }) => {
     // Router gives repeated visits to the same URL a new key. That includes
     // the mobile dock and links to an already-current section.
     const navigation = `${pathname}${hash}:${locationKey}`;
-    if (previousNavigation.current === navigation) return undefined;
+    // If reduced motion turns on during an in-flight hash scroll, Lenis is
+    // recreated below. Re-run this hash once so the target lands immediately.
+    if (previousNavigation.current === navigation && !shouldReduceMotion) return undefined;
     if (hash) {
       let retries = 0;
       let retryTimer;

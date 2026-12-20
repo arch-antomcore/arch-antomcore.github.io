@@ -340,7 +340,7 @@ const Footer = () => {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <div className="flex items-center rounded-full bg-[#ece7da] border border-[#211d18]/10 p-0.5">
+              <div className="flex items-center rounded-full bg-[var(--paper-deep)] border border-[#211d18]/10 p-0.5">
                 <button
                   onClick={() => setLanguage("pt")}
                   className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all duration-200 ${
@@ -363,7 +363,7 @@ const Footer = () => {
                 </button>
               </div>
 
-              <div className="rounded-full bg-[#ece7da] border border-[#211d18]/10 px-3.5 py-1 flex items-center gap-2">
+              <div className="rounded-full bg-[var(--paper-deep)] border border-[#211d18]/10 px-3.5 py-1 flex items-center gap-2">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-zinc-500/60 opacity-75 animate-ping" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#211d18]/40" />
@@ -379,7 +379,7 @@ const Footer = () => {
                 onClick={scrollToTop}
                 data-testid="footer-back-to-top"
                 aria-label={language === "pt" ? "Voltar ao topo" : "Back to top"}
-                className="group flex h-9 w-9 items-center justify-center rounded-full border border-[#211d18]/10 bg-[#ece7da] hover:bg-[#f4f1e8] hover:border-[#211d18]/20 text-[#211d18]/60 hover:text-[#211d18] transition-all duration-200 cursor-pointer"
+                className="group flex h-9 w-9 items-center justify-center rounded-full border border-[#211d18]/10 bg-[var(--paper-deep)] hover:bg-[#f4f1e8] hover:border-[#211d18]/20 text-[#211d18]/60 hover:text-[#211d18] transition-all duration-200 cursor-pointer"
               >
                 <ArrowUp
                   className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5"
