@@ -183,14 +183,14 @@ const Blog = () => {
     pt: {
       kicker: "ANÚNCIOS & ATUALIZAÇÕES",
       lines: ["Notas de", "Lançamento da", "AetherCore."],
-      lead: "Acompanhe a evolução de perto. Transparência técnica absoluta sobre implementações locais, melhorias de sandbox e rodadas de design.",
+      lead: "Notas de engenharia, decisões, validações e limites do AetherCore, com o escopo e o status dos resultados identificados.",
       back: "Voltar",
       by: "Por"
     },
     en: {
       kicker: "ANNOUNCEMENTS & UPDATES",
       lines: ["AetherCore", "Release Notes", "and Updates"],
-      lead: "Follow our evolution closely. Absolute technical transparency regarding local implementations, sandbox enhancements, and design cycles.",
+      lead: "Engineering notes, product decisions, validation results, and known limits, with the scope and status of each result made clear.",
       back: "Back",
       by: "By"
     }
@@ -206,7 +206,11 @@ const Blog = () => {
     if (nextPage === currentPage) return;
     setCurrentPage(nextPage);
     requestAnimationFrame(() => {
-      postsAnchorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+      postsAnchorRef.current?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
     });
   };
 

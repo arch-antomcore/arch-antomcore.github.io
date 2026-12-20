@@ -38,7 +38,7 @@
     },
     "/blog": {
       "title": "Notas de engenharia — AetherCore",
-      "description": "Snapshots e notas de desenvolvimento que distinguem validações locais, limitações conhecidas e próximos passos."
+      "description": "Notas de engenharia do AetherCore: implementação, validações vinculadas a versões, limitações conhecidas e próximos passos."
     },
     "/sustentabilidade": {
       "title": "Impacto ambiental — AetherCore",
@@ -66,7 +66,7 @@
     },
     "/privacidade": {
       "title": "Privacidade — AetherCore | Controle e execução local",
-      "description": "Política de privacidade do AetherCore e do site exvorn.tech: dados processados localmente, sem rastreamento invasivo."
+      "description": "Entenda quando a inferência pode ocorrer localmente, quais dados podem ser enviados a provedores externos e como o site trata suas métricas."
     },
     "/ecossistema": {
       "title": "Ecossistema Exvorn — AetherCore, Quintessence e MonitorSmith",

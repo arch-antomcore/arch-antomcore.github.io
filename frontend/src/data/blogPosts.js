@@ -1,5 +1,56 @@
 export const BLOG_POSTS = [
   {
+    id: "aethercore-model-continuity-2026-12",
+    title: "Trocar de modelo sem recomeçar? O desafio da continuidade.",
+    titleEn: "Switching models without starting over: the continuity challenge",
+    excerpt: "A meta é continuar uma tarefa no mesmo workspace ao trocar de provedor. Há lógica de contexto portátil no código, mas a validação real entre provedores segue em andamento.",
+    excerptEn: "The goal is to continue a task in the same workspace when switching providers. Portable context logic exists in the code, while real provider-to-provider validation is still underway.",
+    version: "Nota de engenharia · 2026.12",
+    author: { name: "Matheus Peres", avatar: "/founder.jpg" },
+    date: "20 de dezembro de 2026 · nota de engenharia",
+    dateEn: "December 20, 2026 · engineering note",
+    readTime: "4 min read",
+    tags: ["Arquitetura", "Modelos", "Beta"],
+    content: `### A pergunta por trás do produto
+
+Quando uma tarefa começa com um modelo e a pessoa escolhe outro depois, o trabalho deveria recomeçar? O AetherCore explora uma experiência em que conversa, arquivos e ferramentas ficam no mesmo workspace, enquanto o provedor de inferência pode ser escolhido conforme a tarefa.
+
+### O que existe no código
+
+O runtime já tem um caminho para trocar de provedor e preparar uma representação portátil do histórico da conversa. Há testes unitários para essa lógica. Isso mostra que uma parte da proposta está implementada; não demonstra que qualquer troca real funciona de ponta a ponta.
+
+### O que ainda precisa ser validado
+
+O smoke real de continuação entre dois modelos Ollama no candidato de beta ainda não foi concluído. Também precisamos avaliar qualidade, contexto recuperado, chamadas de ferramenta e diferenças entre provedores. Capacidades e formatos variam; não prometemos que todo modelo executará todas as ferramentas.
+
+### A fronteira dos dados
+
+Com um modelo ou endpoint local selecionado, a inferência pode ocorrer no dispositivo. Ao escolher um serviço externo, o conteúdo incluído no pedido é enviado ao serviço configurado. Confira o destino antes de usar informações reais.
+
+### Como vamos apresentar resultados
+
+Quando a troca A→B for testada no candidato exato, vamos registrar a versão, a tarefa de teste, o que foi preservado e as limitações observadas. Até lá, continuidade entre provedores é uma meta de produto com implementação parcial, não um resultado validado.`,
+    contentEn: `### The question behind the product
+
+When a task starts with one model and someone chooses another later, should the work have to start over? AetherCore explores an experience where conversation, files, and tools stay in one workspace while the inference provider can be selected for the task.
+
+### What is in the code
+
+The runtime has a provider-switching path and code that prepares a portable representation of conversation history. Unit tests cover that logic. This shows that part of the proposal is implemented; it does not prove that every real switch works end to end.
+
+### What still needs validation
+
+The real continuation smoke test between two Ollama models on the beta candidate has not been completed. We still need to evaluate output quality, recovered context, tool calls, and provider differences. Capabilities and formats vary; we do not claim every model can run every tool.
+
+### The data boundary
+
+With a local model or endpoint selected, inference may run on the device. When an external service is selected, the content included in the request is sent to that configured service. Check the destination before using real information.
+
+### How we will report results
+
+Once the A-to-B switch is tested on the exact candidate, we will record the version, test task, what carried over, and the observed limitations. Until then, provider continuity is a product goal with partial implementation, not a validated result.`,
+  },
+  {
     id: "aethercore-beta-status-2026-11",
     title: "AetherCore: a base técnica que já construímos",
     titleEn: "AetherCore: the technical foundation we built",
