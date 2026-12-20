@@ -12,6 +12,7 @@ import {
   Rocket
 } from "@phosphor-icons/react";
 import { useTranslation } from "../../hooks/useTranslation";
+import { useReducedMotion } from "../../lib/motionPreference";
 
 export const getNextCarouselIndex = (currentIndex, direction, cardCount) => {
   if (!cardCount) return 0;
@@ -59,6 +60,7 @@ const CircularEventBadge = ({ text }) => (
 
 export const BlogEventCarousel = () => {
   const { language } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
   const isPt = language === "pt";
   const scrollRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -288,6 +290,15 @@ export const BlogEventCarousel = () => {
 
     const targetScrollLeft = getCardScrollLeft(container, cards[idx]);
 
+    if (shouldReduceMotion) {
+      const previousScrollBehavior = container.style.scrollBehavior;
+      container.style.scrollBehavior = "auto";
+      container.scrollLeft = targetScrollLeft;
+      container.style.scrollBehavior = previousScrollBehavior;
+      finishNavigation(idx);
+      return;
+    }
+
     container.scrollTo({
       left: targetScrollLeft,
       behavior: "smooth",
@@ -295,6 +306,25 @@ export const BlogEventCarousel = () => {
 
     waitForNavigation(container, idx, targetScrollLeft);
   };
+
+  useEffect(() => {
+    if (!shouldReduceMotion) return;
+    const container = scrollRef.current;
+    if (!container || navigationTargetRef.current === null) return;
+    const targetIndex = navigationTargetRef.current;
+    const card = getCards(container)[targetIndex];
+    if (!card) return;
+
+    cancelNavigation();
+    const previousScrollBehavior = container.style.scrollBehavior;
+    container.style.scrollBehavior = "auto";
+    container.scrollLeft = getCardScrollLeft(container, card);
+    container.style.scrollBehavior = previousScrollBehavior;
+    finishNavigation(targetIndex);
+    // These helpers are render-local and this effect only needs to run when
+    // the system preference changes to reduced motion.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shouldReduceMotion]);
 
   const scrollTo = (direction) => {
     const nextIdx = getNextCarouselIndex(

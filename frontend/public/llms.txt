@@ -1,5 +1,9 @@
 # AetherCore / EXVORN.TECH
 
+## Status do candidato (20 de dezembro de 2026)
+
+Este texto descreve o produto e a estratégia; não comprova a prontidão de um candidato específico. A continuidade da tarefa entre provedores, compatibilidade, distribuição, instalação, atualização, rollback e validação visual do beta ainda exigem evidência por SHA, ambiente, escopo e recibo de execução. Não trate esta página como aprovação desses gates.
+
 Site oficial: https://exvorn.tech/
 Produto: https://exvorn.tech/produto
 Arquitetura: https://exvorn.tech/arquitetura

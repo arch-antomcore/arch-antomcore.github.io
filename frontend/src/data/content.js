@@ -295,7 +295,7 @@ export const CONTENT_PT = {
       { tag: "registros", t: "Consulte os logs do beta", d: "O aplicativo mantém registros locais de eventos. Não os descrevemos como imutáveis, completos ou certificados." },
       { tag: "credenciais", t: "Segurança sob revisão", d: "O tratamento de credenciais precisa de revisão independente antes de uso corporativo sensível." },
       { tag: "conexões", t: "Confira destino e conteúdo", d: "Antes de usar uma API externa, identifique o destino, os dados transmitidos e as regras do provedor." },
-      { tag: "limites", t: "Escolha informada", d: "Associe cada tarefa ao modelo, integração e controles adequados ao seu ambiente." }
+      { tag: "site", t: "Métricas do site", d: "No exvorn.tech, o código conecta ao PostHog (us.i.posthog.com), habilita o registro de visualizações de página e desativa gravações de sessão. O código não desativa a captura automática de interações, e as configurações do projeto PostHog ainda não foram verificadas; portanto, o conjunto exato de eventos registrados não está confirmado. O script não inicia quando o navegador informa economia de dados. Isso descreve o site, não a telemetria do AetherCore." }
     ],
   },
   ROADMAP: {
@@ -698,7 +698,7 @@ export const CONTENT_EN = {
       { tag: "records", t: "Inspect beta logs", d: "The application keeps local event records. We do not describe them as immutable, complete, or certified." },
       { tag: "credentials", t: "Security under review", d: "Credential handling needs independent review before sensitive enterprise use." },
       { tag: "connections", t: "Check destination and content", d: "Before using an external API, identify its destination, transmitted data, and provider rules." },
-      { tag: "limits", t: "Informed choice", d: "Match each task with the model, integration, and controls appropriate for your environment." }
+      { tag: "website", t: "Website analytics", d: "On exvorn.tech, the code connects to PostHog (us.i.posthog.com), enables pageview capture, and disables session recording. The code does not disable automatic interaction capture, and the PostHog project settings have not been checked; the exact set of recorded events is therefore unconfirmed. The script does not start when the browser reports Data Saver. This describes the website, not AetherCore telemetry." }
     ],
   },
   ROADMAP: {

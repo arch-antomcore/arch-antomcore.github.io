@@ -148,11 +148,11 @@ const SHOWCASE = {
     kicker: "Modelos no mesmo fluxo — 04",
     meta: "//LOCAL.OR.CONNECTED",
     lines: [
-      { t: "Uma tarefa.", style: "solid" },
-      { t: "modelos diferentes.", style: "stroke" },
-      { t: "um workspace.", style: "serif" },
+      { t: "Modelos à escolha.", style: "solid" },
+      { t: "locais ou conectados.", style: "stroke" },
+      { t: "no workspace.", style: "serif" },
     ],
-    sub: "Reúna arquivos, ferramentas e modelos locais ou provedores externos no mesmo workspace. Com modelo local selecionado, a inferência pode ocorrer no dispositivo; ao usar um serviço externo, o conteúdo incluído no pedido segue para esse serviço.",
+    sub: "Reúna arquivos, ferramentas e modelos locais ou provedores externos no mesmo workspace. Com modelo local selecionado, a inferência pode ocorrer no dispositivo; ao usar um serviço externo, o conteúdo incluído no pedido segue para esse serviço. A continuidade da mesma tarefa entre provedores ainda está em validação.",
     stats: [
       { v: "LOCAL", k: "com modelo local configurado" },
       { v: "EXTERNO", k: "com provedor externo escolhido" },
@@ -164,11 +164,11 @@ const SHOWCASE = {
     kicker: "Models in one workflow — 04",
     meta: "//LOCAL.OR.CONNECTED",
     lines: [
-      { t: "One task.", style: "solid" },
-      { t: "different models.", style: "stroke" },
-      { t: "one workspace.", style: "serif" },
+      { t: "Models to choose from.", style: "solid" },
+      { t: "local or connected.", style: "stroke" },
+      { t: "in one workspace.", style: "serif" },
     ],
-    sub: "Bring files, tools, and local models or external providers into one workspace. With a local model selected, inference may run on-device; when you choose an external service, the content included in the request is sent to that service.",
+    sub: "Bring files, tools, and local models or external providers into one workspace. With a local model selected, inference may run on-device; when you choose an external service, the content included in the request is sent to that service. Continuing the same task across providers is still being validated.",
     stats: [
       { v: "LOCAL", k: "with a local model configured" },
       { v: "EXTERNAL", k: "with an external provider selected" },
