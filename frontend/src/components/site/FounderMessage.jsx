@@ -86,7 +86,7 @@ const PostText = ({ expanded }) => (
       A próxima etapa é levar essa base a usuários: distribuição por convite, fluxos mensuráveis com arquivos e evolução guiada pelo que realmente funciona.
     </p>
     <p className="font-semibold text-[#211d18] border-y border-[#211d18]/8 py-2.5 my-3">
-      Produto desenvolvido no Brasil. IA local-first para trabalho real, com escolha de modelo, contexto e revisão humana. 🇧🇷
+      Produto desenvolvido no Brasil. AetherCore para trabalho real, com modelos e endpoints configuráveis, contexto de workspace e revisão humana nas ações suportadas. 🇧🇷
     </p>
     <p>
       O foco agora é transformar o fluxo de ponta a ponta em uma experiência de uso forte: modelo, workspace, ferramentas, aprovações e destino dos dados.
@@ -95,7 +95,7 @@ const PostText = ({ expanded }) => (
       Essa é a nova cara do projeto. E, honestamente? Ainda estamos só começando. 🚀
     </p>
     <p className="pt-2 text-zinc-500 text-xs font-mono">
-      Cognição sob controle, não sob assinatura.
+      Direção: núcleo sem assinatura; escala organizacional em definição.
     </p>
     <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#211d18]/8">
       {["Aether", "AetherCore", "Quintessence", "InteligenciaArtificial", "AgentesDeIA", "Rust", "LocalFirst", "DesignBrasileiro", "TecnologiaBrasileira", "Exvorn"].map(tag => (

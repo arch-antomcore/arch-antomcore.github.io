@@ -100,7 +100,7 @@ export const CONTENT_PT = {
     stackKicker: "base técnica",
     stackTitle: "O que roda por baixo.",
     stackDesc:
-      "Um runtime em Rust coordena modelos, ferramentas e eventos de execução. Com modelos locais, a inferência acontece no dispositivo; provedores externos são uma escolha de configuração.",
+      "Um runtime em Rust coordena modelos, ferramentas e eventos de execução. Quando um modelo e um endpoint locais estão configurados, a inferência pode ocorrer no dispositivo; provedores externos também podem ser configurados.",
     localBadge: "Modelos locais + conexões opcionais",
     stackCredit:
       "Logos exibidos para referência. Não implicam parceria ou endosso. AetherCore é independente.",
@@ -280,7 +280,7 @@ export const CONTENT_PT = {
       { q: "O AetherCore está disponível?", a: "Estamos organizando o acesso antecipado por convite. Entre em contato para conhecer os fluxos e participar da próxima etapa de testes." },
       { q: "Por que oferecer um núcleo local gratuito?", a: "A entrada gratuita amplia o acesso sem exigir que a EXVORN pague a inferência local de cada usuário: ela roda no hardware e no modelo escolhidos por ele. A receita planejada vem de implantação, suporte e governança para equipes, contratados conforme o escopo." },
       { q: "Meus arquivos ficam no dispositivo?", a: "Arquivos podem ser selecionados em um workspace local. Se um modelo ou integração remota receber esse conteúdo, ele pode sair do dispositivo." },
-      { q: "O produto funciona totalmente offline?", a: "Com um modelo local configurado, a inferência pode ocorrer no dispositivo. Atualizações e integrações opcionais podem usar a rede." },
+      { q: "O produto funciona totalmente offline?", a: "Não prometemos funcionamento totalmente offline. Com modelo e endpoint locais configurados, a inferência pode ocorrer no dispositivo; atualizações e integrações podem usar a rede." },
       { q: "O AetherCore garante conformidade com a LGPD?", a: "Não. Conformidade depende do contexto, bases legais, contratos, políticas e controles da organização." },
       { q: "Há sandbox de sistema operacional?", a: "O isolamento documentado é lógico no nível do workspace; não equivale a sandbox do sistema operacional, VM ou contêiner." },
       { q: "Como são protegidas credenciais?", a: "O beta inclui gestão de credenciais. A implementação precisa de revisão independente antes de ser apresentada como controle corporativo." }
@@ -352,14 +352,14 @@ export const CONTENT_PT = {
     ],
   },
   PRICING: {
-    kicker: "modelo de acesso", title: ["Acesso grátis", "com operação", "sustentável."],
-    lead: "Nossa estratégia de lançamento prevê um núcleo local gratuito para adoção e soluções para equipes com implantação, suporte e governança sob proposta. Solicite acesso antecipado.",
+    kicker: "direção de produto", title: ["Acesso público", "com escala", "para organizações."],
+    lead: "Nossa direção é oferecer um núcleo gratuito ao público e a organizações; capacidades adicionais de escala, implantação, suporte e governança ainda dependem de definição, implementação e validação.",
     annualLabel: "Estratégia de acesso", annualSaveLabel: "Acesso antecipado", buttonLabel: "Conversar sobre beta", contactLabel: "Conversar sobre beta",
     plans: [
-      { id: "free", name: "Aether Free", description: "Núcleo local gratuito previsto para o lançamento público.", priceMonthly: null, priceYearly: null, users: "Lançamento planejado", recommended: false, features: [{ label: "Inferência local com hardware e modelo do usuário", included: true }, { label: "Custo de inferência local no hardware do usuário", included: true }] },
-      { id: "go", name: "Aether Go", description: "Experiência desktop individual e suporte: escopo comercial em definição.", priceMonthly: null, priceYearly: null, users: "Acesso antecipado", recommended: false, features: [{ label: "Pacote desktop e suporte planejados", included: true }, { label: "Acesso antecipado por convite", included: true }] },
-      { id: "enterprise", name: "Aether Enterprise", description: "Implantação e suporte para equipes, com proposta conforme escopo.", priceMonthly: null, priceYearly: null, users: "Sob proposta", recommended: false, features: [{ label: "Administração e governança planejadas", included: true }, { label: "Escopo e suporte definidos por contrato", included: true }] },
-      { id: "scale", name: "Aether Scale", description: "Infraestrutura dedicada desenhada para necessidades específicas.", priceMonthly: null, priceYearly: null, users: "Projeto sob proposta", recommended: false, features: [{ label: "Implantação e integrações dedicadas planejadas", included: true }, { label: "Projeto e condições definidos antes da contratação", included: true }] }
+      { id: "free", name: "Aether Free", description: "Direção: núcleo gratuito para pessoas e organizações. Oferta ainda não disponível.", priceMonthly: null, priceYearly: null, users: "Direção de acesso", recommended: false, features: [{ label: "Base pública gratuita planejada", included: true }, { label: "Escopo e licença em revisão", included: true }] },
+      { id: "go", name: "Aether Organizations", description: "Capacidades adicionais de escala organizacional em avaliação; sem oferta, escopo ou licença definidos.", priceMonthly: null, priceYearly: null, users: "Conceito organizacional", recommended: false, features: [{ label: "Módulo escalável em definição", included: true }, { label: "Licença organizacional futura em revisão", included: true }] },
+      { id: "enterprise", name: "Aether Enterprise", description: "Implantação, suporte e governança são possibilidades futuras; não estão disponíveis hoje.", priceMonthly: null, priceYearly: null, users: "Serviços futuros", recommended: false, features: [{ label: "Capacidades de equipe planejadas", included: true }, { label: "Escopo, termos e suporte por definir", included: true }] },
+      { id: "scale", name: "Aether Scale", description: "Projeto de infraestrutura dedicada em estudo, sem configuração ou preço validados.", priceMonthly: null, priceYearly: null, users: "Conceito futuro", recommended: false, features: [{ label: "Implantação e integrações em avaliação", included: true }, { label: "Viabilidade técnica e econômica pendente", included: true }] }
     ],
   },
   PLUGINS: {
@@ -503,7 +503,7 @@ export const CONTENT_EN = {
     stackKicker: "technical foundation",
     stackTitle: "What runs underneath.",
     stackDesc:
-      "A Rust runtime coordinates models, tools, and execution events. With local models, inference runs on-device; external providers remain a configuration choice.",
+      "A Rust runtime coordinates models, tools, and execution events. When a local model and endpoint are configured, inference may run on-device; external providers can also be configured.",
     localBadge: "Local models + optional connections",
     stackCredit:
       "Logos shown for reference only. No partnership or endorsement implied. AetherCore is independent.",
@@ -590,7 +590,7 @@ export const CONTENT_EN = {
   },
   ARQUITETURA: {
     kicker: "architecture · beta", title: ["Local context,", "explicit connections,", "visible limits."],
-    lead: "The Rust runtime coordinates models, tools, and execution events. A workspace scopes the context; your configuration determines whether inference runs on-device or through an external service.",
+    lead: "The Rust runtime coordinates models, tools, and execution events. A workspace scopes the context; with a local model and endpoint configured, inference may run on-device, while external services may receive routed requests.",
     loopKicker: "execution flow", loopTitle: "From selection to output.", loopDesc: "The agent uses the workspace and available tools. Review permissions and the destination of each connection.",
     loop: [
       { tag: "Files", t: "Select a workspace.", d: "Include only the files needed for the task.", chip: "User-selected scope" },
@@ -683,7 +683,7 @@ export const CONTENT_EN = {
       { q: "Is AetherCore available?", a: "We are organizing invitation-based early access. Get in touch to discuss workflows and the next test phase." },
       { q: "Why offer a free local core?", a: "Free access broadens adoption without requiring EXVORN to pay for each user's local inference: it runs on hardware and models they choose. Planned revenue comes from team deployment, support, and governance, contracted to a defined scope." },
       { q: "Do my files stay on the device?", a: "Files can be selected in a local workspace. If a remote model or integration receives that content, it may leave the device." },
-      { q: "Does the product work fully offline?", a: "With a local model configured, inference can run on-device. Updates and optional integrations may use the network." },
+      { q: "Does the product work fully offline?", a: "We do not promise fully offline operation. With a local model and endpoint configured, inference may run on-device; updates and integrations may use the network." },
       { q: "Does AetherCore guarantee LGPD compliance?", a: "No. Compliance depends on context, legal bases, contracts, policies, and organizational controls." },
       { q: "Is there an operating-system sandbox?", a: "Documented isolation is logical at workspace level; it is not an operating-system sandbox, VM, or container." },
       { q: "How are credentials protected?", a: "The beta includes credential management. It needs independent review before being presented as an enterprise control." }
@@ -755,14 +755,14 @@ export const CONTENT_EN = {
     ],
   },
   PRICING: {
-    kicker: "access model", title: ["Free access", "with a", "sustainable model."],
-    lead: "Our launch strategy pairs a free local core for adoption with team solutions for deployment, support, and governance under proposal. Request early access.",
+    kicker: "product direction", title: ["Public access", "with scale", "for organizations."],
+    lead: "Our direction is to offer a free core to the public and organizations; additional scale, deployment, support, and governance capabilities still require definition, implementation, and validation.",
     annualLabel: "Access strategy", annualSaveLabel: "Early access", buttonLabel: "Discuss the beta", contactLabel: "Discuss the beta",
     plans: [
-      { id: "free", name: "Aether Free", description: "Free local core planned for public launch.", priceMonthly: null, priceYearly: null, users: "Planned launch", recommended: false, features: [{ label: "Local inference with user hardware and model", included: true }, { label: "Local inference uses user hardware", included: true }] },
-      { id: "go", name: "Aether Go", description: "Individual desktop experience and support: commercial scope in development.", priceMonthly: null, priceYearly: null, users: "Early access", recommended: false, features: [{ label: "Desktop package and support planned", included: true }, { label: "Invitation-based early access", included: true }] },
-      { id: "enterprise", name: "Aether Enterprise", description: "Team deployment and support, scoped by proposal.", priceMonthly: null, priceYearly: null, users: "By proposal", recommended: false, features: [{ label: "Administration and governance planned", included: true }, { label: "Scope and support defined by contract", included: true }] },
-      { id: "scale", name: "Aether Scale", description: "Dedicated infrastructure designed for specific needs.", priceMonthly: null, priceYearly: null, users: "Custom proposal", recommended: false, features: [{ label: "Dedicated deployment and integrations planned", included: true }, { label: "Project and terms defined before agreement", included: true }] }
+      { id: "free", name: "Aether Free", description: "Direction: a free core for individuals and organizations. Not available yet.", priceMonthly: null, priceYearly: null, users: "Access direction", recommended: false, features: [{ label: "Free public core planned", included: true }, { label: "Scope and license under review", included: true }] },
+      { id: "go", name: "Aether Organizations", description: "Additional organizational scale capabilities are under evaluation; no offer, scope, or license is defined.", priceMonthly: null, priceYearly: null, users: "Organizational concept", recommended: false, features: [{ label: "Scalable module under definition", included: true }, { label: "Future organizational license under review", included: true }] },
+      { id: "enterprise", name: "Aether Enterprise", description: "Deployment, support, and governance are future possibilities; unavailable today.", priceMonthly: null, priceYearly: null, users: "Future services", recommended: false, features: [{ label: "Team capabilities planned", included: true }, { label: "Scope, terms, and support to be defined", included: true }] },
+      { id: "scale", name: "Aether Scale", description: "Dedicated infrastructure project under study, with no validated configuration or price.", priceMonthly: null, priceYearly: null, users: "Future concept", recommended: false, features: [{ label: "Deployment and integrations under evaluation", included: true }, { label: "Technical and economic feasibility pending", included: true }] }
     ],
   },
   PLUGINS: {

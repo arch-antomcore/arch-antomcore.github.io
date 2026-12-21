@@ -259,10 +259,10 @@ const FEATURE_MATRIX = {
     heading: "Como o modelo se sustenta",
     cols: ["Acesso", "Economia", "Valor"],
     rows: [
-      { f: "Núcleo local", v: ["Grátis no lançamento", "Hardware do usuário", "Adoção"] },
+      { f: "Núcleo local", v: ["Direção gratuita · oferta pendente", "Hardware do usuário", "Adoção"] },
       { f: "Acesso antecipado", v: ["Por convite", "Fluxos delimitados", "Aprendizado"] },
-      { f: "Equipes", v: ["Sob proposta", "Escopo contratado", "Implantação"] },
-      { f: "Suporte", v: ["Sob proposta", "Serviço contratado", "Continuidade"] },
+      { f: "Equipes", v: ["Módulo em definição", "Licença a definir", "Escala"] },
+      { f: "Suporte", v: ["Serviço futuro", "Escopo a definir", "Continuidade"] },
       { f: "IA externa", v: ["Opcional", "Provedor escolhido", "Flexibilidade"] },
     ],
   },
@@ -270,10 +270,10 @@ const FEATURE_MATRIX = {
     heading: "How the model sustains itself",
     cols: ["Access", "Economics", "Value"],
     rows: [
-      { f: "Local core", v: ["Free at launch", "User hardware", "Adoption"] },
+      { f: "Local core", v: ["Planned free direction · offer pending", "User hardware", "Adoption"] },
       { f: "Early access", v: ["By invitation", "Scoped workflows", "Learning"] },
-      { f: "Teams", v: ["By proposal", "Contract scope", "Deployment"] },
-      { f: "Support", v: ["By proposal", "Contracted service", "Continuity"] },
+      { f: "Teams", v: ["Module under definition", "License to be defined", "Scale"] },
+      { f: "Support", v: ["Future service", "Scope to be defined", "Continuity"] },
       { f: "External AI", v: ["Optional", "Chosen provider", "Flexibility"] },
     ],
   },
@@ -432,7 +432,7 @@ const PricingStage = ({ PRICING, language, labels, text }) => {
             {PRICING.lead}
           </motion.p>
           <p className="mt-4 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/55">
-            {language === "en" ? "Early access · free core planned for launch" : "Acesso antecipado · núcleo gratuito no lançamento"}
+            {language === "en" ? "Product direction · no plan is available today" : "Direção de produto · nenhum plano está disponível hoje"}
           </p>
         </motion.div>
 
@@ -461,8 +461,8 @@ const PricingStage = ({ PRICING, language, labels, text }) => {
               </h4>
               <p className="text-xs leading-relaxed text-white/60">
                 {language === "pt"
-                  ? "Nenhum plano pago está disponível hoje. O núcleo local gratuito é uma hipótese; recursos para equipes, suporte e hospedagem só serão definidos após implementação e validação de custos."
-                  : "No paid plan is available today. A free local core is a hypothesis; team features, support, and hosting will be defined only after implementation and cost validation."}
+                  ? "Nossa direção é oferecer um núcleo gratuito ao público e a organizações. Essa oferta e os módulos de escala, implantação, suporte e governança ainda não estão disponíveis; escopo, licenças e custos precisam ser definidos."
+                  : "Our direction is to offer a free core to the public and organizations. That offer and the scale, deployment, support, and governance modules are not available yet; scope, licenses, and costs remain to be defined."}
               </p>
             </div>
           </div>
@@ -532,11 +532,11 @@ const PricingSection = () => {
   const TEXTS = {
     pt: {
       monthly: "Mensal",
-      scaleKicker: "Infraestrutura dedicada · roadmap",
+      scaleKicker: "Conceito · infraestrutura dedicada",
       scaleTitle: "Aether Scale",
       scaleDesc:
-        "Para organizações com necessidades específicas de infraestrutura e integração, planejamos projetos dedicados definidos por escopo técnico e proposta comercial.",
-      scaleSubtitle: "Projeto sob proposta",
+        "Possível projeto futuro para organizações. Não há oferta, configuração, implementação ou preço validados.",
+      scaleSubtitle: "Conceito em definição",
       techKicker: "Especificações Técnicas & Engenharia",
       techTitle: "Requisitos de Servidor & Infraestrutura Local",
       techDesc:
@@ -554,37 +554,37 @@ const PricingSection = () => {
       diskNetwork: "DISCO & REDE",
       serverFoot:
         "Faça testes de capacidade e coexistência antes de qualquer implantação compartilhada ou produtiva.",
-      nodeTitle: "AetherNode™ Custom",
-      nodeSub: "Hardware sob Engenharia / Exclusivo",
+      nodeTitle: "Conceito AetherNode",
+      nodeSub: "Hipótese futura · não disponível",
       nodeConcept: "CONCEPÇÃO",
       nodeSystem: "SISTEMA",
       nodeEngineering: "ENGENHARIA",
       nodeAdvantage: "VANTAGEM",
       nodeConceptVal:
-        "Clusters modulares integrados sob medida para processamento de IA local de alta densidade",
+        "Hipótese de infraestrutura modular para processamento local em ambientes organizacionais; sem configuração validada",
       nodeSystemVal:
-        "Nós customizados rodando sistema operacional próprio e otimizado (AetherOS) para máxima eficiência de kernel",
+        "Um sistema operacional dedicado é apenas uma hipótese, ainda sem protótipo nem medição de eficiência",
       nodeEngineeringVal:
-        "Chassis físico e gabinetes customizados para acomodar nós de processamento integrados (ex: Mini Hardwares compactos)",
+        "Formato físico e componentes ainda não definidos; nenhum protótipo foi validado",
       nodeAdvantageVal:
-        "Appliance físico blindado com isolamento total que protege os outros ERPs e servidores da empresa",
+        "Isolamento e proteção operacional não foram demonstrados e exigiriam arquitetura e testes próprios",
       nodeFoot:
-        "O futuro do AetherCore: hardware proprietário com SO próprio e exclusivo para IA corporativa local de alta densidade.",
+        "Conceito exploratório: nenhum hardware AetherNode ou AetherOS está atualmente disponível, testado ou validado.",
       underConstruction: "Em Construção",
       comingSoon: "Brevemente",
       warningTitle: "Teste de desempenho e coexistência",
       warningDesc:
         "Inferência local consome recursos do dispositivo e o impacto depende do modelo, da tarefa e da carga. Faça benchmark no ambiente escolhido antes de compartilhar infraestrutura ou usar em produção.",
       footerNote:
-        "Solicite acesso antecipado. O núcleo local gratuito está previsto para o lançamento público; serviços para equipes serão definidos por proposta, com escopo e preço claros antes de qualquer contratação.",
+        "Nossa direção é disponibilizar um núcleo gratuito para o público e organizações. Nenhum plano está disponível hoje; módulos e serviços para organizações dependem de implementação, revisão de licenças e validação de custos.",
     },
     en: {
       monthly: "Monthly",
-      scaleKicker: "Dedicated infrastructure · roadmap",
+      scaleKicker: "Concept · dedicated infrastructure",
       scaleTitle: "Aether Scale",
       scaleDesc:
-        "For organizations with specific infrastructure and integration needs, we plan dedicated projects defined by technical scope and commercial proposal.",
-      scaleSubtitle: "Custom proposal",
+        "A possible future project for organizations. No offer, configuration, implementation, or price is validated.",
+      scaleSubtitle: "Concept under definition",
       techKicker: "Technical Specifications & Engineering",
       techTitle: "Server & Local Infrastructure Requirements",
       techDesc:
@@ -602,28 +602,29 @@ const PricingSection = () => {
       diskNetwork: "DISK & NETWORK",
       serverFoot:
         "Test capacity and coexistence before any shared or production deployment.",
-      nodeTitle: "Custom AetherNode™",
-      nodeSub: "Engineered / Exclusive Hardware",
+      nodeTitle: "AetherNode concept",
+      nodeSub: "Future hypothesis · not available",
       nodeConcept: "CONCEPT",
       nodeSystem: "SYSTEM",
       nodeEngineering: "ENGINEERING",
       nodeAdvantage: "ADVANTAGE",
-      nodeConceptVal: "Modular clusters custom-integrated for high-density local AI processing",
+      nodeConceptVal:
+        "A modular infrastructure hypothesis for local processing in organizations; no configuration has been validated",
       nodeSystemVal:
-        "Custom nodes running a dedicated and optimized OS (AetherOS) for maximum kernel efficiency",
+        "A dedicated operating system is only a hypothesis; no prototype or efficiency measurement exists",
       nodeEngineeringVal:
-        "Physical chassis and custom enclosures to accommodate integrated processing nodes (e.g., compact Mini Hardware)",
+        "Physical form and components are not defined; no prototype has been validated",
       nodeAdvantageVal:
-        "Hardened physical appliance with complete isolation protecting other enterprise ERPs and servers",
+        "Isolation and operational protection have not been demonstrated and would require their own design and tests",
       nodeFoot:
-        "The future of AetherCore: proprietary hardware with custom OS for high-density local enterprise AI.",
+        "Exploratory concept: no AetherNode hardware or AetherOS is currently available, tested, or validated.",
       underConstruction: "Under Construction",
       comingSoon: "Coming Soon",
       warningTitle: "Performance and coexistence testing",
       warningDesc:
         "Local inference uses device resources; impact depends on model, task, and workload. Benchmark the selected environment before sharing infrastructure or using it in production.",
       footerNote:
-        "Request early access. A free local core is planned for public launch; team services will be scoped by proposal, with clear terms and pricing before any agreement.",
+        "Our direction is to make a free core available to the public and organizations. No plan is available today; organizational modules and services depend on implementation, license review, and cost validation.",
     },
   };
 
@@ -632,9 +633,9 @@ const PricingSection = () => {
     recommended: language === "en" ? "Recommended" : "Recomendado",
     getStarted: PRICING.buttonLabel,
     contact: PRICING.contactLabel,
-    uponRequest: language === "en" ? "By proposal" : "Sob proposta",
-    freeLaunch: language === "en" ? "Free at launch" : "Grátis no lançamento",
-    earlyAccess: language === "en" ? "Early access" : "Acesso antecipado",
+    uponRequest: language === "en" ? "Under definition" : "Em definição",
+    freeLaunch: language === "en" ? "Planned free core" : "Núcleo gratuito planejado",
+    earlyAccess: language === "en" ? "Under definition" : "Em definição",
   };
 
   const cautionOverlay = (
@@ -650,7 +651,7 @@ const PricingSection = () => {
         className="absolute flex h-10 w-[150%] rotate-12 transform items-center justify-around border-y-2 border-black font-sans text-[10px] font-black tracking-[0.2em] shadow-[0_0_30px_rgba(0,0,0,0.8)] md:h-12 md:text-xs md:tracking-[0.3em]"
         style={{ backgroundImage: "repeating-linear-gradient(45deg, #facc15, #facc15 24px, #000 24px, #000 48px)" }}
       >
-        <span className="whitespace-nowrap rounded border border-yellow-400/20 bg-black px-3 py-1 uppercase text-yellow-400 shadow-xl md:px-4 md:py-1.5">AetherNode™ OS</span>
+        <span className="whitespace-nowrap rounded border border-yellow-400/20 bg-black px-3 py-1 uppercase text-yellow-400 shadow-xl md:px-4 md:py-1.5">{language === "en" ? "Concept" : "Conceito"}</span>
         <span className="whitespace-nowrap rounded border border-yellow-400/20 bg-black px-3 py-1 uppercase text-yellow-400 shadow-xl md:px-4 md:py-1.5">{text.comingSoon}</span>
       </div>
     </div>
@@ -738,7 +739,7 @@ const PricingSection = () => {
                     icon={Zap}
                     title={text.nodeTitle}
                     sub={text.nodeSub}
-                    badge={language === "en" ? "PROPRIETARY" : "PROPRIETÁRIO"}
+                    badge={language === "en" ? "CONCEPT" : "CONCEITO"}
                     rows={[
                       [text.nodeConcept, text.nodeConceptVal],
                       [text.nodeSystem, text.nodeSystemVal],

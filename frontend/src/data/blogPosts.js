@@ -1,10 +1,63 @@
 export const BLOG_POSTS = [
   {
+    id: "aethercore-free-core-optional-scale-2026-12",
+    title: "Núcleo gratuito, escala opcional: a direção do AetherCore",
+    titleEn: "A free core, optional scale: the AetherCore direction",
+    excerpt: "Queremos manter o núcleo acessível sem custo para pessoas e organizações, com receita em capacidades adicionais de escala. A fronteira técnica e a licença ainda estão em definição.",
+    excerptEn: "We want the core available at no cost to individuals and organizations, with revenue from additional scale capabilities. The technical boundary and license are still being defined.",
+    version: "Direção de produto · 2026.12",
+    author: { name: "Matheus Peres", avatar: "/founder.jpg" },
+    date: "21 de dezembro de 2026 · direção de produto",
+    dateEn: "December 21, 2026 · product direction",
+    readTime: "4 min read",
+    tags: ["Produto", "Acesso", "Organizações"],
+    content: `### Acesso sem separar pessoas de organizações
+
+Nossa direção é manter o núcleo do AetherCore disponível gratuitamente para o público e para organizações. O uso da base não deve depender de uma assinatura organizacional. Queremos que pessoas e equipes possam experimentar os mesmos fundamentos: escolher modelos, trabalhar no workspace e configurar as conexões necessárias.
+
+### Onde a receita pode entrar
+
+A receita futura pode vir de capacidades adicionais de escala organizacional, implantação, suporte e governança. Esses módulos e serviços ainda não estão implementados como uma oferta; a fronteira funcional, os preços e os contratos continuam em definição. A base gratuita não deve ser descrita como se o módulo empresarial já existisse.
+
+### O nome da licença importa
+
+Ainda estamos inventariando licenças, avisos e proveniência do código. Se a base vier a ser chamada de open source, a licença terá de permitir uso comercial por organizações nos mesmos termos gerais. Até a revisão dos componentes e direitos, não tratamos o produto integrado como open source nem afirmamos exclusividade sobre o Kernel.
+
+### O que podemos demonstrar agora
+
+O produto foi concebido para reunir um workspace, ferramentas e modelos configuráveis. Um smoke real em ambiente de desenvolvimento confirmou que o histórico ordenado chegou ao segundo modelo; a verificação de tarefa falhou porque a resposta do modelo não reproduziu o código sintético solicitado. Isso não valida continuidade de ponta a ponta, qualidade geral ou execução de ferramentas. A demonstração e os limites precisam acompanhar cada versão testada.
+
+### Como queremos comunicar o projeto
+
+Queremos reduzir telemetria quando isso for tecnicamente possível e explicar os caminhos de dados. Inferência local depende de modelo e endpoint locais; isso não prova que o restante do aplicativo nunca use a rede. Não usamos “zero telemetria” como promessa global enquanto a distribuição exata não passar por uma revisão de tráfego reproduzível.
+`,
+    contentEn: `### Access without separating individuals from organizations
+
+Our direction is to keep the AetherCore core available at no cost to the public and to organizations. Using the base should not depend on an organizational subscription. We want individuals and teams to be able to try the same foundations: choose models, work in a workspace, and configure the connections they need.
+
+### Where revenue may come from
+
+Future revenue may come from additional organizational scale capabilities, deployment, support, and governance. These modules and services are not yet implemented as an offer; the functional boundary, pricing, and contracts are still being defined. The free base should not be described as if the enterprise module already existed.
+
+### The license label matters
+
+We are still inventorying licenses, notices, and code provenance. If the base is to be called open source, its license must allow commercial use by organizations under the same general terms. Until component and rights reviews are complete, we do not describe the integrated product as open source or claim exclusive ownership of the Kernel.
+
+### What we can demonstrate today
+
+The product is designed to bring a workspace, tools, and configurable models together. A real development smoke confirmed that ordered history reached the second model; its task check failed because the model response did not reproduce the requested synthetic code. This does not validate end-to-end continuity, general quality, or tool execution. Every demo and limitation must be tied to the version tested.
+
+### How we want to communicate the project
+
+We aim to reduce telemetry where technically possible and explain data paths. Local inference depends on a local model and endpoint; that does not prove the rest of the application never uses the network. We do not use “zero telemetry” as a blanket promise while the exact distribution has not passed a reproducible traffic review.
+`,
+  },
+  {
     id: "aethercore-privacy-boundaries-2026-12",
     title: "IA local e transparência: saiba para onde vai seu pedido",
     titleEn: "Local AI and transparency: know where your prompt goes",
-    excerpt: "Com um modelo local configurado, a inferência pode acontecer no dispositivo. Em provedores remotos, o conteúdo enviado segue para o serviço escolhido. Nosso objetivo é reduzir telemetria onde possível e publicar evidência antes de fazer uma promessa ampla.",
-    excerptEn: "With a local model configured, inference may run on-device. With a remote provider, submitted content goes to the service you selected. Our goal is to reduce telemetry where possible and publish evidence before making a blanket promise.",
+    excerpt: "Com modelo e endpoint locais configurados, a inferência pode ocorrer no dispositivo. Provedores remotos recebem o conteúdo enviado a eles. Nosso objetivo é reduzir telemetria onde possível e publicar evidência antes de fazer uma promessa ampla.",
+    excerptEn: "With a local model and endpoint configured, inference may run on-device. Remote providers receive the content sent to them. Our goal is to reduce telemetry where possible and publish evidence before making a blanket promise.",
     version: "Nota de produto · 2026.12",
     author: { name: "Matheus Peres", avatar: "/founder.jpg" },
     date: "20 de dezembro de 2026 · nota de produto",
@@ -54,12 +107,12 @@ Check the selected model and endpoint, use synthetic data when evaluating a new 
     id: "aethercore-model-continuity-2026-12",
     title: "Trocar de modelo sem recomeçar? O desafio da continuidade.",
     titleEn: "Switching models without starting over: the continuity challenge",
-    excerpt: "A meta é continuar uma tarefa no mesmo workspace ao trocar de provedor. O fluxo real entre modelos ainda precisa passar pela validação do candidato de beta.",
-    excerptEn: "The goal is to continue a task in the same workspace when switching providers. A real model-to-model flow still needs validation on the beta candidate.",
+    excerpt: "O smoke real confirmou o transporte do histórico para o segundo modelo, mas a resposta não cumpriu a tarefa sintética. Continuidade completa ainda precisa de validação.",
+    excerptEn: "The real smoke confirmed history transport to the second model, but the response did not complete the synthetic task. Full continuity still needs validation.",
     version: "Nota de engenharia · 2026.12",
     author: { name: "Matheus Peres", avatar: "/founder.jpg" },
-    date: "20 de dezembro de 2026 · nota de engenharia",
-    dateEn: "December 20, 2026 · engineering note",
+    date: "21 de dezembro de 2026 · nota de engenharia",
+    dateEn: "December 21, 2026 · engineering note",
     readTime: "4 min read",
     tags: ["Arquitetura", "Modelos", "Beta"],
     content: `### A pergunta por trás do produto
@@ -70,17 +123,19 @@ Quando uma tarefa começa com um modelo e a pessoa escolhe outro depois, o traba
 
 O objetivo é manter um workspace como ponto de trabalho e permitir escolher outro modelo conforme a tarefa. Trocar de provedor, por si só, não garante continuidade: precisamos verificar qual histórico chega ao próximo modelo, o que ele recupera e quais ferramentas continuam disponíveis.
 
-### O que ainda precisa ser validado
+### O resultado inicial e o que falta validar
 
-O smoke real de continuação entre dois modelos Ollama no candidato de beta ainda não foi concluído. Também precisamos avaliar qualidade, contexto recuperado, chamadas de ferramenta e diferenças entre provedores. Capacidades e formatos variam; não prometemos que todo modelo executará todas as ferramentas.
+Em 21 de dezembro de 2026, um smoke real no Kaggle usou `qwen2.5:0.5b` e `smollm2:135m` com o Kernel Host. A inspeção confirmou que o segundo modelo recebeu as mensagens da pessoa, a resposta anterior do modelo A e a nova pergunta, na ordem correta. A rubrica separada pediu que B devolvesse um código sintético de 26 caracteres; B produziu uma resposta de dois caracteres e o teste geral falhou. O recibo não guarda o texto da resposta.
+
+Isso verifica transporte de histórico para esse par e cenário, mas não conclui a tarefa de ponta a ponta. A causa do resultado curto não está comprovada; a capacidade do modelo pequeno é uma hipótese. Ainda faltam um ensaio com um modelo mais capaz, medidas de qualidade, contexto recuperado, chamadas de ferramenta e diferenças entre provedores. Não prometemos que todo modelo executará todas as ferramentas.
 
 ### A fronteira dos dados
 
-Com um modelo ou endpoint local selecionado, a inferência pode ocorrer no dispositivo. Ao escolher um serviço externo, o conteúdo incluído no pedido é enviado ao serviço configurado. Confira o destino antes de usar informações reais.
+Quando um modelo e um endpoint locais estão configurados, a inferência pode ocorrer no dispositivo. Ao escolher um serviço externo, o conteúdo incluído no pedido é enviado ao serviço configurado. Confira o destino antes de usar informações reais; a escolha do modelo não demonstra que o aplicativo inteiro esteja offline.
 
 ### Como vamos apresentar resultados
 
-Quando a troca A→B for testada no candidato exato, vamos registrar a versão, a tarefa de teste, o que foi preservado e as limitações observadas. Até lá, continuidade entre provedores é uma meta de produto em validação, não um resultado comprovado.`,
+Vamos registrar a versão, os modelos, a tarefa de teste, o que foi preservado e as limitações observadas. O histórico ordenado chegou ao modelo B neste ensaio; a conclusão da tarefa não passou. Até uma execução completa com critérios reproduzíveis, continuidade entre provedores permanece uma meta de produto em validação.`,
     contentEn: `### The question behind the product
 
 When a task starts with one model and someone chooses another later, should the work have to start over? AetherCore explores an experience where conversation, files, and tools stay in one workspace while the inference provider can be selected for the task.
@@ -89,17 +144,19 @@ When a task starts with one model and someone chooses another later, should the 
 
 The goal is to keep one workspace as the place where work happens while letting people choose another model for the task. Switching providers alone does not guarantee continuity: we need to verify what history reaches the next model, what it can recover, and which tools remain available.
 
-### What still needs validation
+### Initial result and remaining validation
 
-The real continuation smoke test between two Ollama models on the beta candidate has not been completed. We still need to evaluate output quality, recovered context, tool calls, and provider differences. Capabilities and formats vary; we do not claim every model can run every tool.
+On December 21, 2026, a real Kaggle smoke used `qwen2.5:0.5b` and `smollm2:135m` with the Kernel Host. Inspection confirmed that the second model received the user's messages, model A's prior answer, and the new question in the correct order. A separate rubric asked B to return a 26-character synthetic code; B produced a two-character answer and the overall check failed. The receipt does not store the answer text.
+
+This verifies history transport for that pair and scenario, but it does not complete the end-to-end task. The reason for the short output is unproven; limited capacity of the small model is one hypothesis. We still need a run with a more capable model, and evaluations of quality, recovered context, tool calls, and provider differences. We do not claim every model can run every tool.
 
 ### The data boundary
 
-With a local model or endpoint selected, inference may run on the device. When an external service is selected, the content included in the request is sent to that configured service. Check the destination before using real information.
+When a local model and endpoint are configured, inference may run on the device. When an external service is selected, the content included in the request is sent to that configured service. Check the destination before using real information; choosing a model does not show that the entire application is offline.
 
 ### How we will report results
 
-Once the A-to-B switch is tested on the exact candidate, we will record the version, test task, what carried over, and the observed limitations. Until then, provider continuity is a product goal under validation, not a proven result.`,
+We will record the version, models, test task, what carried over, and observed limitations. Ordered history reached model B in this run; task completion did not pass. Until a full run passes with reproducible criteria, provider continuity remains a product goal under validation.`,
   },
   {
     id: "aethercore-beta-status-2026-11",

@@ -20,19 +20,19 @@ const AetherClosing = () => {
 
   const lines = language === "pt"
     ? [
-        { text: "Cognição", variant: "solid" },
-        { text: "sob controle.", variant: "accent" },
-        { text: "Execução local.", variant: "solid" },
+        { text: "Um workspace.", variant: "solid" },
+        { text: "Vários modelos.", variant: "accent" },
+        { text: "Execução local com modelo e endpoint configurados.", variant: "solid" },
       ]
     : [
-        { text: "Cognition", variant: "solid" },
-        { text: "under control.", variant: "accent" },
-        { text: "Local execution.", variant: "solid" },
+        { text: "One workspace.", variant: "solid" },
+        { text: "Multiple models.", variant: "accent" },
+        { text: "Local with a model and endpoint configured.", variant: "solid" },
       ];
 
   const marqueeItems = language === "pt"
-    ? ["PENSA LOCAL", "ROTEIA CONTEXTO", "EXECUTA COM APROVAÇÃO", "AUDITA CADA PASSO"]
-    : ["THINKS LOCAL", "ROUTES CONTEXT", "EXECUTES WITH APPROVAL", "AUDITS EVERY STEP"];
+    ? ["ESCOLHA SEU MODELO", "UM WORKSPACE", "REVISÃO EM AÇÕES SUPORTADAS", "CONTINUIDADE EM VALIDAÇÃO"]
+    : ["CHOOSE YOUR MODEL", "ONE WORKSPACE", "REVIEW FOR SUPPORTED ACTIONS", "CONTINUITY UNDER VALIDATION"];
 
   return (
     <section
