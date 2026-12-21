@@ -13,7 +13,7 @@ export const BLOG_POSTS = [
     tags: ["Produto", "Acesso", "Organizações"],
     content: `### Acesso sem separar pessoas de organizações
 
-Nossa direção é manter o núcleo do AetherCore disponível gratuitamente para o público e para organizações. O uso da base não deve depender de uma assinatura organizacional. Queremos que pessoas e equipes possam experimentar os mesmos fundamentos: escolher modelos, trabalhar no workspace e configurar as conexões necessárias.
+Nossa direção é manter o núcleo do AetherCore disponível gratuitamente para o público e para organizações. O acesso à base não deve depender de uma assinatura organizacional. A estratégia comercial em estudo é cobrar apenas por capacidades organizacionais adicionais, como escala, implantação, administração, suporte e governança; a fronteira funcional, os preços, a licença e os contratos ainda não estão definidos, e não há oferta lançada.
 
 ### Onde a receita pode entrar
 
@@ -25,7 +25,7 @@ Ainda estamos inventariando licenças, avisos e proveniência do código. Se a b
 
 ### O que podemos demonstrar agora
 
-O produto foi concebido para reunir um workspace, ferramentas e modelos configuráveis. Um smoke real em ambiente de desenvolvimento confirmou que o histórico ordenado chegou ao segundo modelo; a verificação de tarefa falhou porque a resposta do modelo não reproduziu o código sintético solicitado. Isso não valida continuidade de ponta a ponta, qualidade geral ou execução de ferramentas. A demonstração e os limites precisam acompanhar cada versão testada.
+O produto foi concebido para reunir um workspace, ferramentas e modelos configuráveis. Dois smokes no Kaggle, em 20 de dezembro de 2026, confirmaram que o histórico ordenado chegou ao segundo modelo nos dois casos. A rubrica sintética de tarefa falhou nas duas execuções; as respostas não foram preservadas, então não atribuímos uma causa. Isso não valida continuidade de ponta a ponta, qualidade geral ou execução de ferramentas. O [recibo técnico sanitizado](/evidence/aethercore-model-switch-kaggle-2026-12-20.md) registra a versão e os limites da evidência.
 
 ### Como queremos comunicar o projeto
 
@@ -33,7 +33,7 @@ Queremos reduzir telemetria quando isso for tecnicamente possível e explicar os
 `,
     contentEn: `### Access without separating individuals from organizations
 
-Our direction is to keep the AetherCore core available at no cost to the public and to organizations. Using the base should not depend on an organizational subscription. We want individuals and teams to be able to try the same foundations: choose models, work in a workspace, and configure the connections they need.
+Our direction is to keep the AetherCore core available at no cost to the public and to organizations. Access to the base should not depend on an organizational subscription. The commercial strategy under study would charge only for additional organizational capabilities such as scale, deployment, administration, support, and governance; the functional boundary, pricing, license, and contracts are not defined, and no offer has launched.
 
 ### Where revenue may come from
 
@@ -45,7 +45,7 @@ We are still inventorying licenses, notices, and code provenance. If the base is
 
 ### What we can demonstrate today
 
-The product is designed to bring a workspace, tools, and configurable models together. A real development smoke confirmed that ordered history reached the second model; its task check failed because the model response did not reproduce the requested synthetic code. This does not validate end-to-end continuity, general quality, or tool execution. Every demo and limitation must be tied to the version tested.
+The product is designed to bring a workspace, tools, and configurable models together. Two Kaggle smokes on December 20, 2026 confirmed that ordered history reached the second model in both cases. The synthetic task rubric failed in both runs; the responses were not retained, so we do not assign a cause. This does not validate end-to-end continuity, general quality, or tool execution. The [sanitized technical receipt](/evidence/aethercore-model-switch-kaggle-2026-12-20.md) records the version and evidence limits.
 
 ### How we want to communicate the project
 
@@ -137,7 +137,7 @@ Quando um modelo e um endpoint locais estão configurados, a inferência pode oc
 
 ### A direção de produto e negócio
 
-A direção do AetherCore é oferecer um núcleo acessível ao público em geral, com modelos abertos selecionáveis como plugins e um workspace que acompanhe a tarefa. Para organizações, estamos estudando uma oferta futura de escala, administração e suporte por licença; esse módulo e seus termos ainda não existem como oferta lançada. Inferência local e redução de telemetria são objetivos de produto, mas a auditoria dos fluxos de rede do aplicativo continua aberta. Por isso, não afirmamos “zero telemetria”.
+A direção do AetherCore é oferecer o núcleo sem custo ao público e às organizações, com modelos selecionáveis como plugins e um workspace que acompanhe a tarefa. A estratégia comercial em estudo cobraria apenas por capacidades organizacionais adicionais de escala, implantação, administração, suporte e governança; a fronteira, a licença, os preços e os termos ainda não estão definidos, e nenhuma oferta foi lançada. Inferência local e redução de telemetria são objetivos de produto, mas a auditoria dos fluxos de rede do aplicativo continua aberta. Por isso, não afirmamos “zero telemetria”.
 
 ### Como vamos apresentar resultados
 
@@ -164,7 +164,7 @@ When a local model and endpoint are configured, inference may run on the device.
 
 ### Product and business direction
 
-AetherCore's direction is a core product accessible to the general public, with open models selectable as plugins and a workspace that stays with the task. For organizations, we are exploring a future licensed offer for scale, administration, and support; that module and its terms are not yet a launched offer. Local inference and reduced telemetry are product goals, while the application's network-flow audit remains open. We therefore do not claim “zero telemetry.”
+AetherCore's direction is a core product available at no cost to the public and to organizations, with models selectable as plugins and a workspace that stays with the task. The commercial strategy under study would charge only for additional organizational scale, deployment, administration, support, and governance capabilities; the boundary, license, pricing, and terms remain undefined, and no offer has launched. Local inference and reduced telemetry are product goals, while the application's network-flow audit remains open. We therefore do not claim “zero telemetry.”
 
 ### How we will report results
 
