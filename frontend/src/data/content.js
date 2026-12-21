@@ -129,7 +129,7 @@ export const CONTENT_PT = {
       {
         tag: "Solução",
         t: "IA que roda perto dos arquivos",
-        d: "O AetherCore oferece inferência local, ferramentas no workspace e etapas de revisão para ações cobertas pelo fluxo.",
+        d: "Com modelo e endpoint locais configurados, o AetherCore pode executar inferência no dispositivo; ferramentas e etapas de revisão dependem do fluxo e das ações suportadas.",
       },
       {
         tag: "Entrada",
@@ -278,7 +278,7 @@ export const CONTENT_PT = {
     items: [
       { q: "O que significa local-first?", a: "É uma prioridade de arquitetura para manter mais processamento perto do usuário. O caminho real depende do modelo e das integrações." },
       { q: "O AetherCore está disponível?", a: "Estamos organizando o acesso antecipado por convite. Entre em contato para conhecer os fluxos e participar da próxima etapa de testes." },
-      { q: "Por que oferecer um núcleo local gratuito?", a: "A entrada gratuita amplia o acesso sem exigir que a EXVORN pague a inferência local de cada usuário: ela roda no hardware e no modelo escolhidos por ele. A receita planejada vem de implantação, suporte e governança para equipes, contratados conforme o escopo." },
+      { q: "Qual é a direção de acesso e receita?", a: "Nossa direção atual é oferecer um núcleo gratuito a pessoas e organizações. Quando um modelo e endpoint locais são configurados, a inferência pode ocorrer no hardware escolhido; isso não significa que todo o aplicativo funcione offline. Módulos de escala, implantação, suporte, governança, licenças e fontes de receita ainda precisam ser definidos." },
       { q: "Meus arquivos ficam no dispositivo?", a: "Arquivos podem ser selecionados em um workspace local. Se um modelo ou integração remota receber esse conteúdo, ele pode sair do dispositivo." },
       { q: "O produto funciona totalmente offline?", a: "Não prometemos funcionamento totalmente offline. Com modelo e endpoint locais configurados, a inferência pode ocorrer no dispositivo; atualizações e integrações podem usar a rede." },
       { q: "O AetherCore garante conformidade com a LGPD?", a: "Não. Conformidade depende do contexto, bases legais, contratos, políticas e controles da organização." },
@@ -681,7 +681,7 @@ export const CONTENT_EN = {
     items: [
       { q: "What does local-first mean?", a: "It is an architecture priority to keep more processing close to the user. The actual path depends on configured models and integrations." },
       { q: "Is AetherCore available?", a: "We are organizing invitation-based early access. Get in touch to discuss workflows and the next test phase." },
-      { q: "Why offer a free local core?", a: "Free access broadens adoption without requiring EXVORN to pay for each user's local inference: it runs on hardware and models they choose. Planned revenue comes from team deployment, support, and governance, contracted to a defined scope." },
+      { q: "What is the access and revenue direction?", a: "Our current direction is to offer a free core to individuals and organizations. When a local model and endpoint are configured, inference may run on the selected hardware; that does not mean the entire app works offline. Scale modules, deployment, support, governance, licenses, and revenue sources still need to be defined." },
       { q: "Do my files stay on the device?", a: "Files can be selected in a local workspace. If a remote model or integration receives that content, it may leave the device." },
       { q: "Does the product work fully offline?", a: "We do not promise fully offline operation. With a local model and endpoint configured, inference may run on-device; updates and integrations may use the network." },
       { q: "Does AetherCore guarantee LGPD compliance?", a: "No. Compliance depends on context, legal bases, contracts, policies, and organizational controls." },

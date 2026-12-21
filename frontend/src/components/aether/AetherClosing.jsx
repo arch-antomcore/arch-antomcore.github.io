@@ -22,12 +22,12 @@ const AetherClosing = () => {
     ? [
         { text: "Um workspace.", variant: "solid" },
         { text: "Vários modelos.", variant: "accent" },
-        { text: "Execução local com modelo e endpoint configurados.", variant: "solid" },
+        { text: "A inferência pode ocorrer localmente com modelo e endpoint locais.", variant: "solid" },
       ]
     : [
         { text: "One workspace.", variant: "solid" },
         { text: "Multiple models.", variant: "accent" },
-        { text: "Local with a model and endpoint configured.", variant: "solid" },
+        { text: "Inference may run locally with a local model and endpoint.", variant: "solid" },
       ];
 
   const marqueeItems = language === "pt"
