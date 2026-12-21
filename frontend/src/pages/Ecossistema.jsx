@@ -16,7 +16,7 @@ const Ecossistema = () => {
       id: "aethercore",
       name: "AetherCore",
       number: "01",
-      badge: isPt ? "Beta em preparação · Local-first" : "Beta in preparation · Local-first",
+      badge: isPt ? "Beta por convite em preparação · Local-first" : "Invitation-only beta in preparation · Local-first",
       badgeStyle: "bg-[#0038FF]/15 text-[#0038FF] border-[#0038FF]/30",
       logo: "/assets/img/brand/logo-aether.png",
       logoAlt: "Símbolo oficial do AetherCore",
