@@ -290,7 +290,7 @@ const Nav = () => {
                 data-testid="nav-cta"
                 className="group inline-flex items-center gap-1.5 rounded-full border border-[#211d18] bg-[#211d18] !text-[#f7f4ec] px-4 py-2 text-sm font-medium shadow-[0_14px_30px_-14px_rgba(33,29,24,0.45)] hover:bg-[#0038FF] hover:border-[#0038FF] hover:shadow-[0_18px_38px_-12px_rgba(0,56,255,0.45)] transition-all duration-300 cursor-pointer"
               >
-                {language === "pt" ? "Acesso antecipado" : "Early access"}
+                {language === "pt" ? "Beta público" : "Public beta"}
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
               </a>
             </Magnetic>
@@ -369,7 +369,7 @@ const Nav = () => {
                 className="mt-6 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#211d18] bg-[#211d18] !text-[#f7f4ec] px-5 py-3 font-medium shadow-[0_14px_30px_-14px_rgba(33,29,24,0.45)]"
                 data-testid="mobile-nav-cta"
               >
-                {language === "pt" ? "Acesso antecipado" : "Early access"} <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                {language === "pt" ? "Beta público" : "Public beta"} <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
               </button>
             </div>
           </motion.div>

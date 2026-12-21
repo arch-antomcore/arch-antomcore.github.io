@@ -19,7 +19,7 @@ const Sustentabilidade = () => {
           lines={SUSTENTABILIDADE.title}
           lead={SUSTENTABILIDADE.lead}
           ghostWord={language === "en" ? "Green" : "Verde"}
-          primary={{ label: language === "en" ? "Request early access" : "Solicitar acesso antecipado", to: "/#cta" }}
+          primary={{ label: language === "en" ? "Follow the public beta" : "Acompanhar o beta público", to: "/#cta" }}
           secondary={{ label: language === "en" ? "See the product" : "Ver o produto", to: "/produto" }}
         />
       </div>

@@ -105,7 +105,7 @@ describe("BlogEventCarousel navigation", () => {
     expect(content).toContain("Runtime em Rust");
     expect(content).toContain("Modelo é uma escolha");
     expect(content).toContain("Workspace definido");
-    expect(content).toContain("Acesso antecipado");
+    expect(content).toContain("Beta público");
     expect(content).not.toContain("Aether Runtime Kernel");
     expect(content).not.toContain("Quintessence e Telegram");
     expect(content).not.toContain("Código aberto, com governança");

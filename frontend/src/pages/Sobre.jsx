@@ -18,7 +18,7 @@ const Sobre = () => {
           lines={SOBRE.title}
           lead={SOBRE.lead}
           ghostWord={language === "en" ? "About" : "Sobre"}
-          primary={{ label: language === "en" ? "Request early access" : "Solicitar acesso antecipado", to: "/#cta" }}
+          primary={{ label: language === "en" ? "Follow the public beta" : "Acompanhar o beta público", to: "/#cta" }}
           secondary={{ label: language === "en" ? "See cases" : "Ver casos", to: "/casos-de-uso" }}
         />
       </div>
@@ -102,12 +102,12 @@ const Sobre = () => {
                 <div className="grid gap-8 md:grid-cols-2 text-sm text-[#211d18]/70 leading-relaxed">
                   <div>
                     <h4 className="font-mono uppercase tracking-[0.22em] text-[10px] text-[#0038FF] mb-3">
-                      {language === "en" ? "Early access" : "Acesso antecipado"}
+                      {language === "en" ? "Public beta" : "Beta público"}
                     </h4>
                     <p>
                       {language === "en"
-                        ? "We are preparing invitation-based early access. Terms and the scope of each test will be presented before participation."
-                        : "Estamos preparando o acesso antecipado por convite. Os termos e o escopo de cada teste serão apresentados antes da participação."}
+                        ? "We are preparing the public beta. Terms and the scope of each test will be presented before participation."
+                        : "Estamos preparando o beta público. Os termos e o escopo de cada teste serão apresentados antes da participação."}
                     </p>
                   </div>
                   <div>

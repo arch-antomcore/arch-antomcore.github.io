@@ -5,10 +5,10 @@ import { useTranslation } from "@/hooks/useTranslation";
 
 const STATUS_COPY = {
   pt: {
-    kicker: "AetherCore · acesso antecipado",
+    kicker: "AetherCore · beta público",
     title: ["IA para agir", "sobre arquivos.", "Você decide como."],
     lead: "O AetherCore une modelos, arquivos e ferramentas em uma aplicação desktop. O runtime em Rust organiza as etapas; você escolhe o contexto e o caminho de execução.",
-    action: "Solicitar acesso antecipado",
+    action: "Acompanhar o beta público",
     explore: "Ver arquitetura",
     sectionKicker: "a proposta em ação",
     sectionTitle: "Um produto para trabalho verificável.",
@@ -19,15 +19,15 @@ const STATUS_COPY = {
       { label: "03 · controle", title: "Contexto definido por você", body: "O workspace delimita os arquivos da tarefa. Etapas de aprovação ajudam a revisar ações cobertas pelo fluxo antes da execução." },
       { label: "04 · negócio", title: "Acesso amplo, valor empresarial", body: "A direção de produto prevê um núcleo gratuito para pessoas e organizações. Oferta, módulo escalável, licenças, implantação e suporte ainda estão em definição." },
     ],
-    nextTitle: "Próxima etapa: acesso antecipado",
-    nextBody: "Estamos preparando distribuição, documentação de compatibilidade e pilotos com tarefas mensuráveis. Interessados podem solicitar uma conversa e acompanhar a evolução do produto.",
+    nextTitle: "Próxima etapa: beta público",
+    nextBody: "Estamos preparando a distribuição pública e a documentação de compatibilidade. Atualizações e resultados de tarefas mensuráveis serão publicados aqui.",
     note: "Para fluxos com dados sensíveis, selecione o modelo e revise os destinos das conexões antes de iniciar a tarefa.",
   },
   en: {
-    kicker: "AetherCore · early access",
+    kicker: "AetherCore · public beta",
     title: ["AI that works", "with files.", "You decide how."],
     lead: "AetherCore brings models, files, and tools into a desktop app. Its Rust runtime coordinates each step; you choose the context and execution path.",
-    action: "Request early access",
+    action: "Follow the public beta",
     explore: "View architecture",
     sectionKicker: "the product in action",
     sectionTitle: "Built for work you can inspect.",
@@ -38,8 +38,8 @@ const STATUS_COPY = {
       { label: "03 · control", title: "Context you define", body: "The workspace scopes task files. Approval steps help you review covered actions before execution." },
       { label: "04 · business", title: "Broad access, enterprise value", body: "The product direction is a free core for individuals and organizations. The offer, scalable module, licenses, deployment, and support are still being defined." },
     ],
-    nextTitle: "Next: early access",
-    nextBody: "We are preparing distribution, compatibility documentation, and pilots with measurable tasks. Interested teams can request a conversation and follow product progress.",
+    nextTitle: "Next: public beta",
+    nextBody: "We are preparing the public beta distribution and compatibility documentation. Product updates and measurable task results will be shared here.",
     note: "For sensitive workflows, choose the model and review connection destinations before starting the task.",
   },
 };

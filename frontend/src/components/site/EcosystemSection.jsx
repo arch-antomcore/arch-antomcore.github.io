@@ -6,8 +6,8 @@ import { SpotlightCard } from "@/components/site/interactions";
 import { useTranslation } from "@/hooks/useTranslation";
 
 /**
- * EcosystemSection - Shows the AetherCore invitation-only beta in preparation and MonitorSmith:
- * 1. AetherCore (local-first AI; invitation-only beta in preparation)
+ * EcosystemSection - Shows the AetherCore public beta in preparation and MonitorSmith:
+ * 1. AetherCore (local-first AI; public beta in preparation)
  * 2. MonitorSmith (Hardware & System Telemetry)
  */
 const EcosystemSection = () => {
@@ -18,7 +18,7 @@ const EcosystemSection = () => {
     {
       id: "aethercore",
       name: "AetherCore",
-      badge: isPt ? "Beta por convite em preparação · Local-first" : "Invitation-only beta in preparation · Local-first",
+      badge: isPt ? "Beta público em preparação · Local-first" : "Public beta in preparation · Local-first",
       badgeColor: "bg-[#0038FF]/10 text-[#0038FF] border-[#0038FF]/20",
       status: isPt ? "Em desenvolvimento" : "In development",
       logo: "/assets/img/brand/logo-aether.png",

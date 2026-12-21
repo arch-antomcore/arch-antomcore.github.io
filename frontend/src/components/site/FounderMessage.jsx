@@ -83,7 +83,7 @@ const PostText = ({ expanded }) => (
       É isso que eu queria que a nova marca transmitisse: autonomia sem perder o controle. Ambição sem virar fumaça. Tecnologia avançada sem tirar o usuário do comando.
     </p>
     <p>
-      A próxima etapa é levar essa base a usuários: distribuição por convite, fluxos mensuráveis com arquivos e evolução guiada pelo que realmente funciona.
+      A próxima etapa é levar essa base a usuários: beta público, fluxos mensuráveis com arquivos e evolução guiada pelo que realmente funciona.
     </p>
     <p className="font-semibold text-[#211d18] border-y border-[#211d18]/8 py-2.5 my-3">
       Produto desenvolvido no Brasil. AetherCore para trabalho real, com modelos e endpoints configuráveis, contexto de workspace e revisão humana nas ações suportadas. 🇧🇷

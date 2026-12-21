@@ -16,7 +16,7 @@ const Ecossistema = () => {
       id: "aethercore",
       name: "AetherCore",
       number: "01",
-      badge: isPt ? "Beta por convite em preparação · Local-first" : "Invitation-only beta in preparation · Local-first",
+      badge: isPt ? "Beta público em preparação · Local-first" : "Public beta in preparation · Local-first",
       badgeStyle: "bg-[#0038FF]/15 text-[#0038FF] border-[#0038FF]/30",
       logo: "/assets/img/brand/logo-aether.png",
       logoAlt: "Símbolo oficial do AetherCore",
@@ -63,8 +63,8 @@ const Ecossistema = () => {
           lines={isPt ? ["O Ecossistema", "de Projetos", "da Exvorn."] : ["The Exvorn", "Project", "Ecosystem."]}
           lead={
             isPt
-              ? "A Exvorn prepara o beta por convite do AetherCore e desenvolve o MonitorSmith. Conheça os projetos e o estágio de cada iniciativa."
-              : "Exvorn is preparing the invitation-only AetherCore beta and developing MonitorSmith. Explore the projects and the current stage of each initiative."
+              ? "A Exvorn prepara o beta público do AetherCore e desenvolve o MonitorSmith. Conheça os projetos e o estágio de cada iniciativa."
+              : "Exvorn is preparing the public AetherCore beta and developing MonitorSmith. Explore the projects and the current stage of each initiative."
           }
           ghostWord={isPt ? "Ecosystem" : "Ecossistema"}
           primary={{

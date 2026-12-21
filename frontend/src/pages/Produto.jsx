@@ -20,7 +20,7 @@ const Produto = () => {
           lines={PRODUTO.title}
           lead={PRODUTO.lead}
           ghostWord={language === "en" ? "Product" : "Produto"}
-          primary={{ label: language === "en" ? "Request early access" : "Solicitar acesso antecipado", to: "/#cta" }}
+          primary={{ label: language === "en" ? "Follow the public beta" : "Acompanhar o beta público", to: "/#cta" }}
           secondary={{ label: language === "en" ? "View architecture" : "Ver arquitetura", to: "/arquitetura" }}
         />
       </div>

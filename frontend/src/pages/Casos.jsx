@@ -21,7 +21,7 @@ const Casos = () => {
           lead={CASOS.lead}
           ghostWord={language === "en" ? "Cases" : "Casos"}
           primary={{
-            label: language === "en" ? "Request early access" : "Solicitar acesso antecipado",
+            label: language === "en" ? "Follow the public beta" : "Acompanhar o beta público",
             to: "/#cta"
           }}
           secondary={{

@@ -227,8 +227,8 @@ const Footer = () => {
 
                 <p className="text-sm text-[#211d18]/60 max-w-sm leading-relaxed mt-2 pointer-events-auto">
                   {language === "pt"
-                    ? "IA local-first com beta por convite em preparação, modelos configuráveis e limites documentados."
-                    : "Local-first AI with an invitation-only beta in preparation, configurable models, and documented limits."}
+                    ? "IA local-first com beta público em preparação, modelos configuráveis e limites documentados."
+                    : "Local-first AI with a public beta in preparation, configurable models, and documented limits."}
                 </p>
                 <a
                   href="mailto:business@exvorn.tech"

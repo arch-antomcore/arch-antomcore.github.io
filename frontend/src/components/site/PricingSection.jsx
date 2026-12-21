@@ -260,7 +260,7 @@ const FEATURE_MATRIX = {
     cols: ["Acesso", "Economia", "Valor"],
     rows: [
       { f: "Núcleo local", v: ["Direção gratuita · oferta pendente", "Hardware do usuário", "Adoção"] },
-      { f: "Acesso antecipado", v: ["Por convite", "Fluxos delimitados", "Aprendizado"] },
+      { f: "Beta público", v: ["Acesso público", "Fluxos delimitados", "Aprendizado"] },
       { f: "Equipes", v: ["Módulo em definição", "Licença a definir", "Escala"] },
       { f: "Suporte", v: ["Serviço futuro", "Escopo a definir", "Continuidade"] },
       { f: "IA externa", v: ["Opcional", "Provedor escolhido", "Flexibilidade"] },
@@ -271,7 +271,7 @@ const FEATURE_MATRIX = {
     cols: ["Access", "Economics", "Value"],
     rows: [
       { f: "Local core", v: ["Planned free direction · offer pending", "User hardware", "Adoption"] },
-      { f: "Early access", v: ["By invitation", "Scoped workflows", "Learning"] },
+      { f: "Public beta", v: ["Open access when released", "Scoped workflows", "Learning"] },
       { f: "Teams", v: ["Module under definition", "License to be defined", "Scale"] },
       { f: "Support", v: ["Future service", "Scope to be defined", "Continuity"] },
       { f: "External AI", v: ["Optional", "Chosen provider", "Flexibility"] },

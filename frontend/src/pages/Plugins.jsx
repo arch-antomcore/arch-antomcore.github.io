@@ -31,7 +31,7 @@ const Plugins = () => {
           kicker={PLUGINS.kicker}
           lines={PLUGINS.title}
           lead={PLUGINS.lead}
-          primary={{ label: en ? "Request early access" : "Solicitar acesso antecipado", to: "/#cta" }}
+          primary={{ label: en ? "Follow the public beta" : "Acompanhar o beta público", to: "/#cta" }}
           secondary={{ label: en ? "See the product" : "Ver o produto", to: "/produto" }}
           ghostWord={en ? "Plugins" : "Plugins"}
         />

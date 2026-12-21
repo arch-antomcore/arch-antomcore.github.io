@@ -16,7 +16,7 @@ const Privacidade = () => {
         lines={[PRIVACIDADE.title]}
         lead={PRIVACIDADE.lead}
         primary={{ 
-          label: language === "en" ? "Ask about the invitation-only beta" : "Falar sobre o beta por convite",
+          label: language === "en" ? "Ask about the public beta" : "Falar sobre o beta público",
           to: "/#cta" 
         }}
         secondary={{ 

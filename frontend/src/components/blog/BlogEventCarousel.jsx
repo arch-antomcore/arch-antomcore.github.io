@@ -121,15 +121,15 @@ export const BlogEventCarousel = () => {
     },
     {
       id: "release-status", icon: Code,
-      phase: isPt ? "05 · ACESSO" : "05 · ACCESS",
-      title: isPt ? "Acesso antecipado" : "Early access",
+      phase: isPt ? "05 · BETA" : "05 · BETA",
+      title: isPt ? "Beta público" : "Public beta",
       subtitle: isPt ? "Construa conosco" : "Build with us",
       description: isPt
-        ? "Estamos preparando acesso por convite e buscamos equipes que trabalham com arquivos para testar fluxos mensuráveis."
-        : "We are preparing invitation-based access and looking for teams working with files to test measurable workflows.",
-      metrics: isPt ? ["Beta", "Por convite", "Contato direto"] : ["Beta", "By invitation", "Direct contact"],
+        ? "Estamos preparando a distribuição pública do beta e fluxos mensuráveis para trabalho com arquivos."
+        : "We are preparing public beta distribution and measurable test workflows for file-based work.",
+      metrics: isPt ? ["Beta", "Acesso público", "Contato direto"] : ["Beta", "Open access when released", "Direct contact"],
       tag: isPt ? "ACESSO" : "ACCESS", highlight: isPt ? "Próxima etapa" : "Next step",
-      status: isPt ? "SOLICITE ACESSO" : "REQUEST ACCESS", badgeColor: "bg-[#CCFF00] text-black",
+      status: isPt ? "EM PREPARAÇÃO" : "IN PREPARATION", badgeColor: "bg-[#CCFF00] text-black",
     },
   ];
 
