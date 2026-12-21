@@ -137,7 +137,9 @@ Quando um modelo e um endpoint locais estão configurados, a inferência pode oc
 
 ### A direção de produto e negócio
 
-A direção do AetherCore é oferecer o núcleo sem custo ao público e às organizações, com modelos selecionáveis como plugins e um workspace que acompanhe a tarefa. A estratégia comercial em estudo cobraria apenas por capacidades organizacionais adicionais de escala, implantação, administração, suporte e governança; a fronteira, a licença, os preços e os termos ainda não estão definidos, e nenhuma oferta foi lançada. Inferência local e redução de telemetria são objetivos de produto, mas a auditoria dos fluxos de rede do aplicativo continua aberta. Por isso, não afirmamos “zero telemetria”.
+A direção do AetherCore é oferecer o núcleo sem custo ao público e às organizações. A estratégia comercial em estudo cobraria por capacidades organizacionais adicionais de escala, implantação, administração, suporte e governança; a fronteira funcional, a licença, os preços e os termos ainda não estão definidos, e nenhuma oferta foi lançada.
+
+Manter o workspace enquanto a pessoa troca de modelo é um objetivo central. Tratar novos modelos como plugins também é uma meta de arquitetura, não uma promessa de instalação arbitrária hoje: o runtime atual registra caminhos integrados para endpoints compatíveis com OpenAI e LocalAI; a instalação de provedores de terceiros como plugins ainda precisa ser concluída e validada. Inferência local e redução de telemetria são objetivos de produto, mas a auditoria dos fluxos de rede do aplicativo continua aberta. Por isso, não afirmamos “zero telemetria”.
 
 ### Como vamos apresentar resultados
 
@@ -164,7 +166,9 @@ When a local model and endpoint are configured, inference may run on the device.
 
 ### Product and business direction
 
-AetherCore's direction is a core product available at no cost to the public and to organizations, with models selectable as plugins and a workspace that stays with the task. The commercial strategy under study would charge only for additional organizational scale, deployment, administration, support, and governance capabilities; the boundary, license, pricing, and terms remain undefined, and no offer has launched. Local inference and reduced telemetry are product goals, while the application's network-flow audit remains open. We therefore do not claim “zero telemetry.”
+AetherCore's direction is to make the core available at no cost to the public and to organizations. The commercial strategy under study would charge for additional organizational scale, deployment, administration, support, and governance capabilities; the functional boundary, license, pricing, and terms remain undefined, and no offer has launched.
+
+Keeping the workspace intact while someone switches models is a central goal. Treating new models as plugins is also an architectural goal, not a promise that arbitrary providers can be installed today: the current runtime has built-in paths for OpenAI-compatible endpoints and LocalAI; installing third-party providers as plugins still needs to be implemented and validated. Local inference and reduced telemetry are product goals, while the application's network-flow audit remains open. We therefore do not claim “zero telemetry.”
 
 ### How we will report results
 
