@@ -125,7 +125,7 @@ O objetivo é manter um workspace como ponto de trabalho e permitir escolher out
 
 ### O que os dois smokes realmente validaram
 
-Em 20 de dezembro de 2026 (BRT), dois smokes no Kaggle usaram o Kernel Host com Ollama em CPU, sem acelerador. No primeiro, o par foi `qwen2.5:0.5b` → `smollm2:135m`; no segundo, `qwen2.5:0.5b` → `smollm2:1.7b-instruct-q4_K_M`, no candidato `d426482f`. O recibo consolidado registra que o histórico chegou ao modelo B na ordem esperada nas duas execuções.
+Em 20 de dezembro de 2026 (BRT), dois smokes no Kaggle usaram o Kernel Host com Ollama em CPU, sem acelerador. No primeiro, o par foi \`qwen2.5:0.5b\` → \`smollm2:135m\`; no segundo, \`qwen2.5:0.5b\` → \`smollm2:1.7b-instruct-q4_K_M\`, no candidato \`d426482f\`. O recibo consolidado registra que o histórico chegou ao modelo B na ordem esperada nas duas execuções.
 
 Nos dois casos, porém, B falhou uma rubrica independente que pedia a devolução exata de um marcador sintético de 26 caracteres. O resultado geral de ambas as execuções foi reprovado. O conteúdo das respostas não foi guardado, então não atribuímos uma causa nem inferimos qualidade geral. O [recibo técnico sanitizado](/evidence/aethercore-model-switch-kaggle-2026-12-20.md) registra os SHAs, modelos, digests, hashes e limites.
 
@@ -152,7 +152,7 @@ The goal is to keep one workspace as the place where work happens while letting 
 
 ### What the two smokes actually validated
 
-On December 20, 2026 (BRT), two Kaggle smokes used the Kernel Host with Ollama on CPU, without an accelerator. The first pair was `qwen2.5:0.5b` → `smollm2:135m`; the second was `qwen2.5:0.5b` → `smollm2:1.7b-instruct-q4_K_M`, on candidate `d426482f`. The consolidated receipt records that history reached model B in the expected order in both runs.
+On December 20, 2026 (BRT), two Kaggle smokes used the Kernel Host with Ollama on CPU, without an accelerator. The first pair was \`qwen2.5:0.5b\` → \`smollm2:135m\`; the second was \`qwen2.5:0.5b\` → \`smollm2:1.7b-instruct-q4_K_M\`, on candidate \`d426482f\`. The consolidated receipt records that history reached model B in the expected order in both runs.
 
 In both runs, however, B failed a separate rubric asking it to return an exact 26-character synthetic marker. Both overall runs failed. The response text was not stored, so we do not assign a cause or infer general quality. The [sanitized technical receipt](/evidence/aethercore-model-switch-kaggle-2026-12-20.md) records the SHAs, models, digests, hashes, and limits.
 
