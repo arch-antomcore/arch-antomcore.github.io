@@ -49,16 +49,16 @@ const Casos = () => {
       <ImageBand
         media={MEDIA.office}
         testId="casos-image-band"
-        kicker={language === "en" ? "On-premise by design" : "On-premise por projeto"}
+        kicker={language === "en" ? "Local or remote, by configuration" : "Local ou remoto, conforme a configuração"}
         lines={
           language === "en"
-            ? [{ t: "Your data never" }, { t: "leaves", serif: true }, { t: "the building." }]
-            : [{ t: "Seus dados nunca" }, { t: "saem", serif: true }, { t: "do prédio." }]
+            ? [{ t: "Inference can run" }, { t: "locally", serif: true }, { t: "when configured." }]
+            : [{ t: "A inferência pode" }, { t: "ocorrer localmente", serif: true }, { t: "quando configurada." }]
         }
         caption={
           language === "en"
-            ? "Legal, finance and controlling teams run AetherCore behind their own firewall — the AI comes to the files, never the other way around."
-            : "Times jurídicos, financeiros e de controladoria rodam o AetherCore atrás do próprio firewall — a IA vai até os arquivos, nunca o contrário."
+            ? "With a local model and endpoint configured, inference may run on the device. Remote providers, updates, and integrations may use the network."
+            : "Com modelo e endpoint locais configurados, a inferência pode ocorrer no dispositivo. Provedores remotos, atualizações e integrações podem usar a rede."
         }
       />
 

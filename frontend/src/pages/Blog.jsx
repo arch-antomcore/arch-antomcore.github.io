@@ -183,16 +183,20 @@ const Blog = () => {
     pt: {
       kicker: "ANÚNCIOS & ATUALIZAÇÕES",
       lines: ["Notas de", "Lançamento da", "AetherCore."],
-      lead: "Notas de engenharia, decisões, validações e limites do AetherCore, com o escopo e o status dos resultados identificados.",
+      lead: "Notas de engenharia e registros históricos do AetherCore. Cada publicação descreve o estado e as evidências disponíveis na época.",
       back: "Voltar",
-      by: "Por"
+      by: "Por",
+      historicalLabel: "Arquivo histórico",
+      historicalNotice: "Registro preservado da época de publicação. As funcionalidades, métricas e afirmações deste texto não descrevem nem validam o beta atual."
     },
     en: {
       kicker: "ANNOUNCEMENTS & UPDATES",
       lines: ["AetherCore", "Release Notes", "and Updates"],
-      lead: "Engineering notes, product decisions, validation results, and known limits, with the scope and status of each result made clear.",
+      lead: "Engineering notes and historical AetherCore records. Each post describes the state and evidence available at the time.",
       back: "Back",
-      by: "By"
+      by: "By",
+      historicalLabel: "Historical archive",
+      historicalNotice: "Preserved as published at the time. The features, metrics, and claims in this post do not describe or validate the current beta."
     }
   };
 
@@ -255,6 +259,8 @@ const Blog = () => {
                     date={date}
                     readTime={post.readTime}
                     tags={post.tags}
+                    historical={post.historical}
+                    historicalLabel={text.historicalLabel}
                     onReadClick={() => setSelectedPost(post)}
                   />
                 </div>
@@ -361,6 +367,14 @@ const Blog = () => {
 
               {/* Content Wrapper */}
               <div className="p-6 md:p-8 space-y-6">
+                {selectedPost.historical && (
+                  <p
+                    role="note"
+                    className="rounded-xl border border-[#ccff00]/20 bg-[#ccff00]/[0.06] px-4 py-3 text-xs leading-relaxed text-zinc-300"
+                  >
+                    {text.historicalNotice}
+                  </p>
+                )}
                 <div className="space-y-4">
                   {/* Tags */}
                   <div className="flex flex-wrap gap-2">

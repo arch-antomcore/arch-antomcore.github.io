@@ -1,4 +1,6 @@
-export const BLOG_POSTS = [
+import { ARCHIVED_BLOG_POSTS } from "@/data/blogPostsArchive";
+
+const CURRENT_BLOG_POSTS = [
   {
     id: "aethercore-free-core-optional-scale-2026-12",
     title: "Núcleo gratuito, escala opcional: a direção do AetherCore",
@@ -280,3 +282,5 @@ We will publish results once measurements are reproducible, with enough context 
 `,
   },
 ];
+
+export const BLOG_POSTS = [...CURRENT_BLOG_POSTS, ...ARCHIVED_BLOG_POSTS];

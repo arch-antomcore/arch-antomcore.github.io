@@ -16,6 +16,8 @@ export function GlassBlogCard({
   date,
   readTime,
   tags,
+  historical = false,
+  historicalLabel,
   className,
   onReadClick
 }) {
@@ -43,6 +45,15 @@ export function GlassBlogCard({
             {version || "v1.0.0"}
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-40 transition-opacity duration-300 group-hover:opacity-20" />
+
+          {historical && (
+            <Badge
+              variant="secondary"
+              className="absolute right-3 top-3 z-10 border border-[#0038FF]/20 bg-[#f7f4ec] font-mono text-[10px] uppercase tracking-wider text-[#08258f]"
+            >
+              {historicalLabel}
+            </Badge>
+          )}
 
           <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5 z-10">
             {tags?.map((tag, index) => (
