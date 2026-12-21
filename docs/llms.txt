@@ -14,7 +14,7 @@ Contato: business@exvorn.tech
 
 AetherCore é uma aplicação desktop para trabalho com arquivos. A interface em React/TypeScript se conecta a um runtime em Rust que coordena provedores, ferramentas, permissões e eventos. A configuração pode usar modelos locais via Ollama ou provedores externos. Disponibilidade, formatos e capacidades variam por integração.
 
-Com um modelo ou endpoint local selecionado, a inferência pode ocorrer no dispositivo. Ao usar um serviço externo, o conteúdo incluído no pedido é enviado ao serviço configurado. Atualizações, login e outras integrações podem usar a rede. “Local-first” descreve opções de execução; não é uma promessa de zero tráfego de todo o aplicativo.
+Com um modelo e endpoint locais configurados, a inferência pode ocorrer no dispositivo. Ao usar um serviço externo, o conteúdo incluído no pedido é enviado ao serviço configurado. Atualizações, login e outras integrações podem usar a rede. “Local-first” descreve opções de execução; não é uma promessa de zero tráfego de todo o aplicativo.
 
 O runtime contém código para alternar provedores e preparar histórico portátil. A validação real de continuidade entre dois modelos no candidato de beta ainda está em andamento. Não inferir compatibilidade universal entre modelos ou ferramentas.
 

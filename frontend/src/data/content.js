@@ -287,8 +287,8 @@ export const CONTENT_PT = {
     ],
   },
   PRIVACIDADE: {
-    kicker: "privacidade · beta", title: "Entenda cada caminho de dados.", lead: "O comportamento depende da configuração, do modelo, das ferramentas e dos serviços conectados.",
-    policyKicker: "caminhos de dados", policyTitle: "Você escolhe o caminho de execução.", policyDesc: "A configuração do modelo e das integrações determina quais dados seguem para serviços externos. Revise essas escolhas para cada fluxo.",
+    kicker: "privacidade · beta", title: "Veja como as configurações afetam os dados.", lead: "O comportamento depende da configuração, do modelo, das ferramentas e dos serviços conectados.",
+    policyKicker: "destino dos pedidos", policyTitle: "Confira para onde vai o pedido ao modelo.", policyDesc: "A configuração do modelo e das integrações determina o destino do conteúdo enviado para inferência. Outros fluxos de rede seguem em revisão; confira as opções de cada tarefa.",
     cards: [
       { tag: "modelos", t: "Local ou remoto", d: "Um modelo local pode processar inferência no dispositivo. Um provedor externo pode receber dados enviados a ele." },
       { tag: "aprovação", t: "Revise ações cobertas", d: "Há etapas de aprovação para parte das ações de escrita e rede; a cobertura completa ainda precisa ser validada." },
@@ -690,8 +690,8 @@ export const CONTENT_EN = {
     ],
   },
   PRIVACIDADE: {
-    kicker: "privacy · beta", title: "Understand every data path.", lead: "Behavior depends on configuration, model, tools, and connected services.",
-    policyKicker: "data paths", policyTitle: "You choose the execution path.", policyDesc: "Model and integration settings determine which data goes to external services. Review those choices for each workflow.",
+    kicker: "privacy · beta", title: "See how configuration affects data.", lead: "Behavior depends on configuration, model, tools, and connected services.",
+    policyKicker: "request destination", policyTitle: "Check where model requests go.", policyDesc: "Model and integration settings determine where inference request content is sent. Other network flows remain under review; check each task's settings.",
     cards: [
       { tag: "models", t: "Local or remote", d: "A local model may process inference on-device. An external provider may receive data sent to it." },
       { tag: "approval", t: "Review covered actions", d: "Approval steps exist for some write and network actions; full coverage still needs validation." },

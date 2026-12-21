@@ -107,12 +107,12 @@ Check the selected model and endpoint, use synthetic data when evaluating a new 
     id: "aethercore-model-continuity-2026-12",
     title: "Trocar de modelo sem recomeçar? O desafio da continuidade.",
     titleEn: "Switching models without starting over: the continuity challenge",
-    excerpt: "O smoke real confirmou o transporte do histórico para o segundo modelo, mas a resposta não cumpriu a tarefa sintética. Continuidade completa ainda precisa de validação.",
-    excerptEn: "The real smoke confirmed history transport to the second model, but the response did not complete the synthetic task. Full continuity still needs validation.",
+    excerpt: "Dois smokes reais confirmaram o transporte ordenado do histórico para o segundo modelo, mas a tarefa sintética falhou nos dois. Continuidade ponta a ponta ainda está em validação.",
+    excerptEn: "Two real smokes confirmed ordered history transport to the second model, but the synthetic task failed in both. End-to-end continuity remains under validation.",
     version: "Nota de engenharia · 2026.12",
     author: { name: "Matheus Peres", avatar: "/founder.jpg" },
-    date: "21 de dezembro de 2026 · nota de engenharia",
-    dateEn: "December 21, 2026 · engineering note",
+    date: "20 de dezembro de 2026 (BRT) · nota de engenharia",
+    dateEn: "December 20, 2026 (BRT) · engineering note",
     readTime: "4 min read",
     tags: ["Arquitetura", "Modelos", "Beta"],
     content: `### A pergunta por trás do produto
@@ -123,19 +123,25 @@ Quando uma tarefa começa com um modelo e a pessoa escolhe outro depois, o traba
 
 O objetivo é manter um workspace como ponto de trabalho e permitir escolher outro modelo conforme a tarefa. Trocar de provedor, por si só, não garante continuidade: precisamos verificar qual histórico chega ao próximo modelo, o que ele recupera e quais ferramentas continuam disponíveis.
 
-### O resultado inicial e o que falta validar
+### O que os dois smokes realmente validaram
 
-Em 21 de dezembro de 2026, um smoke real no Kaggle usou `qwen2.5:0.5b` e `smollm2:135m` com o Kernel Host. A inspeção confirmou que o segundo modelo recebeu as mensagens da pessoa, a resposta anterior do modelo A e a nova pergunta, na ordem correta. A rubrica separada pediu que B devolvesse um código sintético de 26 caracteres; B produziu uma resposta de dois caracteres e o teste geral falhou. O recibo não guarda o texto da resposta.
+Em 20 de dezembro de 2026 (BRT), dois smokes no Kaggle usaram o Kernel Host com Ollama em CPU, sem acelerador. No primeiro, o par foi `qwen2.5:0.5b` → `smollm2:135m`; no segundo, `qwen2.5:0.5b` → `smollm2:1.7b-instruct-q4_K_M`, no candidato `d426482f`. O recibo consolidado registra que o histórico chegou ao modelo B na ordem esperada nas duas execuções.
 
-Isso verifica transporte de histórico para esse par e cenário, mas não conclui a tarefa de ponta a ponta. A causa do resultado curto não está comprovada; a capacidade do modelo pequeno é uma hipótese. Ainda faltam um ensaio com um modelo mais capaz, medidas de qualidade, contexto recuperado, chamadas de ferramenta e diferenças entre provedores. Não prometemos que todo modelo executará todas as ferramentas.
+Nos dois casos, porém, B falhou uma rubrica independente que pedia a devolução exata de um marcador sintético de 26 caracteres. O resultado geral de ambas as execuções foi reprovado. O conteúdo das respostas não foi guardado, então não atribuímos uma causa nem inferimos qualidade geral. O [recibo técnico sanitizado](/evidence/aethercore-model-switch-kaggle-2026-12-20.md) registra os SHAs, modelos, digests, hashes e limites.
+
+Isso comprova transporte de histórico nesses cenários e pares específicos; não comprova conclusão ponta a ponta. Ainda faltam avaliação de qualidade com critérios predefinidos, contexto recuperado, chamadas de ferramenta e diferenças entre provedores. Não prometemos que todo modelo executará todas as ferramentas.
 
 ### A fronteira dos dados
 
 Quando um modelo e um endpoint locais estão configurados, a inferência pode ocorrer no dispositivo. Ao escolher um serviço externo, o conteúdo incluído no pedido é enviado ao serviço configurado. Confira o destino antes de usar informações reais; a escolha do modelo não demonstra que o aplicativo inteiro esteja offline.
 
+### A direção de produto e negócio
+
+A direção do AetherCore é oferecer um núcleo acessível ao público em geral, com modelos abertos selecionáveis como plugins e um workspace que acompanhe a tarefa. Para organizações, estamos estudando uma oferta futura de escala, administração e suporte por licença; esse módulo e seus termos ainda não existem como oferta lançada. Inferência local e redução de telemetria são objetivos de produto, mas a auditoria dos fluxos de rede do aplicativo continua aberta. Por isso, não afirmamos “zero telemetria”.
+
 ### Como vamos apresentar resultados
 
-Vamos registrar a versão, os modelos, a tarefa de teste, o que foi preservado e as limitações observadas. O histórico ordenado chegou ao modelo B neste ensaio; a conclusão da tarefa não passou. Até uma execução completa com critérios reproduzíveis, continuidade entre provedores permanece uma meta de produto em validação.`,
+Vamos registrar a versão, os modelos, a tarefa de teste, o que foi preservado e as limitações observadas. O histórico ordenado chegou ao modelo B nos dois smokes; a conclusão da tarefa não passou em nenhum. Até uma execução completa com critérios reproduzíveis, continuidade entre provedores permanece uma meta de produto em validação.`,
     contentEn: `### The question behind the product
 
 When a task starts with one model and someone chooses another later, should the work have to start over? AetherCore explores an experience where conversation, files, and tools stay in one workspace while the inference provider can be selected for the task.
@@ -144,19 +150,25 @@ When a task starts with one model and someone chooses another later, should the 
 
 The goal is to keep one workspace as the place where work happens while letting people choose another model for the task. Switching providers alone does not guarantee continuity: we need to verify what history reaches the next model, what it can recover, and which tools remain available.
 
-### Initial result and remaining validation
+### What the two smokes actually validated
 
-On December 21, 2026, a real Kaggle smoke used `qwen2.5:0.5b` and `smollm2:135m` with the Kernel Host. Inspection confirmed that the second model received the user's messages, model A's prior answer, and the new question in the correct order. A separate rubric asked B to return a 26-character synthetic code; B produced a two-character answer and the overall check failed. The receipt does not store the answer text.
+On December 20, 2026 (BRT), two Kaggle smokes used the Kernel Host with Ollama on CPU, without an accelerator. The first pair was `qwen2.5:0.5b` → `smollm2:135m`; the second was `qwen2.5:0.5b` → `smollm2:1.7b-instruct-q4_K_M`, on candidate `d426482f`. The consolidated receipt records that history reached model B in the expected order in both runs.
 
-This verifies history transport for that pair and scenario, but it does not complete the end-to-end task. The reason for the short output is unproven; limited capacity of the small model is one hypothesis. We still need a run with a more capable model, and evaluations of quality, recovered context, tool calls, and provider differences. We do not claim every model can run every tool.
+In both runs, however, B failed a separate rubric asking it to return an exact 26-character synthetic marker. Both overall runs failed. The response text was not stored, so we do not assign a cause or infer general quality. The [sanitized technical receipt](/evidence/aethercore-model-switch-kaggle-2026-12-20.md) records the SHAs, models, digests, hashes, and limits.
+
+This confirms history transport in these specific scenarios and model pairs; it does not prove end-to-end task completion. We still need predefined quality evaluation, recovered-context checks, tool calls, and provider comparisons. We do not claim every model can run every tool.
 
 ### The data boundary
 
 When a local model and endpoint are configured, inference may run on the device. When an external service is selected, the content included in the request is sent to that configured service. Check the destination before using real information; choosing a model does not show that the entire application is offline.
 
+### Product and business direction
+
+AetherCore's direction is a core product accessible to the general public, with open models selectable as plugins and a workspace that stays with the task. For organizations, we are exploring a future licensed offer for scale, administration, and support; that module and its terms are not yet a launched offer. Local inference and reduced telemetry are product goals, while the application's network-flow audit remains open. We therefore do not claim “zero telemetry.”
+
 ### How we will report results
 
-We will record the version, models, test task, what carried over, and observed limitations. Ordered history reached model B in this run; task completion did not pass. Until a full run passes with reproducible criteria, provider continuity remains a product goal under validation.`,
+We will record the version, models, test task, what carried over, and observed limitations. Ordered history reached model B in both smokes; task completion failed in both. Until a full run passes with reproducible criteria, provider continuity remains a product goal under validation.`,
   },
   {
     id: "aethercore-beta-status-2026-11",
