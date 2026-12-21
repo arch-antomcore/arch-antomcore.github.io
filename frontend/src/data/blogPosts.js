@@ -1,5 +1,56 @@
 export const BLOG_POSTS = [
   {
+    id: "aethercore-privacy-boundaries-2026-12",
+    title: "IA local e transparência: saiba para onde vai seu pedido",
+    titleEn: "Local AI and transparency: know where your prompt goes",
+    excerpt: "Com um modelo local configurado, a inferência pode acontecer no dispositivo. Em provedores remotos, o conteúdo enviado segue para o serviço escolhido. Nosso objetivo é reduzir telemetria onde possível e publicar evidência antes de fazer uma promessa ampla.",
+    excerptEn: "With a local model configured, inference may run on-device. With a remote provider, submitted content goes to the service you selected. Our goal is to reduce telemetry where possible and publish evidence before making a blanket promise.",
+    version: "Nota de produto · 2026.12",
+    author: { name: "Matheus Peres", avatar: "/founder.jpg" },
+    date: "20 de dezembro de 2026 · nota de produto",
+    dateEn: "December 20, 2026 · product note",
+    readTime: "4 min read",
+    tags: ["Privacidade", "Local-first", "Beta"],
+    content: `### Privacidade começa pelo caminho dos dados
+
+O AetherCore pode ser configurado para trabalhar com modelos locais ou provedores externos. Com um modelo e endpoint locais configurados, a inferência pode ocorrer no dispositivo. Quando você escolhe um provedor remoto, o conteúdo incluído no pedido de inferência segue para aquele serviço. A escolha do modelo muda essa fronteira; não prova, por si só, que o restante do aplicativo não usa a rede.
+
+### O que queremos dizer com menos telemetria
+
+Nosso objetivo é reduzir telemetria sempre que isso for tecnicamente possível e tornar qualquer tráfego necessário claro. Isso inclui separar pedidos enviados ao provedor, atualizações e diagnósticos, em vez de juntar tudo sob um rótulo genérico.
+
+### Por que ainda não dizemos “zero telemetria”
+
+Uma promessa absoluta precisa ser verificada no pacote exato que as pessoas vão instalar. Precisamos observar a primeira execução, as configurações, os fluxos de erro e atualização, além de distinguir inferência local de chamadas a serviços externos. Uma captura de uma sessão ou de um checkout não prova o comportamento de todas as versões.
+
+### Como vamos publicar a evidência
+
+Antes do beta, queremos registrar a versão e o hash do pacote, o destino e a finalidade de cada conexão observada e quais controles a pessoa pode usar. Não publicaremos prompts ou dados pessoais nos recibos. Até essa revisão do pacote, “zero telemetria” continua sendo uma meta para onde for possível, não uma afirmação global comprovada.
+
+### O que você pode fazer agora
+
+Confira o modelo e o endpoint selecionados, use dados sintéticos ao avaliar um fluxo novo e confirme quais arquivos e ferramentas entram no pedido. Se escolher um serviço remoto, revise também as regras de dados daquele provedor.`,
+    contentEn: `### Privacy starts with the data path
+
+AetherCore can be configured to work with local models or external providers. With a local model and endpoint configured, inference may run on-device. When you choose a remote provider, the content included in the inference request goes to that service. Choosing a model changes this boundary; by itself, it does not prove that the rest of the application never uses the network.
+
+### What we mean by less telemetry
+
+Our goal is to reduce telemetry wherever technically possible and make any necessary traffic clear. That means separating provider requests, updates, and diagnostics instead of grouping everything under a vague label.
+
+### Why we do not yet say “zero telemetry”
+
+An absolute promise has to be verified against the exact package people will install. We need to observe first run, settings, error and update flows, and distinguish local inference from calls to external services. A capture from one session or checkout cannot prove the behavior of every version.
+
+### How we will publish the evidence
+
+Before beta, we want to record the package version and hash, the destination and purpose of each observed connection, and the controls available to the user. We will not publish prompts or personal data in those receipts. Until the package review is complete, “zero telemetry” remains a goal wherever possible, not a proven global claim.
+
+### What you can do today
+
+Check the selected model and endpoint, use synthetic data when evaluating a new workflow, and confirm which files and tools are included in a request. If you choose a remote service, review that provider’s data terms too.`,
+  },
+  {
     id: "aethercore-model-continuity-2026-12",
     title: "Trocar de modelo sem recomeçar? O desafio da continuidade.",
     titleEn: "Switching models without starting over: the continuity challenge",
