@@ -18,7 +18,7 @@ const EcosystemSection = () => {
     {
       id: "aethercore",
       name: "AetherCore",
-      badge: isPt ? "Beta privada · Local-first" : "Private beta · Local-first",
+      badge: isPt ? "Beta em preparação · Local-first" : "Beta in preparation · Local-first",
       badgeColor: "bg-[#0038FF]/10 text-[#0038FF] border-[#0038FF]/20",
       status: isPt ? "Em desenvolvimento" : "In development",
       logo: "/assets/img/brand/logo-aether.png",
