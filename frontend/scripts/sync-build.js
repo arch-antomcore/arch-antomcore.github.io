@@ -51,7 +51,17 @@ function renderRouteHtml(indexHtml, route) {
   html = swap(html, /(<meta property="og:description" content=")[^"]*(")/, `$1${description}$2`);
   html = swap(html, /(<meta property="twitter:title" content=")[^"]*(")/, `$1${title}$2`);
   html = swap(html, /(<meta property="twitter:description" content=")[^"]*(")/, `$1${description}$2`);
-  // Home-only structured data blocks (FAQ) stay on the home entrypoint.
+  // The source JSON-LD describes the home page. Do not copy its product and
+  // FAQ claims onto unrelated route entrypoints.
+  if (route !== "/") {
+    html = html.replace(
+      /<script\b(?=[^>]*\btype=["']application\/ld\+json["'])[^>]*>[\s\S]*?<\/script>/gi,
+      "",
+    );
+    if (/<script\b(?=[^>]*\btype=["']application\/ld\+json["'])[^>]*>/i.test(html)) {
+      throw new Error("Home-only JSON-LD remained in a non-home route entrypoint.");
+    }
+  }
   const homeTitle = new RegExp(escapeRegExp(escapeHtml(home.title)), "g");
   html = html.replace(homeTitle, title);
   return html;
