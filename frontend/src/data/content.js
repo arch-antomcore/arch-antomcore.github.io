@@ -20,7 +20,7 @@ export const STACK = [
 export const CONTENT_PT = {
   BRAND: {
     name: "AetherCore",
-    version: "beta em preparação · v0.6.0",
+    version: "beta por convite em preparação · v0.6.0",
     tagline: "IA para trabalho real",
     copyright: "© 2026 AetherCore. IA local-first. Curitiba, Brasil. Contato: business@exvorn.tech",
   },
@@ -41,11 +41,11 @@ export const CONTENT_PT = {
   ],
   FOOTER_LINKS: [],
   HOME: {
-    badge: "beta em preparação · v0.6.0",
+    badge: "beta por convite em preparação · v0.6.0",
     heroStatus: "IA local-first · acesso antecipado",
     aether: {
       eyebrow: "IA local-first para fluxos de trabalho",
-      eyebrowRight: "BETA EM PREPARAÇÃO · v0.6.0",
+      eyebrowRight: "BETA POR CONVITE EM PREPARAÇÃO · v0.6.0",
       headline: { l1: "IA para", l2: "trabalho real.", l3a: "Com", l3b: "controle." },
       sub: "Uma aplicação desktop que reúne modelos de IA, arquivos e ferramentas em um fluxo de trabalho com escopo definido. Escolha execução local ou conecte serviços externos quando fizer sentido.",
       consoleLabel: "Console AetherCore",
@@ -277,7 +277,7 @@ export const CONTENT_PT = {
     kicker: "faq · beta", title: ["Perguntas diretas", "sobre o AetherCore."], lead: "O produto está em desenvolvimento. Confira o modelo, os dados e as ferramentas de cada fluxo.",
     items: [
       { q: "O que significa local-first?", a: "É uma prioridade de arquitetura para manter mais processamento perto do usuário. O caminho real depende do modelo e das integrações." },
-      { q: "O AetherCore está disponível?", a: "Estamos organizando o acesso antecipado por convite. Entre em contato para conhecer os fluxos e participar da próxima etapa de testes." },
+      { q: "O AetherCore está disponível?", a: "Estamos preparando o acesso antecipado por convite. Entre em contato para conversar sobre os fluxos e manifestar interesse na próxima etapa de testes." },
       { q: "Qual é a direção de acesso e receita?", a: "Nossa direção atual é oferecer um núcleo gratuito a pessoas e organizações. Quando um modelo e endpoint locais são configurados, a inferência pode ocorrer no hardware escolhido; isso não significa que todo o aplicativo funcione offline. Módulos de escala, implantação, suporte, governança, licenças e fontes de receita ainda precisam ser definidos." },
       { q: "Meus arquivos ficam no dispositivo?", a: "Arquivos podem ser selecionados em um workspace local. Se um modelo ou integração remota receber esse conteúdo, ele pode sair do dispositivo." },
       { q: "O produto funciona totalmente offline?", a: "Não prometemos funcionamento totalmente offline. Com modelo e endpoint locais configurados, a inferência pode ocorrer no dispositivo; atualizações e integrações podem usar a rede." },
@@ -423,7 +423,7 @@ export const CONTENT_PT = {
 export const CONTENT_EN = {
   BRAND: {
     name: "AetherCore",
-    version: "beta in preparation · v0.6.0",
+    version: "invitation-only beta in preparation · v0.6.0",
     tagline: "AI for real work",
     copyright: "© 2026 AetherCore. Local-first AI. Curitiba, Brazil. Contact: business@exvorn.tech",
   },
@@ -444,11 +444,11 @@ export const CONTENT_EN = {
   ],
   FOOTER_LINKS: [],
   HOME: {
-    badge: "beta in preparation · v0.6.0",
+    badge: "invitation-only beta in preparation · v0.6.0",
     heroStatus: "Local-first AI · early access",
     aether: {
       eyebrow: "Local-first AI for file-based work",
-      eyebrowRight: "BETA IN PREPARATION · v0.6.0",
+      eyebrowRight: "INVITATION-ONLY BETA IN PREPARATION · v0.6.0",
       headline: { l1: "AI for", l2: "real work.", l3a: "With", l3b: "control." },
       sub: "A desktop app that brings AI models, files, and tools into a focused workflow. Choose local execution or connect external services when they fit the task.",
       consoleLabel: "AetherCore Console",
@@ -680,7 +680,7 @@ export const CONTENT_EN = {
     kicker: "faq · beta", title: ["Direct answers", "about AetherCore."], lead: "The product is in development. Check the model, data, and tools used by each workflow.",
     items: [
       { q: "What does local-first mean?", a: "It is an architecture priority to keep more processing close to the user. The actual path depends on configured models and integrations." },
-      { q: "Is AetherCore available?", a: "We are organizing invitation-based early access. Get in touch to discuss workflows and the next test phase." },
+      { q: "Is AetherCore available?", a: "We’re preparing invitation-only early access. Contact us to discuss workflows and express interest in the next test phase." },
       { q: "What is the access and revenue direction?", a: "Our current direction is to offer a free core to individuals and organizations. When a local model and endpoint are configured, inference may run on the selected hardware; that does not mean the entire app works offline. Scale modules, deployment, support, governance, licenses, and revenue sources still need to be defined." },
       { q: "Do my files stay on the device?", a: "Files can be selected in a local workspace. If a remote model or integration receives that content, it may leave the device." },
       { q: "Does the product work fully offline?", a: "We do not promise fully offline operation. With a local model and endpoint configured, inference may run on-device; updates and integrations may use the network." },
