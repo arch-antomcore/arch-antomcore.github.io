@@ -1,4 +1,4 @@
-// Restored from the site's Git history at 035de54 (2026-09-02).
+// Restored from the last full pre-removal snapshot: 4f00ddc (2026-11-03).
 // Original post text is preserved; historical status is added for display.
 const LEGACY_BLOG_POSTS = [
   {
