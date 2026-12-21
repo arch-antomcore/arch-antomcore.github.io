@@ -116,8 +116,8 @@ const Sobre = () => {
                     </h4>
                     <p>
                       {language === "en"
-                        ? "The selected model and connected services define each data path. Our direction is a free core for individuals and organizations; the offer and any organizational modules, licenses, deployment, and support still need definition."
-                        : "O modelo selecionado e os serviços conectados definem o caminho dos dados. Nossa direção é um núcleo gratuito para pessoas e organizações; a oferta e quaisquer módulos, licenças, implantação e suporte organizacionais ainda precisam ser definidos."}
+                        ? "The selected model or provider sets where content sent for inference goes. Update connections, integrations, and other traffic depend on configuration and remain under review. Our direction is a free core for individuals and organizations; the offer and organizational modules, licenses, deployment, and support still need definition."
+                        : "O modelo ou provedor selecionado define o destino do conteúdo enviado à inferência. Atualizações, integrações e outros fluxos dependem da configuração e seguem em revisão. Nossa direção é um núcleo gratuito para pessoas e organizações; a oferta e os módulos, licenças, implantação e suporte organizacionais ainda precisam ser definidos."}
                     </p>
                   </div>
                 </div>
