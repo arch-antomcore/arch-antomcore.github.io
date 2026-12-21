@@ -24,8 +24,8 @@ const Ecossistema = () => {
       logoClass: "w-full h-full object-contain",
       headline: isPt ? "Agente de IA para tarefas com arquivos" : "AI agent for file-based tasks",
       desc: isPt
-        ? "Agente de IA em beta com modelos locais e provedores externos opcionais; o caminho dos dados depende da configuração."
-        : "AI agent in beta with local models and optional external providers; data paths depend on configuration.",
+        ? "Agente de IA para tarefas com arquivos, com modelos locais e provedores externos opcionais; o caminho dos dados depende da configuração."
+        : "AI agent for file-based tasks, with local models and optional external providers; data paths depend on configuration.",
       cta: {
         label: isPt ? "Explorar AetherCore" : "Explore AetherCore",
         to: "/produto",
@@ -63,8 +63,8 @@ const Ecossistema = () => {
           lines={isPt ? ["O Ecossistema", "de Projetos", "da Exvorn."] : ["The Exvorn", "Project", "Ecosystem."]}
           lead={
             isPt
-              ? "A Exvorn desenvolve o AetherCore em beta e o MonitorSmith. Conheça os projetos e o estágio de cada iniciativa."
-              : "Exvorn is developing AetherCore in beta and MonitorSmith. Explore the projects and the current stage of each initiative."
+              ? "A Exvorn prepara o beta por convite do AetherCore e desenvolve o MonitorSmith. Conheça os projetos e o estágio de cada iniciativa."
+              : "Exvorn is preparing the invitation-only AetherCore beta and developing MonitorSmith. Explore the projects and the current stage of each initiative."
           }
           ghostWord={isPt ? "Ecosystem" : "Ecossistema"}
           primary={{

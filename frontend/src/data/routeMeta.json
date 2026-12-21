@@ -21,7 +21,7 @@
       "description": "Explore o runtime em Rust, workspaces, ferramentas, escolha de modelos locais ou conectados e etapas de revisão do AetherCore."
     },
     "/plugins": {
-      "title": "Integrações — AetherCore em beta",
+      "title": "Integrações — AetherCore",
       "description": "Conectores e integrações podem encaminhar dados a serviços externos. Disponibilidade e limites dependem da configuração."
     },
     "/casos-de-uso": {
@@ -33,8 +33,8 @@
       "description": "Princípios de produto para modelos locais, conexões visíveis e revisão humana, com limites declarados."
     },
     "/faq": {
-      "title": "FAQ — AetherCore beta",
-      "description": "Respostas sobre disponibilidade, operação local, conexões externas, segurança e limites do beta."
+      "title": "FAQ — AetherCore",
+      "description": "Respostas sobre o acesso por convite em preparação, operação local, conexões externas, segurança e limites do AetherCore."
     },
     "/blog": {
       "title": "Notas de engenharia — AetherCore",

@@ -145,7 +145,7 @@ export const CONTENT_PT = {
       "Quer conhecer o projeto de perto? Manda um email para business@exvorn.tech ou fala direto com o fundador no LinkedIn. Sem formulário, sem fila, só uma conversa real.",
     notice: "📬 Contato comercial: business@exvorn.tech · Ou fale conosco pelo LinkedIn.",
     linkedinButton: "Falar com o CEO no LinkedIn",
-    button: "Entrar na lista beta",
+    button: "Falar sobre o beta por convite",
     details: [
       { k: "acesso", v: "por convite" },
       { k: "região", v: "Curitiba / remoto" },
@@ -548,7 +548,7 @@ export const CONTENT_EN = {
       "Want to get closer to the project? Send an email to business@exvorn.tech or reach out directly to the founder on LinkedIn. No forms, no queues, just a real conversation.",
     notice: "📬 Business contact: business@exvorn.tech · Or reach us on LinkedIn.",
     linkedinButton: "Talk to the CEO on LinkedIn",
-    button: "Join beta list",
+    button: "Ask about the invitation-only beta",
     details: [
       { k: "access", v: "invite-only" },
       { k: "location", v: "Curitiba / remote" },

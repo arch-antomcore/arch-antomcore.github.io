@@ -6,8 +6,8 @@ import { SpotlightCard } from "@/components/site/interactions";
 import { useTranslation } from "@/hooks/useTranslation";
 
 /**
- * EcosystemSection - Shows the AetherCore beta and MonitorSmith:
- * 1. AetherCore (Local-first AI beta)
+ * EcosystemSection - Shows the AetherCore invitation-only beta in preparation and MonitorSmith:
+ * 1. AetherCore (local-first AI; invitation-only beta in preparation)
  * 2. MonitorSmith (Hardware & System Telemetry)
  */
 const EcosystemSection = () => {
@@ -26,8 +26,8 @@ const EcosystemSection = () => {
       logoContainer: "border-[#0038FF]/20 bg-white p-2",
       headline: isPt ? "Agente de IA para tarefas com arquivos" : "AI agent for file-based tasks",
       desc: isPt
-        ? "Agente de IA em beta com modelos locais e provedores externos opcionais; o caminho dos dados depende da configuração."
-        : "AI agent in beta with local models and optional external providers; data paths depend on configuration.",
+        ? "Agente de IA para tarefas com arquivos, com modelos locais e provedores externos opcionais; o caminho dos dados depende da configuração."
+        : "AI agent for file-based tasks, with local models and optional external providers; data paths depend on configuration.",
       tags: ["Rust / Axum", "Modelos locais", "Conexões opcionais"],
       cta: {
         label: isPt ? "Explorar AetherCore" : "Explore AetherCore",
