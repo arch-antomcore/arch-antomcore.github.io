@@ -3,7 +3,7 @@ import { ArrowUpRight, ChatCircle as MessageCircle, LinkedinLogo as Linkedin } f
 import { useTranslation } from "@/hooks/useTranslation";
 import { Container, Reveal } from "@/components/site/primitives";
 import { MEDIA, MediaCredit } from "@/components/aether/GlassMedia";
-import { useReducedMotion } from "@/lib/motionPreference";
+import { useReducedMotion } from "../../lib/motionPreference";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/matheus-peres-da-silva/";
 
