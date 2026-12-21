@@ -19,7 +19,7 @@ const Sustentabilidade = () => {
           lines={SUSTENTABILIDADE.title}
           lead={SUSTENTABILIDADE.lead}
           ghostWord={language === "en" ? "Green" : "Verde"}
-          primary={{ label: language === "en" ? "Request early access" : "Solicitar acesso antecipado", to: "/#cta" }}
+          primary={{ label: language === "en" ? "Follow the public beta" : "Acompanhar o beta público", to: "/#cta" }}
           secondary={{ label: language === "en" ? "See the product" : "Ver o produto", to: "/produto" }}
         />
       </div>
@@ -27,16 +27,16 @@ const Sustentabilidade = () => {
       <ImageBand
         media={MEDIA.forest}
         testId="sust-image-band"
-        kicker={language === "en" ? "Silent computing" : "Computação silenciosa"}
+        kicker={language === "en" ? "Energy use and measurement" : "Consumo de energia e medição"}
         lines={
           language === "en"
-            ? [{ t: "Intelligence that" }, { t: "doesn't evaporate" }, { t: "rivers.", serif: true }]
-            : [{ t: "Inteligência que" }, { t: "não evapora" }, { t: "rios.", serif: true }]
+            ? [{ t: "Measure before" }, { t: "claiming" }, { t: "savings.", serif: true }]
+            : [{ t: "Medir antes de" }, { t: "afirmar" }, { t: "economia.", serif: true }]
         }
         caption={
           language === "en"
-            ? "Every local inference skips a round trip to a hyperscale data center — no water for cooling, no redundant network hops, no idle racks."
-            : "Cada inferência local dispensa uma viagem até um data center de hiperescala — sem água para resfriamento, sem saltos de rede redundantes, sem racks ociosos."
+            ? "Local inference may reduce calls to remote providers, but it uses energy on the selected hardware. Its impact depends on the model, device, runtime, utilization, and electricity mix. We have not yet measured energy or water savings."
+            : "A inferência local pode reduzir chamadas a provedores remotos, mas consome energia no hardware escolhido. O impacto depende do modelo, dispositivo, runtime, utilização e matriz elétrica. Ainda não medimos economia de energia ou água."
         }
       />
 

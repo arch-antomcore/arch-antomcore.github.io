@@ -16,6 +16,8 @@ describe("cinematic pointer interactions", () => {
   let frames;
   let nextFrame;
   let finePointer;
+  let reducedMotion;
+  let onMotionChange;
   let previousMatchMedia;
   let hiddenDescriptor;
 
@@ -24,12 +26,19 @@ describe("cinematic pointer interactions", () => {
     frames = new Map();
     nextFrame = 0;
     finePointer = true;
+    reducedMotion = false;
+    onMotionChange = null;
     previousMatchMedia = window.matchMedia;
-    window.matchMedia = jest.fn((query) => ({
-      matches: query.includes("pointer: fine") ? finePointer : true,
-      addEventListener: jest.fn(),
-      removeEventListener: jest.fn(),
-    }));
+    window.matchMedia = jest.fn((query) => {
+      const isPointerQuery = query.includes("pointer: fine");
+      return {
+        matches: isPointerQuery ? finePointer : reducedMotion,
+        addEventListener: jest.fn((_event, listener) => {
+          if (!isPointerQuery) onMotionChange = listener;
+        }),
+        removeEventListener: jest.fn(),
+      };
+    });
     hiddenDescriptor = Object.getOwnPropertyDescriptor(document, "hidden");
     Object.defineProperty(document, "hidden", { configurable: true, value: false });
     jest.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
@@ -85,7 +94,7 @@ describe("cinematic pointer interactions", () => {
     expect(wrapper.style.willChange).toBe("");
   });
 
-  it("ignores old reduction settings and cancels work on unmount", () => {
+  it("ignores legacy API changes and cancels work on unmount", () => {
     const wrapper = render();
     pointer(wrapper, "pointermove");
     flushFrames();
@@ -97,6 +106,17 @@ describe("cinematic pointer interactions", () => {
     expect(wrapper.style.transform).not.toBe("");
     act(() => root.unmount());
     root = null;
+    expect(frames.size).toBe(0);
+    expect(wrapper.style.transform).toBe("");
+    expect(wrapper.style.willChange).toBe("");
+  });
+
+  it("stops pointer transforms when the system requests reduced motion", () => {
+    const wrapper = render();
+    reducedMotion = true;
+    act(() => onMotionChange?.());
+    pointer(wrapper, "pointermove");
+    flushFrames();
     expect(frames.size).toBe(0);
     expect(wrapper.style.transform).toBe("");
     expect(wrapper.style.willChange).toBe("");

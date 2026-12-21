@@ -6,8 +6,8 @@ import { SpotlightCard } from "@/components/site/interactions";
 import { useTranslation } from "@/hooks/useTranslation";
 
 /**
- * EcosystemSection - Shows the AetherCore beta and MonitorSmith:
- * 1. AetherCore (Local-first AI beta)
+ * EcosystemSection - Shows the AetherCore public beta in preparation and MonitorSmith:
+ * 1. AetherCore (local-first AI; public beta in preparation)
  * 2. MonitorSmith (Hardware & System Telemetry)
  */
 const EcosystemSection = () => {
@@ -18,7 +18,7 @@ const EcosystemSection = () => {
     {
       id: "aethercore",
       name: "AetherCore",
-      badge: isPt ? "Beta · Local-first" : "Beta · Local-first",
+      badge: isPt ? "Beta público em preparação · Local-first" : "Public beta in preparation · Local-first",
       badgeColor: "bg-[#0038FF]/10 text-[#0038FF] border-[#0038FF]/20",
       status: isPt ? "Em desenvolvimento" : "In development",
       logo: "/assets/img/brand/logo-aether.png",
@@ -26,8 +26,8 @@ const EcosystemSection = () => {
       logoContainer: "border-[#0038FF]/20 bg-white p-2",
       headline: isPt ? "Agente de IA para tarefas com arquivos" : "AI agent for file-based tasks",
       desc: isPt
-        ? "Agente de IA em beta com modelos locais e provedores externos opcionais; o caminho dos dados depende da configuração."
-        : "AI agent in beta with local models and optional external providers; data paths depend on configuration.",
+        ? "Agente de IA para tarefas com arquivos, com modelos locais e provedores externos opcionais; o caminho dos dados depende da configuração."
+        : "AI agent for file-based tasks, with local models and optional external providers; data paths depend on configuration.",
       tags: ["Rust / Axum", "Modelos locais", "Conexões opcionais"],
       cta: {
         label: isPt ? "Explorar AetherCore" : "Explore AetherCore",
@@ -77,7 +77,7 @@ const EcosystemSection = () => {
             <Reveal key={p.id} delay={i * 0.1}>
               <SpotlightCard
                 as="article"
-                className="flex h-full flex-col justify-between rounded-[32px] bg-[#fbf9f2] border border-[#211d18]/10 p-8 hover:border-[#211d18]/30 hover:shadow-xl transition-all duration-500"
+                className="flex h-full flex-col justify-between rounded-[32px] bg-[var(--card)] border border-[#211d18]/10 p-8 hover:border-[#211d18]/30 hover:shadow-xl transition-all duration-500"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-6">
@@ -130,7 +130,7 @@ const EcosystemSection = () => {
                       href={p.cta.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-2 bg-[#211d18] text-[#fbf9f2] text-xs uppercase tracking-[0.15em] font-semibold px-5 py-3 rounded-full hover:bg-[#0038FF] transition-all duration-300 shadow-md cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 bg-[#211d18] text-[var(--card)] text-xs uppercase tracking-[0.15em] font-semibold px-5 py-3 rounded-full hover:bg-[#0038FF] transition-all duration-300 shadow-md cursor-pointer"
                     >
                       {p.cta.label}
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -138,7 +138,7 @@ const EcosystemSection = () => {
                   ) : p.cta.active ? (
                     <Link
                       to={p.cta.to}
-                      className="w-full flex items-center justify-center gap-2 bg-[#0038FF] text-[#fbf9f2] text-xs uppercase tracking-[0.15em] font-semibold px-5 py-3 rounded-full hover:bg-[#211d18] transition-all duration-300 shadow-md"
+                      className="w-full flex items-center justify-center gap-2 bg-[#0038FF] text-[var(--card)] text-xs uppercase tracking-[0.15em] font-semibold px-5 py-3 rounded-full hover:bg-[#211d18] transition-all duration-300 shadow-md"
                     >
                       {p.cta.label}
                       <ArrowRight className="w-3.5 h-3.5" />

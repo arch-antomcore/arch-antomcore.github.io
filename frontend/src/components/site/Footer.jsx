@@ -188,15 +188,24 @@ const Footer = () => {
               viewport={{ once: true, margin: "-50px" }}
               variants={{
                 visible: {
-                  transition: { staggerChildren: 0.1, delayChildren: 0.2 }
+                  transition: {
+                    staggerChildren: shouldReduceMotion ? 0 : 0.1,
+                    delayChildren: shouldReduceMotion ? 0 : 0.2,
+                  }
                 }
               }}
               className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-5 p-8 md:p-12 relative z-10"
             >
               <motion.div 
                 variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+                  hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+                  }
                 }}
                 className="md:col-span-2 flex flex-col items-start gap-4"
               >
@@ -218,8 +227,8 @@ const Footer = () => {
 
                 <p className="text-sm text-[#211d18]/60 max-w-sm leading-relaxed mt-2 pointer-events-auto">
                   {language === "pt"
-                    ? "IA local-first em beta, com modelos configuráveis e limites documentados."
-                    : "Local-first AI in beta, with configurable models and documented limits."}
+                    ? "IA local-first com beta público em preparação, modelos configuráveis e limites documentados."
+                    : "Local-first AI with a public beta in preparation, configurable models, and documented limits."}
                 </p>
                 <a
                   href="mailto:business@exvorn.tech"
@@ -234,8 +243,14 @@ const Footer = () => {
               {/* Col 2: Produto */}
               <motion.div 
                 variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+                  hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+                  }
                 }}
                 className="flex flex-col gap-4 pointer-events-auto"
               >
@@ -271,8 +286,14 @@ const Footer = () => {
               {/* Col 3: Explorar */}
               <motion.div 
                 variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+                  hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+                  }
                 }}
                 className="flex flex-col gap-4 pointer-events-auto"
               >
@@ -297,8 +318,14 @@ const Footer = () => {
               {/* Col 4: Suporte */}
               <motion.div 
                 variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+                  hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+                  }
                 }}
                 className="flex flex-col gap-4 pointer-events-auto"
               >
@@ -340,7 +367,7 @@ const Footer = () => {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <div className="flex items-center rounded-full bg-[#ece7da] border border-[#211d18]/10 p-0.5">
+              <div className="flex items-center rounded-full bg-[var(--paper-deep)] border border-[#211d18]/10 p-0.5">
                 <button
                   onClick={() => setLanguage("pt")}
                   className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all duration-200 ${
@@ -363,7 +390,7 @@ const Footer = () => {
                 </button>
               </div>
 
-              <div className="rounded-full bg-[#ece7da] border border-[#211d18]/10 px-3.5 py-1 flex items-center gap-2">
+              <div className="rounded-full bg-[var(--paper-deep)] border border-[#211d18]/10 px-3.5 py-1 flex items-center gap-2">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-zinc-500/60 opacity-75 animate-ping" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#211d18]/40" />
@@ -379,7 +406,7 @@ const Footer = () => {
                 onClick={scrollToTop}
                 data-testid="footer-back-to-top"
                 aria-label={language === "pt" ? "Voltar ao topo" : "Back to top"}
-                className="group flex h-9 w-9 items-center justify-center rounded-full border border-[#211d18]/10 bg-[#ece7da] hover:bg-[#f4f1e8] hover:border-[#211d18]/20 text-[#211d18]/60 hover:text-[#211d18] transition-all duration-200 cursor-pointer"
+                className="group flex h-9 w-9 items-center justify-center rounded-full border border-[#211d18]/10 bg-[var(--paper-deep)] hover:bg-[#f4f1e8] hover:border-[#211d18]/20 text-[#211d18]/60 hover:text-[#211d18] transition-all duration-200 cursor-pointer"
               >
                 <ArrowUp
                   className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5"

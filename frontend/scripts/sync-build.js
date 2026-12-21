@@ -25,6 +25,18 @@ function copyDir(src, dest) {
   }
 }
 
+function stripHomeJsonLd(html, route) {
+  const routeHtml = html.replace(
+    /<script\b(?=[^>]*\s+type\s*=\s*(?:["']application\/ld\+json["']|application\/ld\+json(?=\s|>)))[^>]*>[\s\S]*?<\/script>/gi,
+    "",
+  );
+  const homeJsonLdOpenTag = /<script\b(?=[^>]*\s+type\s*=\s*(?:["']application\/ld\+json["']|application\/ld\+json(?=\s|>)))[^>]*>/i;
+  if (homeJsonLdOpenTag.test(routeHtml)) {
+    throw new Error(`Home-only JSON-LD remained in route entrypoint: ${route}`);
+  }
+  return routeHtml;
+}
+
 /* Bake per-route <title>, description, canonical and OG tags into each static
    entrypoint so crawlers and AI agents see the right metadata without JS. */
 function renderRouteHtml(indexHtml, route) {
@@ -51,7 +63,8 @@ function renderRouteHtml(indexHtml, route) {
   html = swap(html, /(<meta property="og:description" content=")[^"]*(")/, `$1${description}$2`);
   html = swap(html, /(<meta property="twitter:title" content=")[^"]*(")/, `$1${title}$2`);
   html = swap(html, /(<meta property="twitter:description" content=")[^"]*(")/, `$1${description}$2`);
-  // Home-only structured data blocks (FAQ) stay on the home entrypoint.
+  // The source JSON-LD describes the home page; keep it off other routes.
+  if (route !== "/") html = stripHomeJsonLd(html, route);
   const homeTitle = new RegExp(escapeRegExp(escapeHtml(home.title)), "g");
   html = html.replace(homeTitle, title);
   return html;
@@ -70,9 +83,13 @@ function createRouteEntrypoints(root) {
   for (const route of legacyRoutes) {
     const routeDir = path.join(root, route);
     fs.mkdirSync(routeDir, { recursive: true });
-    fs.copyFileSync(indexFile, path.join(routeDir, "index.html"));
+    fs.writeFileSync(path.join(routeDir, "index.html"), stripHomeJsonLd(indexHtml, route));
   }
-  fs.copyFileSync(indexFile, path.join(root, "404.html"));
+  const notFoundHtml = indexHtml.replace(
+    /(<meta name="robots" content=")[^"]*(")/,
+    "$1noindex, nofollow$2",
+  );
+  fs.writeFileSync(path.join(root, "404.html"), stripHomeJsonLd(notFoundHtml, "404.html"));
 }
 
 function writeSitemap(root) {

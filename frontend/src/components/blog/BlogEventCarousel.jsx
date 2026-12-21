@@ -12,6 +12,7 @@ import {
   Rocket
 } from "@phosphor-icons/react";
 import { useTranslation } from "../../hooks/useTranslation";
+import { useReducedMotion } from "../../lib/motionPreference";
 
 export const getNextCarouselIndex = (currentIndex, direction, cardCount) => {
   if (!cardCount) return 0;
@@ -59,6 +60,7 @@ const CircularEventBadge = ({ text }) => (
 
 export const BlogEventCarousel = () => {
   const { language } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
   const isPt = language === "pt";
   const scrollRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -119,15 +121,15 @@ export const BlogEventCarousel = () => {
     },
     {
       id: "release-status", icon: Code,
-      phase: isPt ? "05 · ACESSO" : "05 · ACCESS",
-      title: isPt ? "Acesso antecipado" : "Early access",
+      phase: isPt ? "05 · BETA" : "05 · BETA",
+      title: isPt ? "Beta público" : "Public beta",
       subtitle: isPt ? "Construa conosco" : "Build with us",
       description: isPt
-        ? "Estamos preparando acesso por convite e buscamos equipes que trabalham com arquivos para testar fluxos mensuráveis."
-        : "We are preparing invitation-based access and looking for teams working with files to test measurable workflows.",
-      metrics: isPt ? ["Beta", "Por convite", "Contato direto"] : ["Beta", "By invitation", "Direct contact"],
+        ? "Estamos preparando a distribuição pública do beta e fluxos mensuráveis para trabalho com arquivos."
+        : "We are preparing public beta distribution and measurable test workflows for file-based work.",
+      metrics: isPt ? ["Beta", "Acesso público", "Contato direto"] : ["Beta", "Open access when released", "Direct contact"],
       tag: isPt ? "ACESSO" : "ACCESS", highlight: isPt ? "Próxima etapa" : "Next step",
-      status: isPt ? "SOLICITE ACESSO" : "REQUEST ACCESS", badgeColor: "bg-[#CCFF00] text-black",
+      status: isPt ? "EM PREPARAÇÃO" : "IN PREPARATION", badgeColor: "bg-[#CCFF00] text-black",
     },
   ];
 
@@ -288,6 +290,15 @@ export const BlogEventCarousel = () => {
 
     const targetScrollLeft = getCardScrollLeft(container, cards[idx]);
 
+    if (shouldReduceMotion) {
+      const previousScrollBehavior = container.style.scrollBehavior;
+      container.style.scrollBehavior = "auto";
+      container.scrollLeft = targetScrollLeft;
+      container.style.scrollBehavior = previousScrollBehavior;
+      finishNavigation(idx);
+      return;
+    }
+
     container.scrollTo({
       left: targetScrollLeft,
       behavior: "smooth",
@@ -295,6 +306,25 @@ export const BlogEventCarousel = () => {
 
     waitForNavigation(container, idx, targetScrollLeft);
   };
+
+  useEffect(() => {
+    if (!shouldReduceMotion) return;
+    const container = scrollRef.current;
+    if (!container || navigationTargetRef.current === null) return;
+    const targetIndex = navigationTargetRef.current;
+    const card = getCards(container)[targetIndex];
+    if (!card) return;
+
+    cancelNavigation();
+    const previousScrollBehavior = container.style.scrollBehavior;
+    container.style.scrollBehavior = "auto";
+    container.scrollLeft = getCardScrollLeft(container, card);
+    container.style.scrollBehavior = previousScrollBehavior;
+    finishNavigation(targetIndex);
+    // These helpers are render-local and this effect only needs to run when
+    // the system preference changes to reduced motion.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shouldReduceMotion]);
 
   const scrollTo = (direction) => {
     const nextIdx = getNextCarouselIndex(
@@ -346,7 +376,7 @@ export const BlogEventCarousel = () => {
                 className="text-[clamp(2.2rem,6vw,4.2rem)] font-black leading-[0.9] tracking-tighter text-[#CCFF00] uppercase m-0 p-0"
                 style={{ 
                   fontFamily: '"Arial Black", Impact, sans-serif',
-                  textShadow: '1px 1px 0 #001A99, 2px 2px 0 #001A99, 3px 3px 0 #001A99, 4px 4px 0 #001A99, 5px 5px 0 #001A99, 6px 6px 0 #001A99, 7px 7px 0 #001A99, 8px 8px 0 #001A99'
+                  textShadow: '1px 1px 0 var(--aether-blue-deep), 2px 2px 0 var(--aether-blue-deep), 3px 3px 0 var(--aether-blue-deep), 4px 4px 0 var(--aether-blue-deep), 5px 5px 0 var(--aether-blue-deep), 6px 6px 0 var(--aether-blue-deep), 7px 7px 0 var(--aether-blue-deep), 8px 8px 0 var(--aether-blue-deep)'
                 }}
               >
                 {isPt ? "#AETHERCORE BETA" : "#AETHERCORE BETA"}
@@ -355,7 +385,7 @@ export const BlogEventCarousel = () => {
                 className="text-[clamp(2rem,5.5vw,3.8rem)] font-black leading-[0.9] tracking-tighter text-[#f7f4ec] uppercase m-0 p-0"
                 style={{ 
                   fontFamily: '"Arial Black", Impact, sans-serif',
-                  textShadow: '1px 1px 0 #001A99, 2px 2px 0 #001A99, 3px 3px 0 #001A99, 4px 4px 0 #001A99, 5px 5px 0 #001A99, 6px 6px 0 #001A99, 7px 7px 0 #001A99, 8px 8px 0 #001A99'
+                  textShadow: '1px 1px 0 var(--aether-blue-deep), 2px 2px 0 var(--aether-blue-deep), 3px 3px 0 var(--aether-blue-deep), 4px 4px 0 var(--aether-blue-deep), 5px 5px 0 var(--aether-blue-deep), 6px 6px 0 var(--aether-blue-deep), 7px 7px 0 var(--aether-blue-deep), 8px 8px 0 var(--aether-blue-deep)'
                 }}
               >
                 {isPt ? "DA ARQUITETURA AO USO" : "FROM ARCHITECTURE TO USE"}
@@ -427,7 +457,7 @@ export const BlogEventCarousel = () => {
                 className={`event-carousel-card flex-shrink-0 w-[290px] sm:w-[340px] md:w-[380px] rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 cursor-pointer relative overflow-hidden group border ${
                   isSelected
                     ? "bg-[#f7f4ec] text-[#211d18] shadow-2xl border-white scale-[1.02]"
-                    : "bg-[#001a80]/80 hover:bg-[#001a80]/90 text-[#f7f4ec] backdrop-blur-xl border-white/30 hover:border-[#CCFF00]/60 shadow-lg"
+                    : "bg-[color:var(--aether-blue-deep)]/80 hover:bg-[color:var(--aether-blue-deep)]/90 text-[#f7f4ec] backdrop-blur-xl border-white/30 hover:border-[#CCFF00]/60 shadow-lg"
                 }`}
               >
                 {/* Top Card Badge & Phase */}

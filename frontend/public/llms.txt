@@ -1,29 +1,36 @@
 # AetherCore / EXVORN.TECH
 
+## Status do candidato (20 de dezembro de 2026)
+
+Este texto descreve o produto e a estratégia; não comprova a prontidão de um candidato específico. A continuidade da tarefa entre provedores, compatibilidade, distribuição, instalação, atualização, rollback e validação visual do beta ainda exigem evidência por SHA, ambiente, escopo e recibo de execução. Não trate esta página como aprovação desses gates.
+
 Site oficial: https://exvorn.tech/
 Produto: https://exvorn.tech/produto
 Arquitetura: https://exvorn.tech/arquitetura
 Acesso antecipado: https://exvorn.tech/validacao
 Contato: business@exvorn.tech
-Fundador: Matheus Peres da Silva, Curitiba, Brasil.
 
 ## O produto
 
-AetherCore é uma aplicação desktop de IA para trabalho com arquivos. A interface em React/TypeScript se conecta a um runtime em Rust que coordena modelos, ferramentas, permissões e eventos. A aplicação integra modelos locais via Ollama e permite configurar provedores externos. Um workspace delimita logicamente o contexto da tarefa; etapas de revisão cobrem ações específicas.
+AetherCore é uma aplicação desktop para trabalho com arquivos. A interface em React/TypeScript se conecta a um runtime em Rust que coordena provedores, ferramentas, permissões e eventos. A configuração pode usar modelos locais via Ollama ou provedores externos. Disponibilidade, formatos e capacidades variam por integração.
 
-O caminho dos dados depende do modelo e das integrações escolhidas. Com um modelo local, a inferência acontece no hardware configurado pelo usuário. Um serviço externo recebe o conteúdo encaminhado a ele.
+Com um modelo e endpoint locais configurados, a inferência pode ocorrer no dispositivo. Ao usar um serviço externo, o conteúdo incluído no pedido é enviado ao serviço configurado. Atualizações, login e outras integrações podem usar a rede. “Local-first” descreve opções de execução; não é uma promessa de zero tráfego de todo o aplicativo.
+
+O runtime contém código para alternar provedores e preparar histórico portátil. A validação real de continuidade entre dois modelos no candidato de beta ainda está em andamento. Não inferir compatibilidade universal entre modelos ou ferramentas.
 
 ## Estratégia de acesso
 
-A EXVORN.TECH está preparando acesso antecipado por convite. A estratégia para o lançamento público prevê um núcleo local gratuito; implantação, suporte e governança para equipes compõem a frente comercial planejada, com proposta conforme o escopo.
+A estratégia planejada para lançamento público é oferecer um núcleo local gratuito ao público geral e explorar implantação, governança e suporte para organizações como serviços comerciais. A proposta, o escopo e os termos comerciais ainda estão em preparação; não descreve planos já disponíveis.
 
-## Engenharia
+## Evidências de engenharia
 
-Uma revisão local em novembro de 2026 aprovou 198 testes unitários selecionados nas crates Rust api, tools e aether-agentic, além do build e lint do frontend. As próximas etapas incluem distribuição, documentação de compatibilidade e pilotos com tarefas mensuráveis.
+Uma publicação de 6 de novembro de 2026 registra um snapshot de 198 testes unitários selecionados em crates Rust, mais checks locais de TypeScript, build e lint do frontend. Esse resultado é datado e limitado ao escopo daquele post; não valida o candidato atual nem deve ser apresentado como total atualizado.
+
+A matriz de compatibilidade, distribuição, instalação, atualização, rollback e validação visual do beta continuam em andamento. O status deve ser associado ao candidato e ao recibo de cada rodada.
 
 ## Leitura adicional
 
-- [Notas de produto](https://exvorn.tech/aether-updates-ai.md)
-- [Blog](https://exvorn.tech/blog)
+- [Notas de produto e engenharia](https://exvorn.tech/blog)
 - [FAQ](https://exvorn.tech/faq)
+- [Privacidade e caminhos de dados](https://exvorn.tech/privacidade)
 - [Materiais HackBrazil 2027](https://exvorn.tech/hackbrazil-2027/)

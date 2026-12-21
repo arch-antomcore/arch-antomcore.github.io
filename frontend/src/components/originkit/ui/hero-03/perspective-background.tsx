@@ -23,7 +23,7 @@ const TUNNEL_IMAGES = [
   { src: asset("3.png"), alt: "AetherCore Feature 3" },
 ];
 
-const AETHER_COLORS = ["#0038FF", "#211d18", "#d97706", "#7c2d12", "#ece7da", "#451a03"];
+const AETHER_COLORS = ["#0038ff", "#211d18", "#ccff00", "#08258f", "#eae6db", "#f7f4ec"];
 
 /**
  * Animated Three.js gallery tunnel.

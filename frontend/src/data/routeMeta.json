@@ -14,14 +14,14 @@
     },
     "/precos": {
       "title": "Modelo de acesso — AetherCore",
-      "description": "Nossa estratégia prevê núcleo local gratuito no lançamento público e soluções para equipes sob proposta. Acesso antecipado ao beta por convite."
+      "description": "Nossa direção é um núcleo gratuito para pessoas e organizações. A oferta ainda não está disponível; módulos e termos organizacionais seguem em definição."
     },
     "/arquitetura": {
       "title": "Arquitetura — AetherCore | Rust, workspaces e modelos configuráveis",
       "description": "Explore o runtime em Rust, workspaces, ferramentas, escolha de modelos locais ou conectados e etapas de revisão do AetherCore."
     },
     "/plugins": {
-      "title": "Integrações — AetherCore em beta",
+      "title": "Integrações — AetherCore",
       "description": "Conectores e integrações podem encaminhar dados a serviços externos. Disponibilidade e limites dependem da configuração."
     },
     "/casos-de-uso": {
@@ -33,12 +33,12 @@
       "description": "Princípios de produto para modelos locais, conexões visíveis e revisão humana, com limites declarados."
     },
     "/faq": {
-      "title": "FAQ — AetherCore beta",
-      "description": "Respostas sobre disponibilidade, operação local, conexões externas, segurança e limites do beta."
+      "title": "FAQ — AetherCore",
+      "description": "Respostas sobre o acesso por convite em preparação, operação local, conexões externas, segurança e limites do AetherCore."
     },
     "/blog": {
       "title": "Notas de engenharia — AetherCore",
-      "description": "Snapshots e notas de desenvolvimento que distinguem validações locais, limitações conhecidas e próximos passos."
+      "description": "Notas de engenharia do AetherCore: implementação, validações vinculadas a versões, limitações conhecidas e próximos passos."
     },
     "/sustentabilidade": {
       "title": "Impacto ambiental — AetherCore",
@@ -66,7 +66,7 @@
     },
     "/privacidade": {
       "title": "Privacidade — AetherCore | Controle e execução local",
-      "description": "Política de privacidade do AetherCore e do site exvorn.tech: dados processados localmente, sem rastreamento invasivo."
+      "description": "Entenda quando a inferência pode ocorrer localmente, quais dados podem ser enviados a provedores externos e como o site trata suas métricas."
     },
     "/ecossistema": {
       "title": "Ecossistema Exvorn — AetherCore, Quintessence e MonitorSmith",

@@ -18,7 +18,7 @@ const Sobre = () => {
           lines={SOBRE.title}
           lead={SOBRE.lead}
           ghostWord={language === "en" ? "About" : "Sobre"}
-          primary={{ label: language === "en" ? "Request early access" : "Solicitar acesso antecipado", to: "/#cta" }}
+          primary={{ label: language === "en" ? "Follow the public beta" : "Acompanhar o beta público", to: "/#cta" }}
           secondary={{ label: language === "en" ? "See cases" : "Ver casos", to: "/casos-de-uso" }}
         />
       </div>
@@ -36,7 +36,7 @@ const Sobre = () => {
                 <SpotlightCard
                   as="article"
                   cursorText={m.name.split(" ")[0]}
-                  className="flex h-full flex-col rounded-[28px] bg-[#fbf9f2] border border-[#211d18]/10 p-8 hover:border-[#0038FF] hover:-translate-y-1 transition-all duration-500"
+                  className="flex h-full flex-col rounded-[28px] bg-[var(--card)] border border-[#211d18]/10 p-8 hover:border-[#0038FF] hover:-translate-y-1 transition-all duration-500"
                 >
                   <div className="flex items-center gap-3">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0038FF]/10 text-[#0038FF]">
@@ -102,12 +102,12 @@ const Sobre = () => {
                 <div className="grid gap-8 md:grid-cols-2 text-sm text-[#211d18]/70 leading-relaxed">
                   <div>
                     <h4 className="font-mono uppercase tracking-[0.22em] text-[10px] text-[#0038FF] mb-3">
-                      {language === "en" ? "Early access" : "Acesso antecipado"}
+                      {language === "en" ? "Public beta" : "Beta público"}
                     </h4>
                     <p>
                       {language === "en"
-                        ? "We are preparing invitation-based early access. Terms and the scope of each test will be presented before participation."
-                        : "Estamos preparando o acesso antecipado por convite. Os termos e o escopo de cada teste serão apresentados antes da participação."}
+                        ? "We are preparing the public beta. Terms and the scope of each test will be presented before participation."
+                        : "Estamos preparando o beta público. Os termos e o escopo de cada teste serão apresentados antes da participação."}
                     </p>
                   </div>
                   <div>
@@ -116,8 +116,8 @@ const Sobre = () => {
                     </h4>
                     <p>
                       {language === "en"
-                        ? "The selected model and connected services define each data path. Our commercial strategy pairs a free local core at public launch with team deployment and support under a scoped proposal."
-                        : "O modelo selecionado e os serviços conectados definem o caminho dos dados. Nossa estratégia comercial combina núcleo local gratuito no lançamento público com implantação e suporte para equipes sob proposta."}
+                        ? "The selected model or provider sets where content sent for inference goes. Update connections, integrations, and other traffic depend on configuration and remain under review. Our direction is a free core for individuals and organizations; the offer and organizational modules, licenses, deployment, and support still need definition."
+                        : "O modelo ou provedor selecionado define o destino do conteúdo enviado à inferência. Atualizações, integrações e outros fluxos dependem da configuração e seguem em revisão. Nossa direção é um núcleo gratuito para pessoas e organizações; a oferta e os módulos, licenças, implantação e suporte organizacionais ainda precisam ser definidos."}
                     </p>
                   </div>
                 </div>

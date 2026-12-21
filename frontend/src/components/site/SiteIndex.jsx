@@ -70,7 +70,7 @@ const IndexRow = ({ item, index, total, activeIndex, setActiveIndex }) => {
         {/* Content grid */}
         <div className="relative flex items-center gap-6 py-8 md:py-10 lg:py-12 px-1 md:px-3">
           {/* Number */}
-          <div className="w-14 md:w-24 shrink-0 font-mono text-[11px] md:text-xs uppercase tracking-[0.24em] text-[#837a6c]">
+          <div className="w-14 md:w-24 shrink-0 font-mono text-[11px] md:text-xs uppercase tracking-[0.24em] text-[var(--ink-ghost)]">
             <span className="tabular-nums">{num}</span>
             <span className="hidden md:inline"> / {String(total).padStart(2, "0")}</span>
           </div>
@@ -113,7 +113,7 @@ const IndexRow = ({ item, index, total, activeIndex, setActiveIndex }) => {
                 marginTop: isActive ? 10 : 0,
               }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="text-sm md:text-base text-[#5d564b] max-w-xl leading-relaxed overflow-hidden"
+              className="text-sm md:text-base text-[var(--ink-muted)] max-w-xl leading-relaxed overflow-hidden"
             >
               {item.d}
             </motion.p>
@@ -176,8 +176,8 @@ const SiteIndex = ({ items, kicker, title, desc, footerCaption }) => {
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-8 md:mb-12">
           <div className="lg:col-span-5 sda-blur">
-            <span className="inline-flex items-center font-mono text-[11px] md:text-xs uppercase tracking-[0.28em] text-[#5d564b]">
-              <span className="text-[#837a6c] mr-2">//</span>
+            <span className="inline-flex items-center font-mono text-[11px] md:text-xs uppercase tracking-[0.28em] text-[var(--ink-muted)]">
+              <span className="text-[var(--ink-ghost)] mr-2">//</span>
               {kicker}
             </span>
             <h2 className="mt-5 text-4xl md:text-6xl font-medium tracking-tight leading-[1.02] text-[#211d18]">
@@ -186,7 +186,7 @@ const SiteIndex = ({ items, kicker, title, desc, footerCaption }) => {
           </div>
           <div className="lg:col-span-6 lg:col-start-7 flex items-end sda-blur" style={{ "--sda-i": 2 }}>
             {desc && (
-              <p className="text-base md:text-lg text-[#5d564b] leading-relaxed max-w-xl">
+              <p className="text-base md:text-lg text-[var(--ink-muted)] leading-relaxed max-w-xl">
                 {desc}
               </p>
             )}
@@ -208,7 +208,7 @@ const SiteIndex = ({ items, kicker, title, desc, footerCaption }) => {
         </ul>
 
         {footerCaption && (
-          <div className="mt-10 flex items-center justify-between gap-6 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.28em] text-[#837a6c]">
+          <div className="mt-10 flex items-center justify-between gap-6 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.28em] text-[var(--ink-ghost)]">
             <span>{footerCaption}</span>
             <span className="tabular-nums">
               {String(items.length).padStart(2, "0")} / {String(items.length).padStart(2, "0")}

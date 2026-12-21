@@ -31,7 +31,7 @@ const Plugins = () => {
           kicker={PLUGINS.kicker}
           lines={PLUGINS.title}
           lead={PLUGINS.lead}
-          primary={{ label: en ? "Request early access" : "Solicitar acesso antecipado", to: "/#cta" }}
+          primary={{ label: en ? "Follow the public beta" : "Acompanhar o beta público", to: "/#cta" }}
           secondary={{ label: en ? "See the product" : "Ver o produto", to: "/produto" }}
           ghostWord={en ? "Plugins" : "Plugins"}
         />
@@ -52,7 +52,7 @@ const Plugins = () => {
                 <Reveal key={card.t} delay={(index % 3) * 0.07}>
                   <SpotlightCard
                     as="article"
-                    className="group flex h-full flex-col rounded-[28px] bg-[#fbf9f2] border border-[#211d18]/10 p-7 md:p-8 hover:-translate-y-1 hover:border-[#0038FF]/60 transition-all duration-500"
+                    className="group flex h-full flex-col rounded-[28px] bg-[var(--card)] border border-[#211d18]/10 p-7 md:p-8 hover:-translate-y-1 hover:border-[#0038FF]/60 transition-all duration-500"
                     data-testid={`plugin-card-${index}`}
                   >
                     <div className="flex items-start justify-between gap-4">

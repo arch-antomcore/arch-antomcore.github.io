@@ -15,7 +15,7 @@ const PageHero = ({ kicker, lines = [], lead, primary, secondary }) => {
     isExternal: typeof value === "object" && value.isExternal,
     label: (typeof value === "object" && value.label) || fallbackLabel,
   } : null;
-  const primaryAction = action(primary, isEnglish ? "Request early access" : "Solicitar acesso antecipado", "/#cta");
+  const primaryAction = action(primary, isEnglish ? "Follow the public beta" : "Acompanhar o beta público", "/#cta");
   const secondaryAction = action(secondary, isEnglish ? "View product" : "Ver produto", "/produto");
   const renderAction = (item, isPrimary) => {
     if (!item) return null;

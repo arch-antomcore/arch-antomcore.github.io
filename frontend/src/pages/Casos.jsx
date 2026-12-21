@@ -21,7 +21,7 @@ const Casos = () => {
           lead={CASOS.lead}
           ghostWord={language === "en" ? "Cases" : "Casos"}
           primary={{
-            label: language === "en" ? "Request early access" : "Solicitar acesso antecipado",
+            label: language === "en" ? "Follow the public beta" : "Acompanhar o beta público",
             to: "/#cta"
           }}
           secondary={{
@@ -49,16 +49,16 @@ const Casos = () => {
       <ImageBand
         media={MEDIA.office}
         testId="casos-image-band"
-        kicker={language === "en" ? "On-premise by design" : "On-premise por projeto"}
+        kicker={language === "en" ? "Local or remote, by configuration" : "Local ou remoto, conforme a configuração"}
         lines={
           language === "en"
-            ? [{ t: "Your data never" }, { t: "leaves", serif: true }, { t: "the building." }]
-            : [{ t: "Seus dados nunca" }, { t: "saem", serif: true }, { t: "do prédio." }]
+            ? [{ t: "Inference can run" }, { t: "locally", serif: true }, { t: "when configured." }]
+            : [{ t: "A inferência pode" }, { t: "ocorrer localmente", serif: true }, { t: "quando configurada." }]
         }
         caption={
           language === "en"
-            ? "Legal, finance and controlling teams run AetherCore behind their own firewall — the AI comes to the files, never the other way around."
-            : "Times jurídicos, financeiros e de controladoria rodam o AetherCore atrás do próprio firewall — a IA vai até os arquivos, nunca o contrário."
+            ? "With a local model and endpoint configured, inference may run on the device. Remote providers, updates, and integrations may use the network."
+            : "Com modelo e endpoint locais configurados, a inferência pode ocorrer no dispositivo. Provedores remotos, atualizações e integrações podem usar a rede."
         }
       />
 
@@ -71,7 +71,7 @@ const Casos = () => {
                 <SpotlightCard
                   as="article"
                   cursorText={language === "en" ? "Read" : "Ler"}
-                  className="h-full rounded-[28px] bg-[#fbf9f2] border border-[#211d18]/10 p-8 hover:border-[#0038FF] hover:-translate-y-1 transition-all duration-500"
+                  className="h-full rounded-[28px] bg-[var(--card)] border border-[#211d18]/10 p-8 hover:border-[#0038FF] hover:-translate-y-1 transition-all duration-500"
                 >
                   <div className="flex items-baseline gap-3 mb-4">
                     <span className="design-number text-[#0038FF] text-4xl leading-none font-black">

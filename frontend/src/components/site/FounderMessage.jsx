@@ -76,17 +76,17 @@ const PostText = ({ expanded }) => (
         mantém tudo sob controle. 🦀
       </li>
     </ul>
-    <p className="text-[#5d564b] italic font-mono text-[13px] bg-[#211d18]/[0.03] py-1.5 px-3 rounded-lg border border-[#211d18]/5 inline-block">
+    <p className="text-[var(--ink-muted)] italic font-mono text-[13px] bg-[#211d18]/[0.03] py-1.5 px-3 rounded-lg border border-[#211d18]/5 inline-block">
       O modelo propõe. O fluxo mostra controles. Você revisa.
     </p>
     <p>
       É isso que eu queria que a nova marca transmitisse: autonomia sem perder o controle. Ambição sem virar fumaça. Tecnologia avançada sem tirar o usuário do comando.
     </p>
     <p>
-      A próxima etapa é levar essa base a usuários: distribuição por convite, fluxos mensuráveis com arquivos e evolução guiada pelo que realmente funciona.
+      A próxima etapa é levar essa base a usuários: beta público, fluxos mensuráveis com arquivos e evolução guiada pelo que realmente funciona.
     </p>
     <p className="font-semibold text-[#211d18] border-y border-[#211d18]/8 py-2.5 my-3">
-      Produto desenvolvido no Brasil. IA local-first para trabalho real, com escolha de modelo, contexto e revisão humana. 🇧🇷
+      Produto desenvolvido no Brasil. AetherCore para trabalho real, com modelos e endpoints configuráveis, contexto de workspace e revisão humana nas ações suportadas. 🇧🇷
     </p>
     <p>
       O foco agora é transformar o fluxo de ponta a ponta em uma experiência de uso forte: modelo, workspace, ferramentas, aprovações e destino dos dados.
@@ -95,7 +95,7 @@ const PostText = ({ expanded }) => (
       Essa é a nova cara do projeto. E, honestamente? Ainda estamos só começando. 🚀
     </p>
     <p className="pt-2 text-zinc-500 text-xs font-mono">
-      Cognição sob controle, não sob assinatura.
+      Direção: núcleo sem assinatura; escala organizacional em definição.
     </p>
     <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#211d18]/8">
       {["Aether", "AetherCore", "Quintessence", "InteligenciaArtificial", "AgentesDeIA", "Rust", "LocalFirst", "DesignBrasileiro", "TecnologiaBrasileira", "Exvorn"].map(tag => (
@@ -181,7 +181,7 @@ const FounderMessage = () => {
                   <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="text-base font-semibold text-[#211d18] hover:underline decoration-[#211d18]/30 underline-offset-2">
                     Matheus Peres da Silva
                   </a>
-                  <p className="text-xs text-[#5d564b] truncate max-w-[260px] xs:max-w-xs md:max-w-none">
+                  <p className="text-xs text-[var(--ink-muted)] truncate max-w-[260px] xs:max-w-xs md:max-w-none">
                     Founder & Architect @ AetherCore
                   </p>
                   <p className="text-[11px] text-zinc-500 mt-0.5 font-mono">Construindo o AetherCore · Brasil</p>
@@ -235,7 +235,7 @@ const FounderMessage = () => {
                     Conectar no LinkedIn
                     <ExternalLink className="w-3.5 h-3.5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,transform] duration-500" />
                   </h4>
-                  <p className="text-xs text-[#5d564b] mt-1 truncate">linkedin.com/in/matheus-peres-da-silva</p>
+                  <p className="text-xs text-[var(--ink-muted)] mt-1 truncate">linkedin.com/in/matheus-peres-da-silva</p>
                 </div>
               </div>
             </button>
@@ -249,7 +249,7 @@ const FounderMessage = () => {
                 data-testid="founder-like-button"
                 className={cn(
                   "py-4 flex items-center justify-center gap-1.5 transition-colors duration-300 hover:bg-[#211d18]/5 rounded-bl-[28px]",
-                  isLiked ? "text-[#0A66C2] font-semibold" : "text-[#5d564b] hover:text-[#211d18]"
+                  isLiked ? "text-[#0A66C2] font-semibold" : "text-[var(--ink-muted)] hover:text-[#211d18]"
                 )}
               >
                 <ThumbsUp className="w-3.5 h-3.5" weight={isLiked ? "fill" : "regular"} />
@@ -258,7 +258,7 @@ const FounderMessage = () => {
               <button
                 onClick={openLinkedIn}
                 data-testid="founder-comment-button"
-                className="py-4 flex items-center justify-center gap-1.5 text-[#5d564b] hover:bg-[#211d18]/5 hover:text-[#211d18] transition-colors duration-300"
+                className="py-4 flex items-center justify-center gap-1.5 text-[var(--ink-muted)] hover:bg-[#211d18]/5 hover:text-[#211d18] transition-colors duration-300"
               >
                 <Chat className="w-3.5 h-3.5" />
                 <span>Comentar</span>
@@ -266,7 +266,7 @@ const FounderMessage = () => {
               <button
                 onClick={openLinkedIn}
                 data-testid="founder-share-button"
-                className="py-4 flex items-center justify-center gap-1.5 text-[#5d564b] hover:bg-[#211d18]/5 hover:text-[#211d18] transition-colors duration-300 rounded-br-[28px]"
+                className="py-4 flex items-center justify-center gap-1.5 text-[var(--ink-muted)] hover:bg-[#211d18]/5 hover:text-[#211d18] transition-colors duration-300 rounded-br-[28px]"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>Compartilhar</span>
@@ -279,10 +279,10 @@ const FounderMessage = () => {
       <AnimatePresence>
         {activeImage && createPortal(
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
+            exit={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.35 }}
             className="fixed inset-0 z-[9999] bg-black/92 flex items-center justify-center p-4 cursor-zoom-out"
             onClick={() => setActiveImage(null)}
             data-testid="founder-lightbox"
@@ -296,10 +296,10 @@ const FounderMessage = () => {
               <X className="w-6 h-6" />
             </button>
             <motion.img
-              initial={{ scale: 0.96, y: 12 }}
+              initial={reducedMotion ? false : { scale: 0.96, y: 12 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.96, y: 12 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              exit={reducedMotion ? { scale: 1, y: 0 } : { scale: 0.96, y: 12 }}
+              transition={reducedMotion ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               src={activeImage}
               className="max-w-full max-h-[85vh] rounded-xl object-contain border border-white/10 shadow-2xl"
               alt="Ampliada"

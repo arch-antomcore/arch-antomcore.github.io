@@ -14,7 +14,9 @@ describe("interactive tiles pointer work", () => {
     frames = new Map();
     frameId = 0;
     originalMatchMedia = window.matchMedia;
-    window.matchMedia = jest.fn(() => ({ matches: true }));
+    window.matchMedia = jest.fn((query) => ({
+      matches: query === "(hover: hover) and (pointer: fine)",
+    }));
     jest.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ left: 0, top: 0, width: 96, height: 96 });
     jest.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
       const id = ++frameId;

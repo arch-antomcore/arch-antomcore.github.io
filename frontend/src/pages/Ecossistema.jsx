@@ -16,7 +16,7 @@ const Ecossistema = () => {
       id: "aethercore",
       name: "AetherCore",
       number: "01",
-      badge: isPt ? "Beta · Local-first" : "Beta · Local-first",
+      badge: isPt ? "Beta público em preparação · Local-first" : "Public beta in preparation · Local-first",
       badgeStyle: "bg-[#0038FF]/15 text-[#0038FF] border-[#0038FF]/30",
       logo: "/assets/img/brand/logo-aether.png",
       logoAlt: "Símbolo oficial do AetherCore",
@@ -24,8 +24,8 @@ const Ecossistema = () => {
       logoClass: "w-full h-full object-contain",
       headline: isPt ? "Agente de IA para tarefas com arquivos" : "AI agent for file-based tasks",
       desc: isPt
-        ? "Agente de IA em beta com modelos locais e provedores externos opcionais; o caminho dos dados depende da configuração."
-        : "AI agent in beta with local models and optional external providers; data paths depend on configuration.",
+        ? "Agente de IA para tarefas com arquivos, com modelos locais e provedores externos opcionais; o caminho dos dados depende da configuração."
+        : "AI agent for file-based tasks, with local models and optional external providers; data paths depend on configuration.",
       cta: {
         label: isPt ? "Explorar AetherCore" : "Explore AetherCore",
         to: "/produto",
@@ -63,8 +63,8 @@ const Ecossistema = () => {
           lines={isPt ? ["O Ecossistema", "de Projetos", "da Exvorn."] : ["The Exvorn", "Project", "Ecosystem."]}
           lead={
             isPt
-              ? "A Exvorn desenvolve o AetherCore em beta e o MonitorSmith. Conheça os projetos e o estágio de cada iniciativa."
-              : "Exvorn is developing AetherCore in beta and MonitorSmith. Explore the projects and the current stage of each initiative."
+              ? "A Exvorn prepara o beta público do AetherCore e desenvolve o MonitorSmith. Conheça os projetos e o estágio de cada iniciativa."
+              : "Exvorn is preparing the public AetherCore beta and developing MonitorSmith. Explore the projects and the current stage of each initiative."
           }
           ghostWord={isPt ? "Ecosystem" : "Ecossistema"}
           primary={{
@@ -140,7 +140,7 @@ const Ecossistema = () => {
                         href={p.cta.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center gap-2 bg-[#0038FF] hover:bg-[#08258f] text-[#fbf9f2] text-xs uppercase tracking-[0.15em] font-semibold px-6 py-3.5 rounded-full transition-colors duration-300"
+                        className="w-full inline-flex items-center justify-center gap-2 bg-[#0038FF] hover:bg-[#08258f] text-[var(--card)] text-xs uppercase tracking-[0.15em] font-semibold px-6 py-3.5 rounded-full transition-colors duration-300"
                       >
                         {p.cta.label}
                         <ArrowUpRight className="w-4 h-4" />
@@ -153,7 +153,7 @@ const Ecossistema = () => {
                     ) : (
                       <Link
                         to={p.cta.to}
-                        className="w-full inline-flex items-center justify-center gap-2 bg-[#0038FF] hover:bg-[#08258f] text-[#fbf9f2] text-xs uppercase tracking-[0.15em] font-semibold px-6 py-3.5 rounded-full transition-colors duration-300"
+                        className="w-full inline-flex items-center justify-center gap-2 bg-[#0038FF] hover:bg-[#08258f] text-[var(--card)] text-xs uppercase tracking-[0.15em] font-semibold px-6 py-3.5 rounded-full transition-colors duration-300"
                       >
                         {p.cta.label}
                         <ArrowRight className="w-4 h-4" />

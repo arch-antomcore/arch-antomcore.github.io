@@ -20,7 +20,7 @@ export const STACK = [
 export const CONTENT_PT = {
   BRAND: {
     name: "AetherCore",
-    version: "v0.6.0 · beta",
+    version: "beta público em preparação · v0.6.0",
     tagline: "IA para trabalho real",
     copyright: "© 2026 AetherCore. IA local-first. Curitiba, Brasil. Contato: business@exvorn.tech",
   },
@@ -28,7 +28,7 @@ export const CONTENT_PT = {
     { label: "Início", to: "/" },
     { label: "Ecossistema", to: "/ecossistema" },
     { label: "Sobre", to: "/sobre" },
-    { label: "Acesso antecipado", to: "/validacao" },
+    { label: "Beta público", to: "/validacao" },
     { label: "Produto", to: "/produto" },
     { label: "Sustentabilidade", to: "/sustentabilidade" },
     { label: "Blog", to: "/blog" },
@@ -41,11 +41,11 @@ export const CONTENT_PT = {
   ],
   FOOTER_LINKS: [],
   HOME: {
-    badge: "v0.6.0 · beta",
-    heroStatus: "IA local-first · acesso antecipado",
+    badge: "beta público em preparação · v0.6.0",
+    heroStatus: "IA local-first · beta público",
     aether: {
       eyebrow: "IA local-first para fluxos de trabalho",
-      eyebrowRight: "BETA · v0.6.0",
+      eyebrowRight: "BETA PÚBLICO EM PREPARAÇÃO · v0.6.0",
       headline: { l1: "IA para", l2: "trabalho real.", l3a: "Com", l3b: "controle." },
       sub: "Uma aplicação desktop que reúne modelos de IA, arquivos e ferramentas em um fluxo de trabalho com escopo definido. Escolha execução local ou conecte serviços externos quando fizer sentido.",
       consoleLabel: "Console AetherCore",
@@ -71,7 +71,7 @@ export const CONTENT_PT = {
     titleLead: "Agentes de IA",
     titleEm: "para arquivos.",
     titleEnd: "Controle na prática.",
-    primaryCta: "Solicitar acesso antecipado",
+    primaryCta: "Acompanhar o beta público",
     secondaryCta: "Ver primeiro caso com XLSX",
     lead:
       "O AetherCore conecta modelos, ferramentas e arquivos em uma aplicação desktop. Seu runtime em Rust organiza o fluxo; você define o workspace e escolhe entre modelos locais e conexões externas.",
@@ -81,7 +81,7 @@ export const CONTENT_PT = {
       { k: "Dados", v: "escopo lógico" },
     ],
     pillars: [
-      { t: "Local-first", d: "inferência no dispositivo" },
+      { t: "Local-first", d: "inferência no dispositivo quando modelo e endpoint forem locais" },
       { t: "Revisão", d: "etapas de aprovação" },
       { t: "Registros", d: "eventos do fluxo" },
       { t: "Integrações", d: "destino configurável" },
@@ -89,7 +89,7 @@ export const CONTENT_PT = {
     whatIsAether: {
       kicker: "o que o aether faz?",
       title: "Seu trabalho e sua IA no mesmo contexto.",
-      desc: "O AetherCore foi desenhado para executar tarefas sobre arquivos com modelos configuráveis, ferramentas e revisão humana. Solicite acesso antecipado.",
+      desc: "O AetherCore foi desenhado para executar tarefas sobre arquivos com modelos configuráveis, ferramentas e revisão humana. Acompanhe o beta público.",
       cards: [
         { t: "Chat & escrita", d: "Use modelos configurados para escrever, resumir e organizar ideias.", icon: "MessageSquareText" },
         { t: "Ferramentas", d: "Acesse ferramentas no contexto de uma tarefa delimitada.", icon: "Code2" },
@@ -100,7 +100,7 @@ export const CONTENT_PT = {
     stackKicker: "base técnica",
     stackTitle: "O que roda por baixo.",
     stackDesc:
-      "Um runtime em Rust coordena modelos, ferramentas e eventos de execução. Com modelos locais, a inferência acontece no dispositivo; provedores externos são uma escolha de configuração.",
+      "Um runtime em Rust coordena modelos, ferramentas e eventos de execução. Quando um modelo e um endpoint locais estão configurados, a inferência pode ocorrer no dispositivo; provedores externos também podem ser configurados.",
     localBadge: "Modelos locais + conexões opcionais",
     stackCredit:
       "Logos exibidos para referência. Não implicam parceria ou endosso. AetherCore é independente.",
@@ -129,7 +129,7 @@ export const CONTENT_PT = {
       {
         tag: "Solução",
         t: "IA que roda perto dos arquivos",
-        d: "O AetherCore oferece inferência local, ferramentas no workspace e etapas de revisão para ações cobertas pelo fluxo.",
+        d: "Com modelo e endpoint locais configurados, o AetherCore pode executar inferência no dispositivo; ferramentas e etapas de revisão dependem do fluxo e das ações suportadas.",
       },
       {
         tag: "Entrada",
@@ -139,15 +139,15 @@ export const CONTENT_PT = {
     ],
   },
   CTA: {
-    kicker: "acesso antecipado",
-    title: "Quer testar antes de todo mundo?",
+    kicker: "beta público",
+    title: "Quer testar o beta público quando ele estiver disponível?",
     desc:
-      "Quer conhecer o projeto de perto? Manda um email para business@exvorn.tech ou fala direto com o fundador no LinkedIn. Sem formulário, sem fila, só uma conversa real.",
+      "O beta público está em preparação. Os requisitos de plataforma e o link de download serão publicados quando o artefato estiver disponível. Para dúvidas, escreva para business@exvorn.tech ou fale conosco pelo LinkedIn.",
     notice: "📬 Contato comercial: business@exvorn.tech · Ou fale conosco pelo LinkedIn.",
     linkedinButton: "Falar com o CEO no LinkedIn",
-    button: "Entrar na lista beta",
+    button: "Falar sobre o beta público",
     details: [
-      { k: "acesso", v: "por convite" },
+      { k: "acesso", v: "distribuição pública planejada" },
       { k: "região", v: "Curitiba / remoto" },
       { k: "contato", v: "business@exvorn.tech" },
       { k: "segurança", v: "aprovação humana" },
@@ -206,7 +206,7 @@ export const CONTENT_PT = {
       { n: "07", tag: "credenciais", t: "Tratamento em revisão", d: "A configuração de provedores centraliza as conexões escolhidas para cada fluxo." },
       { n: "08", tag: "estado", t: "Versão em preparação", d: "A próxima etapa concentra distribuição, documentação de compatibilidade e pilotos com tarefas mensuráveis." }
     ],
-    releaseKicker: "acesso antecipado", releaseTitle: "AetherCore — para equipes que querem agir sobre dados.", releaseDesc: "Estamos preparando distribuição por convite e fluxos de teste que permitam medir qualidade, tempo de revisão e custo por tarefa.", releaseTags: ["Rust runtime", "Modelos configuráveis", "Workspace definido", "Revisão humana"]
+    releaseKicker: "beta público", releaseTitle: "AetherCore — para equipes que querem agir sobre dados.", releaseDesc: "O beta público está em preparação; publicaremos junto ao artefato os requisitos de plataforma e os fluxos que ainda estão em validação.", releaseTags: ["Rust runtime", "Modelos configuráveis", "Workspace definido", "Revisão humana"]
   },
   CASOS: {
     kicker: "casos de uso · beta", title: ["IA local-first", "para fluxos com", "arquivos e agentes."],
@@ -277,25 +277,25 @@ export const CONTENT_PT = {
     kicker: "faq · beta", title: ["Perguntas diretas", "sobre o AetherCore."], lead: "O produto está em desenvolvimento. Confira o modelo, os dados e as ferramentas de cada fluxo.",
     items: [
       { q: "O que significa local-first?", a: "É uma prioridade de arquitetura para manter mais processamento perto do usuário. O caminho real depende do modelo e das integrações." },
-      { q: "O AetherCore está disponível?", a: "Estamos organizando o acesso antecipado por convite. Entre em contato para conhecer os fluxos e participar da próxima etapa de testes." },
-      { q: "Por que oferecer um núcleo local gratuito?", a: "A entrada gratuita amplia o acesso sem exigir que a EXVORN pague a inferência local de cada usuário: ela roda no hardware e no modelo escolhidos por ele. A receita planejada vem de implantação, suporte e governança para equipes, contratados conforme o escopo." },
+      { q: "O AetherCore está disponível?", a: "O beta público está em preparação. Os requisitos de plataforma e o link de download serão publicados quando o artefato estiver disponível." },
+      { q: "Qual é a direção de acesso e receita?", a: "Nossa direção atual é oferecer um núcleo gratuito a pessoas e organizações. Quando um modelo e endpoint locais são configurados, a inferência pode ocorrer no hardware escolhido; isso não significa que todo o aplicativo funcione offline. Módulos de escala, implantação, suporte, governança, licenças e fontes de receita ainda precisam ser definidos." },
       { q: "Meus arquivos ficam no dispositivo?", a: "Arquivos podem ser selecionados em um workspace local. Se um modelo ou integração remota receber esse conteúdo, ele pode sair do dispositivo." },
-      { q: "O produto funciona totalmente offline?", a: "Com um modelo local configurado, a inferência pode ocorrer no dispositivo. Atualizações e integrações opcionais podem usar a rede." },
+      { q: "O produto funciona totalmente offline?", a: "Não prometemos funcionamento totalmente offline. Com modelo e endpoint locais configurados, a inferência pode ocorrer no dispositivo; atualizações e integrações podem usar a rede." },
       { q: "O AetherCore garante conformidade com a LGPD?", a: "Não. Conformidade depende do contexto, bases legais, contratos, políticas e controles da organização." },
       { q: "Há sandbox de sistema operacional?", a: "O isolamento documentado é lógico no nível do workspace; não equivale a sandbox do sistema operacional, VM ou contêiner." },
       { q: "Como são protegidas credenciais?", a: "O beta inclui gestão de credenciais. A implementação precisa de revisão independente antes de ser apresentada como controle corporativo." }
     ],
   },
   PRIVACIDADE: {
-    kicker: "privacidade · beta", title: "Entenda cada caminho de dados.", lead: "O comportamento depende da configuração, do modelo, das ferramentas e dos serviços conectados.",
-    policyKicker: "caminhos de dados", policyTitle: "Você escolhe o caminho de execução.", policyDesc: "A configuração do modelo e das integrações determina quais dados seguem para serviços externos. Revise essas escolhas para cada fluxo.",
+    kicker: "privacidade · beta", title: "Veja como as configurações afetam os dados.", lead: "O comportamento depende da configuração, do modelo, das ferramentas e dos serviços conectados.",
+    policyKicker: "destino dos pedidos", policyTitle: "Confira para onde vai o pedido ao modelo.", policyDesc: "A configuração do modelo e das integrações determina o destino do conteúdo enviado para inferência. Outros fluxos de rede seguem em revisão; confira as opções de cada tarefa.",
     cards: [
       { tag: "modelos", t: "Local ou remoto", d: "Um modelo local pode processar inferência no dispositivo. Um provedor externo pode receber dados enviados a ele." },
       { tag: "aprovação", t: "Revise ações cobertas", d: "Há etapas de aprovação para parte das ações de escrita e rede; a cobertura completa ainda precisa ser validada." },
       { tag: "registros", t: "Consulte os logs do beta", d: "O aplicativo mantém registros locais de eventos. Não os descrevemos como imutáveis, completos ou certificados." },
       { tag: "credenciais", t: "Segurança sob revisão", d: "O tratamento de credenciais precisa de revisão independente antes de uso corporativo sensível." },
       { tag: "conexões", t: "Confira destino e conteúdo", d: "Antes de usar uma API externa, identifique o destino, os dados transmitidos e as regras do provedor." },
-      { tag: "limites", t: "Escolha informada", d: "Associe cada tarefa ao modelo, integração e controles adequados ao seu ambiente." }
+      { tag: "site", t: "Métricas do site", d: "No exvorn.tech, o código conecta ao PostHog (us.i.posthog.com), habilita o registro de visualizações de página e desativa gravações de sessão. O código não desativa a captura automática de interações, e as configurações do projeto PostHog ainda não foram verificadas; portanto, o conjunto exato de eventos registrados não está confirmado. O script não inicia quando o navegador informa economia de dados. Isso descreve o site, não a telemetria do AetherCore." }
     ],
   },
   ROADMAP: {
@@ -352,14 +352,14 @@ export const CONTENT_PT = {
     ],
   },
   PRICING: {
-    kicker: "modelo de acesso", title: ["Acesso grátis", "com operação", "sustentável."],
-    lead: "Nossa estratégia de lançamento prevê um núcleo local gratuito para adoção e soluções para equipes com implantação, suporte e governança sob proposta. Solicite acesso antecipado.",
-    annualLabel: "Estratégia de acesso", annualSaveLabel: "Acesso antecipado", buttonLabel: "Conversar sobre beta", contactLabel: "Conversar sobre beta",
+    kicker: "direção de produto", title: ["Acesso público", "com escala", "para organizações."],
+    lead: "Nossa direção é oferecer um núcleo gratuito ao público e a organizações; capacidades adicionais de escala, implantação, suporte e governança ainda dependem de definição, implementação e validação.",
+    annualLabel: "Estratégia de acesso", annualSaveLabel: "Beta público", buttonLabel: "Conversar sobre beta", contactLabel: "Conversar sobre beta",
     plans: [
-      { id: "free", name: "Aether Free", description: "Núcleo local gratuito previsto para o lançamento público.", priceMonthly: null, priceYearly: null, users: "Lançamento planejado", recommended: false, features: [{ label: "Inferência local com hardware e modelo do usuário", included: true }, { label: "Custo de inferência local no hardware do usuário", included: true }] },
-      { id: "go", name: "Aether Go", description: "Experiência desktop individual e suporte: escopo comercial em definição.", priceMonthly: null, priceYearly: null, users: "Acesso antecipado", recommended: false, features: [{ label: "Pacote desktop e suporte planejados", included: true }, { label: "Acesso antecipado por convite", included: true }] },
-      { id: "enterprise", name: "Aether Enterprise", description: "Implantação e suporte para equipes, com proposta conforme escopo.", priceMonthly: null, priceYearly: null, users: "Sob proposta", recommended: false, features: [{ label: "Administração e governança planejadas", included: true }, { label: "Escopo e suporte definidos por contrato", included: true }] },
-      { id: "scale", name: "Aether Scale", description: "Infraestrutura dedicada desenhada para necessidades específicas.", priceMonthly: null, priceYearly: null, users: "Projeto sob proposta", recommended: false, features: [{ label: "Implantação e integrações dedicadas planejadas", included: true }, { label: "Projeto e condições definidos antes da contratação", included: true }] }
+      { id: "free", name: "Aether Free", description: "Direção: núcleo gratuito para pessoas e organizações. Oferta ainda não disponível.", priceMonthly: null, priceYearly: null, users: "Direção de acesso", recommended: false, features: [{ label: "Base pública gratuita planejada", included: true }, { label: "Escopo e licença em revisão", included: true }] },
+      { id: "go", name: "Aether Organizations", description: "Capacidades adicionais de escala organizacional em avaliação; sem oferta, escopo ou licença definidos.", priceMonthly: null, priceYearly: null, users: "Conceito organizacional", recommended: false, features: [{ label: "Módulo escalável em definição", included: true }, { label: "Termos para capacidades opcionais em revisão", included: true }] },
+      { id: "enterprise", name: "Aether Enterprise", description: "Implantação, suporte e governança são possibilidades futuras; não estão disponíveis hoje.", priceMonthly: null, priceYearly: null, users: "Serviços futuros", recommended: false, features: [{ label: "Capacidades de equipe planejadas", included: true }, { label: "Escopo, termos e suporte por definir", included: true }] },
+      { id: "scale", name: "Aether Scale", description: "Projeto de infraestrutura dedicada em estudo, sem configuração ou preço validados.", priceMonthly: null, priceYearly: null, users: "Conceito futuro", recommended: false, features: [{ label: "Implantação e integrações em avaliação", included: true }, { label: "Viabilidade técnica e econômica pendente", included: true }] }
     ],
   },
   PLUGINS: {
@@ -423,7 +423,7 @@ export const CONTENT_PT = {
 export const CONTENT_EN = {
   BRAND: {
     name: "AetherCore",
-    version: "v0.6.0 · beta",
+    version: "public beta in preparation · v0.6.0",
     tagline: "AI for real work",
     copyright: "© 2026 AetherCore. Local-first AI. Curitiba, Brazil. Contact: business@exvorn.tech",
   },
@@ -431,7 +431,7 @@ export const CONTENT_EN = {
     { label: "Home", to: "/" },
     { label: "Ecosystem", to: "/ecossistema" },
     { label: "About", to: "/sobre" },
-    { label: "Early access", to: "/validacao" },
+    { label: "Public beta", to: "/validacao" },
     { label: "Product", to: "/produto" },
     { label: "Sustainability", to: "/sustentabilidade" },
     { label: "Blog", to: "/blog" },
@@ -444,11 +444,11 @@ export const CONTENT_EN = {
   ],
   FOOTER_LINKS: [],
   HOME: {
-    badge: "v0.6.0 · beta",
-    heroStatus: "Local-first AI · early access",
+    badge: "public beta in preparation · v0.6.0",
+    heroStatus: "Local-first AI · public beta",
     aether: {
       eyebrow: "Local-first AI for file-based work",
-      eyebrowRight: "BETA · v0.6.0",
+      eyebrowRight: "PUBLIC BETA IN PREPARATION · v0.6.0",
       headline: { l1: "AI for", l2: "real work.", l3a: "With", l3b: "control." },
       sub: "A desktop app that brings AI models, files, and tools into a focused workflow. Choose local execution or connect external services when they fit the task.",
       consoleLabel: "AetherCore Console",
@@ -474,7 +474,7 @@ export const CONTENT_EN = {
     titleLead: "AI agents",
     titleEm: "for files.",
     titleEnd: "Control in action.",
-    primaryCta: "Request early access",
+    primaryCta: "Follow the public beta",
     secondaryCta: "See the first XLSX case",
     lead:
       "AetherCore connects models, tools, and files in a desktop app. Its Rust runtime coordinates the workflow; you define the workspace and choose local models or external connections.",
@@ -484,7 +484,7 @@ export const CONTENT_EN = {
       { k: "Data", v: "logical scope" },
     ],
     pillars: [
-      { t: "Local-first", d: "on-device inference" },
+      { t: "Local-first", d: "on-device inference when the model and endpoint are local" },
       { t: "Review", d: "approval steps" },
       { t: "Records", d: "workflow events" },
       { t: "Integrations", d: "configurable destinations" },
@@ -492,7 +492,7 @@ export const CONTENT_EN = {
     whatIsAether: {
       kicker: "what does aether do?",
       title: "Your work and your AI in one context.",
-      desc: "AetherCore is designed to work on files with configurable models, tools, and human review. Request early access.",
+      desc: "AetherCore is designed to work on files with configurable models, tools, and human review. Follow the public beta.",
       cards: [
         { t: "Chat & writing", d: "Use configured models to write, summarize, and organize ideas.", icon: "MessageSquareText" },
         { t: "Tools", d: "Access tools within a focused task.", icon: "Code2" },
@@ -503,7 +503,7 @@ export const CONTENT_EN = {
     stackKicker: "technical foundation",
     stackTitle: "What runs underneath.",
     stackDesc:
-      "A Rust runtime coordinates models, tools, and execution events. With local models, inference runs on-device; external providers remain a configuration choice.",
+      "A Rust runtime coordinates models, tools, and execution events. When a local model and endpoint are configured, inference may run on-device; external providers can also be configured.",
     localBadge: "Local models + optional connections",
     stackCredit:
       "Logos shown for reference only. No partnership or endorsement implied. AetherCore is independent.",
@@ -542,15 +542,15 @@ export const CONTENT_EN = {
     ],
   },
   CTA: {
-    kicker: "early access",
-    title: "Want to try it before everyone else?",
+    kicker: "public beta",
+    title: "Want to try the public beta when it is available?",
     desc:
-      "Want to get closer to the project? Send an email to business@exvorn.tech or reach out directly to the founder on LinkedIn. No forms, no queues, just a real conversation.",
+      "The public beta is in preparation. Platform requirements and the download link will be published when the artifact is available. For questions, email business@exvorn.tech or contact us on LinkedIn.",
     notice: "📬 Business contact: business@exvorn.tech · Or reach us on LinkedIn.",
     linkedinButton: "Talk to the CEO on LinkedIn",
-    button: "Join beta list",
+    button: "Ask about the public beta",
     details: [
-      { k: "access", v: "invite-only" },
+      { k: "access", v: "public distribution planned" },
       { k: "location", v: "Curitiba / remote" },
       { k: "contact", v: "business@exvorn.tech" },
       { k: "security", v: "human approved" },
@@ -590,7 +590,7 @@ export const CONTENT_EN = {
   },
   ARQUITETURA: {
     kicker: "architecture · beta", title: ["Local context,", "explicit connections,", "visible limits."],
-    lead: "The Rust runtime coordinates models, tools, and execution events. A workspace scopes the context; your configuration determines whether inference runs on-device or through an external service.",
+    lead: "The Rust runtime coordinates models, tools, and execution events. A workspace scopes the context; with a local model and endpoint configured, inference may run on-device, while external services may receive routed requests.",
     loopKicker: "execution flow", loopTitle: "From selection to output.", loopDesc: "The agent uses the workspace and available tools. Review permissions and the destination of each connection.",
     loop: [
       { tag: "Files", t: "Select a workspace.", d: "Include only the files needed for the task.", chip: "User-selected scope" },
@@ -609,7 +609,7 @@ export const CONTENT_EN = {
       { n: "07", tag: "credentials", t: "Handling under review", d: "Provider setup centralizes the connections selected for each workflow." },
       { n: "08", tag: "status", t: "Release preparation", d: "The next phase focuses on distribution, compatibility documentation, and pilots with measurable tasks." }
     ],
-    releaseKicker: "early access", releaseTitle: "AetherCore — for teams ready to act on data.", releaseDesc: "We are preparing invitation-based distribution and test workflows to measure quality, review time, and cost per task.", releaseTags: ["Rust runtime", "Configurable models", "Defined workspace", "Human review"]
+    releaseKicker: "public beta", releaseTitle: "AetherCore — for teams ready to act on data.", releaseDesc: "The public beta is in preparation; platform requirements and the workflows still under validation will be published with the artifact.", releaseTags: ["Rust runtime", "Configurable models", "Defined workspace", "Human review"]
   },
   CASOS: {
     kicker: "use cases · beta", title: ["Local-first AI", "for file-based", "agent workflows."],
@@ -680,25 +680,25 @@ export const CONTENT_EN = {
     kicker: "faq · beta", title: ["Direct answers", "about AetherCore."], lead: "The product is in development. Check the model, data, and tools used by each workflow.",
     items: [
       { q: "What does local-first mean?", a: "It is an architecture priority to keep more processing close to the user. The actual path depends on configured models and integrations." },
-      { q: "Is AetherCore available?", a: "We are organizing invitation-based early access. Get in touch to discuss workflows and the next test phase." },
-      { q: "Why offer a free local core?", a: "Free access broadens adoption without requiring EXVORN to pay for each user's local inference: it runs on hardware and models they choose. Planned revenue comes from team deployment, support, and governance, contracted to a defined scope." },
+      { q: "Is AetherCore available?", a: "The public beta is in preparation. Platform requirements and the download link will be published here when the artifact is available." },
+      { q: "What is the access and revenue direction?", a: "Our current direction is to offer a free core to individuals and organizations. When a local model and endpoint are configured, inference may run on the selected hardware; that does not mean the entire app works offline. Scale modules, deployment, support, governance, licenses, and revenue sources still need to be defined." },
       { q: "Do my files stay on the device?", a: "Files can be selected in a local workspace. If a remote model or integration receives that content, it may leave the device." },
-      { q: "Does the product work fully offline?", a: "With a local model configured, inference can run on-device. Updates and optional integrations may use the network." },
+      { q: "Does the product work fully offline?", a: "We do not promise fully offline operation. With a local model and endpoint configured, inference may run on-device; updates and integrations may use the network." },
       { q: "Does AetherCore guarantee LGPD compliance?", a: "No. Compliance depends on context, legal bases, contracts, policies, and organizational controls." },
       { q: "Is there an operating-system sandbox?", a: "Documented isolation is logical at workspace level; it is not an operating-system sandbox, VM, or container." },
       { q: "How are credentials protected?", a: "The beta includes credential management. It needs independent review before being presented as an enterprise control." }
     ],
   },
   PRIVACIDADE: {
-    kicker: "privacy · beta", title: "Understand every data path.", lead: "Behavior depends on configuration, model, tools, and connected services.",
-    policyKicker: "data paths", policyTitle: "You choose the execution path.", policyDesc: "Model and integration settings determine which data goes to external services. Review those choices for each workflow.",
+    kicker: "privacy · beta", title: "See how configuration affects data.", lead: "Behavior depends on configuration, model, tools, and connected services.",
+    policyKicker: "request destination", policyTitle: "Check where model requests go.", policyDesc: "Model and integration settings determine where inference request content is sent. Other network flows remain under review; check each task's settings.",
     cards: [
       { tag: "models", t: "Local or remote", d: "A local model may process inference on-device. An external provider may receive data sent to it." },
       { tag: "approval", t: "Review covered actions", d: "Approval steps exist for some write and network actions; full coverage still needs validation." },
       { tag: "records", t: "Inspect beta logs", d: "The application keeps local event records. We do not describe them as immutable, complete, or certified." },
       { tag: "credentials", t: "Security under review", d: "Credential handling needs independent review before sensitive enterprise use." },
       { tag: "connections", t: "Check destination and content", d: "Before using an external API, identify its destination, transmitted data, and provider rules." },
-      { tag: "limits", t: "Informed choice", d: "Match each task with the model, integration, and controls appropriate for your environment." }
+      { tag: "website", t: "Website analytics", d: "On exvorn.tech, the code connects to PostHog (us.i.posthog.com), enables pageview capture, and disables session recording. The code does not disable automatic interaction capture, and the PostHog project settings have not been checked; the exact set of recorded events is therefore unconfirmed. The script does not start when the browser reports Data Saver. This describes the website, not AetherCore telemetry." }
     ],
   },
   ROADMAP: {
@@ -707,7 +707,7 @@ export const CONTENT_EN = {
     phases: [
       { period: "Step 1", t: "Prepare a test release", d: "Consolidate an installer, validate a clean Windows installation, and publish a supported-model matrix." },
       { period: "Step 2", t: "Review security boundaries", d: "Map data flows, permissions, storage, and attack surfaces; seek independent review." },
-      { period: "Step 3", t: "Run consented pilots", d: "Invite a small group to low-risk tasks and record quality, failures, review time, and cost." },
+      { period: "Step 3", t: "Run consented pilots", d: "Open the public beta for low-risk tasks and record quality, failures, review time, and cost." },
       { period: "Step 4", t: "Validate commercial sustainability", d: "Test willingness to pay and support cost before publishing tiers, prices, or revenue targets." }
     ],
     metricsKicker: "proposed metrics", metricsTitle: "What we will measure.", metricsDesc: "Quality, cost, and data control guide each pilot.",
@@ -755,14 +755,14 @@ export const CONTENT_EN = {
     ],
   },
   PRICING: {
-    kicker: "access model", title: ["Free access", "with a", "sustainable model."],
-    lead: "Our launch strategy pairs a free local core for adoption with team solutions for deployment, support, and governance under proposal. Request early access.",
-    annualLabel: "Access strategy", annualSaveLabel: "Early access", buttonLabel: "Discuss the beta", contactLabel: "Discuss the beta",
+    kicker: "product direction", title: ["Public access", "with scale", "for organizations."],
+    lead: "Our direction is to offer a free core to the public and organizations; additional scale, deployment, support, and governance capabilities still require definition, implementation, and validation.",
+    annualLabel: "Access strategy", annualSaveLabel: "Public beta", buttonLabel: "Discuss the beta", contactLabel: "Discuss the beta",
     plans: [
-      { id: "free", name: "Aether Free", description: "Free local core planned for public launch.", priceMonthly: null, priceYearly: null, users: "Planned launch", recommended: false, features: [{ label: "Local inference with user hardware and model", included: true }, { label: "Local inference uses user hardware", included: true }] },
-      { id: "go", name: "Aether Go", description: "Individual desktop experience and support: commercial scope in development.", priceMonthly: null, priceYearly: null, users: "Early access", recommended: false, features: [{ label: "Desktop package and support planned", included: true }, { label: "Invitation-based early access", included: true }] },
-      { id: "enterprise", name: "Aether Enterprise", description: "Team deployment and support, scoped by proposal.", priceMonthly: null, priceYearly: null, users: "By proposal", recommended: false, features: [{ label: "Administration and governance planned", included: true }, { label: "Scope and support defined by contract", included: true }] },
-      { id: "scale", name: "Aether Scale", description: "Dedicated infrastructure designed for specific needs.", priceMonthly: null, priceYearly: null, users: "Custom proposal", recommended: false, features: [{ label: "Dedicated deployment and integrations planned", included: true }, { label: "Project and terms defined before agreement", included: true }] }
+      { id: "free", name: "Aether Free", description: "Direction: a free core for individuals and organizations. Not available yet.", priceMonthly: null, priceYearly: null, users: "Access direction", recommended: false, features: [{ label: "Free public core planned", included: true }, { label: "Scope and license under review", included: true }] },
+      { id: "go", name: "Aether Organizations", description: "Additional organizational scale capabilities are under evaluation; no offer, scope, or license is defined.", priceMonthly: null, priceYearly: null, users: "Organizational concept", recommended: false, features: [{ label: "Scalable module under definition", included: true }, { label: "Terms for optional capabilities under review", included: true }] },
+      { id: "enterprise", name: "Aether Enterprise", description: "Deployment, support, and governance are future possibilities; unavailable today.", priceMonthly: null, priceYearly: null, users: "Future services", recommended: false, features: [{ label: "Team capabilities planned", included: true }, { label: "Scope, terms, and support to be defined", included: true }] },
+      { id: "scale", name: "Aether Scale", description: "Dedicated infrastructure project under study, with no validated configuration or price.", priceMonthly: null, priceYearly: null, users: "Future concept", recommended: false, features: [{ label: "Deployment and integrations under evaluation", included: true }, { label: "Technical and economic feasibility pending", included: true }] }
     ],
   },
   PLUGINS: {
