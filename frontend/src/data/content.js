@@ -20,7 +20,7 @@ export const STACK = [
 export const CONTENT_PT = {
   BRAND: {
     name: "AetherCore",
-    version: "v0.6.0 · beta",
+    version: "beta privada · v0.6.0",
     tagline: "IA para trabalho real",
     copyright: "© 2026 AetherCore. IA local-first. Curitiba, Brasil. Contato: business@exvorn.tech",
   },
@@ -41,11 +41,11 @@ export const CONTENT_PT = {
   ],
   FOOTER_LINKS: [],
   HOME: {
-    badge: "v0.6.0 · beta",
+    badge: "beta privada · v0.6.0",
     heroStatus: "IA local-first · acesso antecipado",
     aether: {
       eyebrow: "IA local-first para fluxos de trabalho",
-      eyebrowRight: "BETA · v0.6.0",
+      eyebrowRight: "BETA PRIVADA · v0.6.0",
       headline: { l1: "IA para", l2: "trabalho real.", l3a: "Com", l3b: "controle." },
       sub: "Uma aplicação desktop que reúne modelos de IA, arquivos e ferramentas em um fluxo de trabalho com escopo definido. Escolha execução local ou conecte serviços externos quando fizer sentido.",
       consoleLabel: "Console AetherCore",
@@ -423,7 +423,7 @@ export const CONTENT_PT = {
 export const CONTENT_EN = {
   BRAND: {
     name: "AetherCore",
-    version: "v0.6.0 · beta",
+    version: "private beta · v0.6.0",
     tagline: "AI for real work",
     copyright: "© 2026 AetherCore. Local-first AI. Curitiba, Brazil. Contact: business@exvorn.tech",
   },
@@ -444,11 +444,11 @@ export const CONTENT_EN = {
   ],
   FOOTER_LINKS: [],
   HOME: {
-    badge: "v0.6.0 · beta",
+    badge: "private beta · v0.6.0",
     heroStatus: "Local-first AI · early access",
     aether: {
       eyebrow: "Local-first AI for file-based work",
-      eyebrowRight: "BETA · v0.6.0",
+      eyebrowRight: "PRIVATE BETA · v0.6.0",
       headline: { l1: "AI for", l2: "real work.", l3a: "With", l3b: "control." },
       sub: "A desktop app that brings AI models, files, and tools into a focused workflow. Choose local execution or connect external services when they fit the task.",
       consoleLabel: "AetherCore Console",
