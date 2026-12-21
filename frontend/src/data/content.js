@@ -81,7 +81,7 @@ export const CONTENT_PT = {
       { k: "Dados", v: "escopo lógico" },
     ],
     pillars: [
-      { t: "Local-first", d: "inferência no dispositivo" },
+      { t: "Local-first", d: "inferência no dispositivo quando modelo e endpoint forem locais" },
       { t: "Revisão", d: "etapas de aprovação" },
       { t: "Registros", d: "eventos do fluxo" },
       { t: "Integrações", d: "destino configurável" },
@@ -484,7 +484,7 @@ export const CONTENT_EN = {
       { k: "Data", v: "logical scope" },
     ],
     pillars: [
-      { t: "Local-first", d: "on-device inference" },
+      { t: "Local-first", d: "on-device inference when the model and endpoint are local" },
       { t: "Review", d: "approval steps" },
       { t: "Records", d: "workflow events" },
       { t: "Integrations", d: "configurable destinations" },
