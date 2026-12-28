@@ -23,13 +23,13 @@
 
   /* Light palette */
   --paper: #f4f1e8;
-  --paper-deep: #ece7da;
-  --card: #fbf9f2;
+  --paper-deep: #eae6db;
+  --card: #f7f4ec;
   --ink: #211d18;
-  --ink-soft: #2e2921;
-  --ink-muted: #5d564b;
-  --ink-faint: #6f675a;
-  --ink-ghost: #837a6c;
+  --ink-soft: #2c291e;
+  --ink-muted: #575346;
+  --ink-faint: #5d584b;
+  --ink-ghost: #605b4e;
 
   /* Brand accents — electric tangerine editorial system */
   --aether-tangerine: #0038FF;

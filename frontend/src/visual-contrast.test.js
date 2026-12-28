@@ -54,3 +54,47 @@ describe("beta product status page", () => {
     ].forEach((ratio) => expect(ratio).toBeGreaterThanOrEqual(4.5));
   });
 });
+
+describe("reference theme tokens mirror AetherCore", () => {
+  const theme = fs.readFileSync(path.join(__dirname, "reference-theme.css"), "utf8");
+  const indexCss = fs.readFileSync(path.join(__dirname, "index.css"), "utf8");
+  const token = (css, name) => css.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`))[1].toLowerCase();
+
+  it("keeps the brand palette identical to the app tokens", () => {
+    expect(token(theme, "--paper")).toBe("#f4f1e8");
+    expect(token(theme, "--paper-deep")).toBe("#eae6db");
+    expect(token(theme, "--card")).toBe("#f7f4ec");
+    expect(token(theme, "--ink")).toBe("#211d18");
+    expect(token(theme, "--aether-blue")).toBe("#0038ff");
+    expect(token(theme, "--aether-blue-deep")).toBe("#08258f");
+    expect(token(theme, "--aether-lime")).toBe("#ccff00");
+  });
+
+  it("keeps the ink scale identical to the app light theme and AA on paper surfaces", () => {
+    const expected = {
+      "--ink-soft": "#2c291e",
+      "--ink-muted": "#575346",
+      "--ink-faint": "#5d584b",
+      "--ink-ghost": "#605b4e",
+    };
+    Object.entries(expected).forEach(([name, value]) => {
+      expect(token(theme, name)).toBe(value);
+      expect(token(indexCss, name)).toBe(value);
+      ["#f4f1e8", "#f7f4ec", "#eae6db"].forEach((surface) => {
+        expect(contrastRatio(value, surface)).toBeGreaterThanOrEqual(4.5);
+      });
+    });
+  });
+
+  it("does not let the legacy index.css cascade diverge from the reference theme", () => {
+    ["--paper", "--paper-deep", "--card", "--ink"].forEach((name) => {
+      expect(token(indexCss, name)).toBe(token(theme, name));
+    });
+  });
+
+  it("honors the system reduced-motion preference", () => {
+    const app = fs.readFileSync(path.join(__dirname, "App.js"), "utf8");
+    expect(app).toContain('reducedMotion="user"');
+    expect(app).not.toContain('reducedMotion="never"');
+  });
+});
