@@ -23,20 +23,21 @@ export function initGsapReveals() {
     seen.add(el);
     const kind = el.dataset.reveal || "rise";
     const index = Number(el.dataset.revealIndex || 0);
-    const from = { autoAlpha: 0, y: 40 };
+    // Keep controls focusable before scrolling them into view.
+    const from = { opacity: 0, y: 24 };
     if (kind === "scale") from.scale = 0.965;
     if (kind === "left") { from.x = -40; from.y = 0; }
     if (kind === "fade") from.y = 0;
 
     const tween = gsap.fromTo(el, from, {
-        autoAlpha: 1,
+        opacity: 1,
         x: 0,
         y: 0,
         scale: 1,
-        duration: 1.35,
+        duration: 0.72,
         delay: index * 0.09,
         ease: EASE_SOFT,
-        clearProps: "opacity,visibility,transform",
+        clearProps: "opacity,transform",
         // Completed reveals must not retain nodes from previously visited routes.
         onComplete: () => tweens.delete(el),
         scrollTrigger: { trigger: el, start: "top 90%", once: true },
@@ -84,7 +85,7 @@ export function initGsapReveals() {
       const targets = tween.targets();
       tween.scrollTrigger?.kill();
       tween.kill();
-      gsap.set(targets, { clearProps: "opacity,visibility,transform" });
+      gsap.set(targets, { clearProps: "opacity,transform" });
     });
     tweens.clear();
   };

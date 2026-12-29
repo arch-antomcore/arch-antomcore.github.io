@@ -22,9 +22,9 @@
 }
 .design-page :is(.aether-card, .aether-interactive-card) h3 {
   font-family: var(--font-headline);
-  font-weight: 900;
+  font-weight: 660;
   color: var(--ink) !important;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.035em !important;
 }
 .design-page :is(.aether-card, .aether-interactive-card) p {
   color: #57534b !important;
@@ -73,8 +73,9 @@ main .design-blue-panel,
   letter-spacing: -0.07em;
 }
 .editorial-chapter-list h3 {
-  font-family: var(--font-headline);
-  font-weight: 900;
+  font-family: var(--font-display);
+  letter-spacing: -.05em !important;
+  font-weight: 650;
   text-wrap: balance;
 }
 .pricing-opening-title {
@@ -122,4 +123,31 @@ main .design-blue-panel,
   .editorial-chapter-list .editorial-chapter-number { font-size: 2.5rem; }
   .aether-closing-panel { width: calc(100% - 32px); margin-block: 24px; }
   .aether-closing-line { text-shadow: 2px 3px 0 var(--aether-blue-deep); }
+}
+
+.plans-heading {
+  font: 630 clamp(42px,5.2vw,88px)/1 var(--font-display);
+  color: var(--paper);
+  letter-spacing: -.06em !important;
+}
+.plans-heading em {
+  font: italic 400 1.15em/.94 "Instrument Serif", Georgia, serif;
+  color: var(--aether-lime);
+  letter-spacing: -.025em;
+}
+.plans-status {
+  max-width: 54ch;
+  font-size: clamp(16px,1.2vw,20px);
+  color: var(--paper);
+  text-wrap: balance;
+}
+.pricing-matrix > .grid { min-width: 660px; }
+.pricing-matrix > .grid > span { padding-inline: 6px; }
+[data-testid="pricing-stage"] [data-plan] { overflow-wrap: anywhere; }
+[data-testid="blog-post-read"] > div:first-child > div:first-child {
+  font-size: clamp(1.5rem, 2.6vw, 3rem);
+  max-width: 90%;
+  text-align: center;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
 }

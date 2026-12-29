@@ -6,7 +6,6 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "@/hooks/useTranslation";
 import { Container, Section, Reveal } from "@/components/site/primitives";
 import { MagneticButton, Magnetic } from "@/components/site/interactions";
-import { Tiles } from "@/components/ui/tiles";
 
 const NOISE_PATTERN =
   'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.04), transparent 85%)';
@@ -117,7 +116,7 @@ export const PlanCard = ({ plan, index, isAnnual, lang, labels }) => {
       }}
       data-plan={plan.id}
       data-testid={`pricing-card-${plan.id}`}
-      className={`group/card relative flex flex-col overflow-hidden rounded-[28px] p-8 md:p-10 transition-[border-color,box-shadow,background-color] duration-500 ${
+      className={`group/card relative flex flex-col overflow-hidden rounded-[28px] p-6 md:p-8 lg:p-6 xl:p-9 transition-[border-color,box-shadow,background-color] duration-500 ${
         rec
           ? "border-2 border-[#0038FF] bg-[#17130c] shadow-[0_20px_50px_-15px_rgba(0,56,255,0.35)] hover:shadow-[0_32px_80px_-10px_rgba(0,56,255,0.6)]"
           : "border border-white/12 bg-[#12100a] shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_32px_64px_-28px_rgba(0,0,0,0.7)] hover:border-[#0038FF]/60 hover:shadow-[0_28px_65px_-12px_rgba(0,56,255,0.35)]"
@@ -324,7 +323,7 @@ const FeatureMatrix = ({ language }) => {
     <Reveal className="mt-14 md:mt-20">
       <div
         data-testid="pricing-feature-matrix"
-        className="overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.02]"
+        className="pricing-matrix overflow-x-auto rounded-[28px] border border-white/10 bg-white/[0.02]"
       >
         <div className="flex items-center justify-between border-b border-white/10 px-6 py-5 md:px-8">
           <span className="aether-card-label text-white/60">{m.heading}</span>
@@ -386,7 +385,6 @@ const PricingStage = ({ PRICING, language, labels, text }) => {
       data-anim-scope="pricing-stage"
       className="aether-tile-surface relative overflow-hidden bg-[#0038FF] text-white origin-center"
     >
-      <Tiles tileSize="lg" />
       {/* The soft moving light sits behind the reading content. */}
       <motion.div
         aria-hidden="true"
@@ -403,7 +401,7 @@ const PricingStage = ({ PRICING, language, labels, text }) => {
         style={{ backgroundImage: NOISE_PATTERN }}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 md:px-12 md:py-32">
+      <div className="relative z-10 mx-auto max-w-[1560px] px-5 py-14 md:px-12 md:py-20">
         {/* Heading */}
         <motion.div
           initial={shouldReduceMotion ? false : "hidden"}
@@ -412,32 +410,16 @@ const PricingStage = ({ PRICING, language, labels, text }) => {
           variants={shouldReduceMotion ? undefined : { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
           className="flex flex-col items-center gap-6 text-center"
         >
-          <motion.span
-            variants={shouldReduceMotion ? undefined : { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easeExpo } } }}
-            className="inline-flex items-center font-mono text-[11px] uppercase tracking-[0.3em] text-white/50 md:text-xs"
-          >
-            <span className="mr-2 text-[#0038FF]">//</span>
-            {PRICING.kicker}
-          </motion.span>
-          <motion.h2
-            variants={shouldReduceMotion ? undefined : { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: easeExpo } } }}
-            className="aether-font-display max-w-4xl text-4xl font-extrabold uppercase leading-[0.98] text-white sm:text-5xl md:text-6xl"
-          >
-            {Array.isArray(PRICING.title) ? PRICING.title.join(" ") : PRICING.title}
-          </motion.h2>
-          <motion.p
-            variants={shouldReduceMotion ? undefined : { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easeExpo } } }}
-            className="max-w-2xl text-base leading-relaxed text-white/55 md:text-lg"
-          >
-            {PRICING.lead}
-          </motion.p>
-          <p className="mt-4 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/55">
-            {language === "en" ? "Product direction · no plan is available today" : "Direção de produto · nenhum plano está disponível hoje"}
+          <h2 className="plans-heading">
+            {language === "en" ? <>Planned <em>editions.</em></> : <>Edições <em>planejadas.</em></>}
+          </h2>
+          <p className="plans-status">
+            {language === "en" ? "No plans are available yet. Pricing and terms are still being defined." : "Os planos ainda não estão disponíveis. Preços e condições estão em definição."}
           </p>
         </motion.div>
 
         {/* Cards */}
-        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:mt-24 md:grid-cols-3 lg:gap-8">
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:mt-14 lg:grid-cols-3 xl:gap-8">
           {PRICING.plans.slice(0, 3).map((plan, i) => (
             <PlanCard key={plan.id} plan={plan} index={i} isAnnual={isAnnual} lang={language} labels={labels} />
           ))}

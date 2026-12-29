@@ -101,7 +101,7 @@ const Plugins = () => {
                     </span>
                   ))}
                 </div>
-                <div className="mt-8 flex flex-wrap gap-5">
+                <div id="mcp" className="mt-8 flex flex-wrap gap-5">
                   <ExternalLink href="https://github.com/anthropics/skills">{en ? "Agent Skills" : "Agent Skills"}</ExternalLink>
                   <ExternalLink href="https://modelcontextprotocol.io">MCP</ExternalLink>
                 </div>

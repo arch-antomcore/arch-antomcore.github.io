@@ -2,14 +2,10 @@
 .aether-tiles.aether-site-tiles {
   position: fixed;
   inset: 0;
-  --tiles-line: rgb(0 56 255 / 3.5%);
+  --tiles-line: rgb(0 56 255 / 1.5%);
   --tile: rgb(0 56 255 / 7%);
 }
-.cinematic-footer-wrapper { position: relative; z-index: 10; }
-.aether-home-panel > :not(.aether-tiles):not(.aether-home-doodle),
-.reference-cover-panel > :not(.aether-tiles):not(.reference-cover-arrow),
 #what-is-aether > .aether-container > :not(.aether-tiles) { position: relative; z-index: 1; }
-.aether-home-doodle, .reference-cover-arrow { z-index: 1; }
 .aether-showcase-frame { border-radius: clamp(28px, 4vw, 58px); }
 .aether-showcase-line {
   display: block;

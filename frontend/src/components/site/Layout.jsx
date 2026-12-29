@@ -6,7 +6,6 @@ import Nav from "@/components/site/Nav";
 import Footer from "@/components/site/Footer";
 import { useTranslation } from "@/hooks/useTranslation";
 import { initScrollAnimations } from "@/lib/scrollAnimations";
-import { InteractiveMenu } from "@/components/ui/modern-mobile-menu";
 import SectionRail from "@/components/aether/SectionRail";
 import { ExperienceProvider } from "@/context/ExperienceContext";
 import { initGsapReveals } from "@/lib/gsap";
@@ -100,9 +99,9 @@ const SiteContent = ({ lenis = null, previousNavigation }) => {
 
   return (
     <div className="aether-tile-surface relative min-h-screen bg-[#f4f1e8] text-[#211d18]">
-      <Tiles variant="paper" tileSize="lg" className="aether-site-tiles" />
+      {pathname !== "/" && <Tiles variant="paper" tileSize="lg" className="aether-site-tiles" />}
       <Nav />
-      <SectionRail />
+      {pathname !== "/" && <SectionRail />}
       <main className="relative z-10 bg-transparent">
         <React.Suspense
           fallback={
@@ -120,14 +119,6 @@ const SiteContent = ({ lenis = null, previousNavigation }) => {
         </React.Suspense>
       </main>
       <Footer />
-      <div
-        className="md:hidden fixed left-0 right-0 z-[60] px-4 pointer-events-none"
-        style={{ bottom: "max(1.5rem, env(safe-area-inset-bottom, 0px))" }}
-      >
-        <div className="pointer-events-auto">
-          <InteractiveMenu />
-        </div>
-      </div>
     </div>
   );
 };

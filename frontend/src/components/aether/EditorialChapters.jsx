@@ -39,8 +39,8 @@ const EditorialChapters = ({ items = [], leftLabel }) => {
 
               {/* Middle: content */}
               <div className="md:col-span-10 flex flex-col justify-center">
-                {it.tag && <Kicker className="mb-4">{it.tag}</Kicker>}
-                <h3 className="aether-font-display font-bold uppercase tracking-tight text-2xl md:text-4xl leading-[1.02] text-[#211d18]">
+                {it.tag && <Kicker className="mb-4 self-start">{it.tag}</Kicker>}
+                <h3 className="aether-font-display font-bold text-2xl md:text-4xl leading-[1.02] text-[#211d18]">
                   {it.t}
                 </h3>
                 <p className="mt-4 text-sm md:text-base text-[#211d18]/75 leading-relaxed max-w-3xl">

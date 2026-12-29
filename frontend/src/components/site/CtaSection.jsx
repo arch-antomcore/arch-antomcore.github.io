@@ -1,8 +1,9 @@
-import React, { useRef, useEffect, useState } from "react";
-import { ArrowUpRight, ChatCircle as MessageCircle, LinkedinLogo as Linkedin } from "@phosphor-icons/react";
+import React, { useRef, useEffect, useState, useId } from "react";
+import { ArrowUpRight } from "@phosphor-icons/react";
 import { useTranslation } from "@/hooks/useTranslation";
-import { Container, Reveal } from "@/components/site/primitives";
-import { MEDIA, MediaCredit } from "@/components/aether/GlassMedia";
+import { useInView } from "framer-motion";
+import { MEDIA } from "@/components/aether/GlassMedia";
+import "./Footer.css";
 import { useReducedMotion } from "../../lib/motionPreference";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/matheus-peres-da-silva/";
@@ -61,136 +62,84 @@ export const AnimatedVideoBackdrop = () => {
   );
 };
 
-/* The media stays animated and loads only while this section is nearby. */
-const VideoBackdrop = () => <AnimatedVideoBackdrop />;
+// An eight-armed visitor peeks out of a folded paper envelope.
+const Letter = () => {
+  const arms = useId();
+  return (
+    <svg className="ac-letter" viewBox="0 0 500 440" fill="none" stroke="var(--ink)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <defs>
+        <path id={arms} d="M-111 1Q-15 -6 111 0M-82 -81Q-3 2 80 82M-2 -112Q0 -7 0 112M-79 81Q-3 3 79 -80" />
+      </defs>
+      <g className="ac-letter-stars" stroke="var(--paper)">
+        <path d="M83 65q4 24 23 28Q85 96 82 117Q78 96 59 94Q79 90 83 65Z" />
+        <path d="M406 166q5 20 21 23q-20 4-22 24q-4-20-22-24q20-4 23-23Z" />
+        <path d="M455 121v25m-13-13h26M42 283v22m-11-10h22" />
+      </g>
+      <g transform="rotate(9 244 240)">
+        <path fill="var(--paper-deep)" d="M86 214L219 86Q239 65 262 84L406 213L397 372L97 367Z" />
+        <g className="ac-letter-friend">
+          <g transform="translate(238 179) rotate(-24)">
+            <use href={`#${arms}`} strokeWidth="75" />
+            <use href={`#${arms}`} stroke="var(--aether-lime)" strokeWidth="65" />
+          </g>
+          <g transform="translate(232 159) rotate(-13)">
+            <g className="ac-letter-eyes">
+              {[-23, 23].map((x) => (
+                <g key={x} transform={`translate(${x} 0)`}>
+                  <ellipse rx="22" ry="36" strokeWidth="4" fill="var(--card)" />
+                  <ellipse cx="-6" cy="4" rx="13" ry="22" fill="var(--ink)" stroke="none" />
+                  <circle cx="-9" cy="-8" r="4" fill="var(--card)" stroke="none" />
+                </g>
+              ))}
+            </g>
+          </g>
+        </g>
+        <g fill="var(--card)">
+          <path d="M86 214Q89 303 85 385Q85 395 98 395L395 396Q408 396 408 383Q405 311 406 213L257 307Q246 314 235 307Z" />
+          <path d="M90 390L211 293M403 391L281 292" />
+        </g>
+        <g transform="translate(245 312) rotate(-16)">
+          <circle r="33" fill="var(--aether-blue)" strokeWidth="4" />
+          <path d="M0 -19V19M-19 0H19M-13 -13L13 13M-13 13L13 -13" stroke="var(--paper)" strokeWidth="9" />
+        </g>
+      </g>
+      <path className="ac-letter-lines" d="M124 168q-26-12-42-13m35 37q-23-7-42-6m303-88q23-23 30-38m-50 12q13-23 14-40" stroke="var(--aether-lime)" strokeWidth="6" />
+    </svg>
+  );
+};
 
 const CtaSection = () => {
   const { t, language } = useTranslation();
-  const CTA = t.CTA;
+  const isPt = language === "pt";
+  const section = useRef(null);
+  const visible = useInView(section);
 
   return (
-    <section id="cta" className="px-4 py-10 md:px-8 md:py-14" data-testid="cta-section">
-      {/* Dark glass island with a lazy live-video backdrop */}
-      <div className="relative overflow-hidden rounded-[40px] bg-[#0b0a08]" data-experience-profile="cinematic">
-        <VideoBackdrop />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0b0a08]/85 via-[#0b0a08]/55 to-[#0b0a08]/90" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_80%_10%,rgba(0,56,255,0.16),transparent_60%)]" />
-        <div className="noise-print absolute inset-0 opacity-[0.1] mix-blend-overlay" />
-
-        <Container className="relative z-10 py-14 md:py-20">
-          <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-            <Reveal>
-              <span className="flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-[#f7f4ec]/60">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0038FF]" />
-                {CTA.kicker}
-              </span>
-              <h2 className="aether-font-display mt-6 max-w-2xl text-4xl font-bold uppercase leading-[1.02] tracking-tight text-[#f7f4ec] md:text-6xl">
-                {CTA.title}
-              </h2>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#f7f4ec]/60 md:text-lg">
-                {CTA.desc}
-              </p>
-
-              {/* Notice banner — glass */}
-              <div className="mt-8 max-w-xl" data-testid="cta-notice">
-                <div className="glass-panel flex items-start gap-3 !rounded-2xl px-5 py-4">
-                  <MessageCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#0038FF]" strokeWidth={1.75} />
-                  <span className="text-sm leading-relaxed text-[#f7f4ec]/85">{CTA.notice}</span>
-                </div>
-              </div>
-
-              {/* CTA buttons — LinkedIn + Email */}
-              <div className="mt-8 flex max-w-xl flex-col gap-4 sm:flex-row">
-                <a
-                  href={LINKEDIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid="cta-linkedin-button"
-                  data-cursor="hover"
-                  data-cursor-text="LinkedIn"
-                  className="group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-8 py-4 text-sm font-medium transition-all duration-300"
-                  style={{
-                    background: "linear-gradient(135deg, #0A66C2 0%, #004182 100%)",
-                    color: "#fff",
-                    boxShadow: "0 0 20px rgba(10, 102, 194, 0.25), 0 4px 12px rgba(0,0,0,0.15)",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.boxShadow = "0 0 30px rgba(10, 102, 194, 0.45), 0 6px 20px rgba(0,0,0,0.2)";
-                    e.currentTarget.style.transform = "translateY(-2px)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.boxShadow = "0 0 20px rgba(10, 102, 194, 0.25), 0 4px 12px rgba(0,0,0,0.15)";
-                    e.currentTarget.style.transform = "translateY(0)";
-                  }}
-                >
-                  <Linkedin className="h-4.5 w-4.5" strokeWidth={1.75} />
-                  {CTA.linkedinButton}
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
-                </a>
-
-                <a
-                  href="mailto:business@exvorn.tech"
-                  data-testid="cta-email-button"
-                  data-cursor="hover"
-                  data-cursor-text="Email"
-                  className="group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-8 py-4 text-sm font-medium transition-all duration-300"
-                  style={{
-                    background: "linear-gradient(135deg, #0038FF 0%, #08258f 100%)",
-                    color: "#fff",
-                    boxShadow: "0 0 20px rgba(0,56,255, 0.25), 0 4px 12px rgba(0,0,0,0.15)",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.boxShadow = "0 0 30px rgba(0,56,255, 0.45), 0 6px 20px rgba(0,0,0,0.2)";
-                    e.currentTarget.style.transform = "translateY(-2px)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.boxShadow = "0 0 20px rgba(0,56,255, 0.25), 0 4px 12px rgba(0,0,0,0.15)";
-                    e.currentTarget.style.transform = "translateY(0)";
-                  }}
-                >
-                  <MessageCircle className="h-4.5 w-4.5" strokeWidth={1.75} />
-                  {language === "en" ? "Email us" : "Enviar email"}
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
-                </a>
-              </div>
-
-              {/* Founder avatar + micro-bio */}
-              <div className="mt-10 flex max-w-xl items-center gap-4">
-                <img
-                  src="/founder.jpg"
-                  alt="Matheus Peres"
-                  className="h-12 w-12 rounded-full border-2 border-[#f7f4ec]/20 object-cover"
-                />
-                <div>
-                  <p className="text-sm font-medium text-[#f7f4ec]">Matheus Peres</p>
-                  <p className="text-xs text-[#f7f4ec]/55">
-                    {language === "en"
-                      ? "Founder & CEO — always open for a good conversation"
-                      : "Fundador & CEO — sempre aberto pra um bom papo"}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Details — liquid glass over the moving video */}
-            <Reveal delay={0.1}>
-              <div className="glass-panel p-8" data-cursor="hover" data-testid="cta-details-panel">
-                <dl className="divide-y divide-[#f7f4ec]/10">
-                  {CTA.details.map((d) => (
-                    <div key={d.k} className="flex items-center justify-between py-4 first:pt-0 last:pb-0">
-                      <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#f7f4ec]/50">
-                        {d.k}
-                      </dt>
-                      <dd className="text-sm text-[#f7f4ec]">{d.v}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </Reveal>
+    <section ref={section} id="cta" className="ac-contact" data-testid="cta-section" data-visible={visible}>
+      <div className="ac-contact-layout">
+        <div>
+          <p className="ac-contact-label">{t.BRAND.version}</p>
+          <h2>
+            {isPt ? "Vamos" : "Let’s"}{" "}
+            <em>{isPt ? "conversar?" : "talk."}</em>
+          </h2>
+          <p className="ac-contact-copy" data-testid="cta-notice">
+            {isPt
+              ? "Que tarefa você gostaria de testar no AetherCore? Escreva pra equipe ou fale direto com o Matheus, nosso fundador."
+              : "What would you like to try in AetherCore? Email the team or talk directly to Matheus, our founder."}
+          </p>
+          <div className="ac-contact-links" data-testid="cta-details-panel">
+            <a href="mailto:business@exvorn.tech" className="ac-contact-email" data-testid="cta-email-button">
+              business@exvorn.tech <ArrowUpRight size={20} weight="bold" aria-hidden="true" />
+            </a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="ac-contact-profile" data-testid="cta-linkedin-button">
+              <img src="/founder.jpg" alt="" loading="lazy" width="34" height="34" />
+              {isPt ? "Matheus no LinkedIn" : "Matheus on LinkedIn"}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
           </div>
-        </Container>
-
-        <MediaCredit media={MEDIA.networkVideo} type={language === "en" ? "Video" : "Vídeo"} className="absolute bottom-5 right-5 md:bottom-6 md:right-8" />
+        </div>
+        <Letter />
       </div>
     </section>
   );

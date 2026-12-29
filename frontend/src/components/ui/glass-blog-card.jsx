@@ -1,7 +1,6 @@
 import React from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { BookOpen, Clock } from "@phosphor-icons/react";
@@ -19,6 +18,7 @@ export function GlassBlogCard({
   historical = false,
   historicalLabel,
   className,
+  readLabel,
   onReadClick
 }) {
   const shouldReduceMotion = useReducedMotion();
@@ -32,6 +32,16 @@ export function GlassBlogCard({
       className={cn("w-full", className)}
     >
       <SpotlightCard 
+        role="button"
+        tabIndex={0}
+        aria-label={title}
+        aria-haspopup="dialog"
+        onKeyDown={e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onReadClick();
+          }
+        }}
         onClick={onReadClick}
         data-testid="blog-post-read"
         className="group relative h-full flex flex-col overflow-hidden rounded-2xl liquid-glass transition-[border-color,background-color,box-shadow,transform] duration-500 hover:border-white/20 hover:bg-white/[0.04] cursor-pointer"
@@ -75,7 +85,7 @@ export function GlassBlogCard({
               className="flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black shadow-xl"
             >
               <BookOpen className="h-3.5 w-3.5" />
-              Ver Notas
+              {readLabel}
             </motion.div>
           </div>
         </div>
