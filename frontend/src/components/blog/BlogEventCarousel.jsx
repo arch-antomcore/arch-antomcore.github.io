@@ -1,18 +1,8 @@
 import React, { useRef, useState, useEffect } from "react";
-import { 
-  CaretLeft, 
-  CaretRight, 
-  Broadcast, 
-  Cpu, 
-  Code, 
-  Sparkle, 
-  ArrowUpRight, 
-  ShieldCheck, 
-  CalendarBlank,
-  Rocket
-} from "@phosphor-icons/react";
+import { CaretLeft, CaretRight, Broadcast, Cpu, Code, Sparkle, ShieldCheck } from "@phosphor-icons/react";
 import { useTranslation } from "../../hooks/useTranslation";
 import { useReducedMotion } from "../../lib/motionPreference";
+import "./BlogEventCarousel.css";
 
 export const getNextCarouselIndex = (currentIndex, direction, cardCount) => {
   if (!cardCount) return 0;
@@ -22,41 +12,6 @@ export const getNextCarouselIndex = (currentIndex, direction, cardCount) => {
 };
 
 const NAVIGATION_TIMEOUT = 1200;
-
-// --- Custom Hand-Drawn SVG Accents from Template ---
-
-const ArrowGreenLeft = () => (
-  <svg viewBox="0 0 100 100" className="w-full h-full text-[#CCFF00] stroke-current overflow-visible" fill="none" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M10,90 C 10,40 40,20 60,50 C 70,65 80,75 95,70" />
-    <path d="M80,55 L95,70 L85,85" />
-  </svg>
-);
-
-const ArrowGreenRight = () => (
-  <svg viewBox="0 0 100 100" className="w-full h-full text-[#CCFF00] stroke-current overflow-visible" fill="none" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M90,10 C 80,60 60,80 40,60 C 20,40 40,20 60,30 C 80,40 70,70 50,80" />
-    <path d="M65,75 L50,80 L55,65" />
-  </svg>
-);
-
-const CircularEventBadge = ({ text }) => (
-  <div className="relative w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 bg-[#CCFF00] rounded-full flex items-center justify-center shadow-2xl rotate-6 hover:scale-105 transition-transform duration-300 cursor-pointer border-[3px] border-black/10 select-none">
-    <div className="absolute inset-1 animate-[spin_12s_linear_infinite]">
-      <svg viewBox="0 0 100 100" className="w-full h-full">
-        <path id="circlePathEvent" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" fill="none" />
-        <text className="text-[10px] font-black tracking-[0.16em] uppercase" fill="black">
-          <textPath href="#circlePathEvent" startOffset="0%">
-            {text}
-          </textPath>
-        </text>
-      </svg>
-    </div>
-    <div className="absolute inset-0 flex flex-col items-center justify-center text-black">
-      <Rocket className="w-6 h-6 md:w-7 md:h-7 animate-bounce" weight="fill" />
-      <span className="text-[8px] md:text-[9px] font-black tracking-wider uppercase">STATUS</span>
-    </div>
-  </div>
-);
 
 export const BlogEventCarousel = () => {
   const { language } = useTranslation();
@@ -80,8 +35,7 @@ export const BlogEventCarousel = () => {
         ? "O runtime organiza tarefas, ferramentas e eventos de execução em uma base de engenharia voltada a fluxos com arquivos."
         : "The runtime coordinates tasks, tools, and execution events in an engineering foundation for file-based workflows.",
       metrics: isPt ? ["Rust", "Ferramentas", "Eventos"] : ["Rust", "Tools", "Events"],
-      tag: isPt ? "NÚCLEO" : "CORE", highlight: isPt ? "Arquitetura" : "Architecture",
-      status: isPt ? "EM EVOLUÇÃO" : "EVOLVING", badgeColor: "bg-[#CCFF00] text-black",
+      status: isPt ? "EM EVOLUÇÃO" : "EVOLVING",
     },
     {
       id: "model-status", icon: Broadcast,
@@ -92,8 +46,7 @@ export const BlogEventCarousel = () => {
         ? "Configure modelos locais para inferência no dispositivo ou conecte um provedor externo quando a tarefa pedir."
         : "Configure local models for on-device inference or connect an external provider when the task calls for one.",
       metrics: isPt ? ["Ollama", "Provedores", "Configuração"] : ["Ollama", "Providers", "Configuration"],
-      tag: isPt ? "MODELOS" : "MODELS", highlight: isPt ? "Flexibilidade" : "Flexibility",
-      status: isPt ? "CONFIGURÁVEL" : "CONFIGURABLE", badgeColor: "bg-white text-black",
+      status: isPt ? "CONFIGURÁVEL" : "CONFIGURABLE",
     },
     {
       id: "workspace-status", icon: ShieldCheck,
@@ -104,8 +57,7 @@ export const BlogEventCarousel = () => {
         ? "Selecione os arquivos relevantes para a tarefa e mantenha contexto, plano e resultado no mesmo fluxo."
         : "Select files relevant to the task and keep context, plan, and output in one workflow.",
       metrics: isPt ? ["Arquivos", "Escopo", "Revisão"] : ["Files", "Scope", "Review"],
-      tag: isPt ? "WORKSPACE" : "WORKSPACE", highlight: isPt ? "Contexto" : "Context",
-      status: isPt ? "DEFINIDO PELO USUÁRIO" : "USER DEFINED", badgeColor: "bg-[#CCFF00] text-black",
+      status: isPt ? "DEFINIDO PELO USUÁRIO" : "USER DEFINED",
     },
     {
       id: "integration-status", icon: Sparkle,
@@ -116,8 +68,7 @@ export const BlogEventCarousel = () => {
         ? "O agente combina ferramentas e etapas de aprovação para que ações cobertas pelo fluxo possam ser revisadas."
         : "The agent combines tools and approval steps so covered actions can be reviewed within the workflow.",
       metrics: isPt ? ["Plano", "Ferramentas", "Aprovação"] : ["Plan", "Tools", "Approval"],
-      tag: isPt ? "EXECUÇÃO" : "EXECUTION", highlight: isPt ? "Revisão humana" : "Human review",
-      status: isPt ? "CONTROLE NO FLUXO" : "WORKFLOW CONTROL", badgeColor: "bg-cyan-300 text-black",
+      status: isPt ? "CONTROLE NO FLUXO" : "WORKFLOW CONTROL",
     },
     {
       id: "release-status", icon: Code,
@@ -128,8 +79,7 @@ export const BlogEventCarousel = () => {
         ? "Estamos preparando a distribuição pública do beta e fluxos mensuráveis para trabalho com arquivos."
         : "We are preparing public beta distribution and measurable test workflows for file-based work.",
       metrics: isPt ? ["Beta", "Acesso público quando lançado", "Contato direto"] : ["Beta", "Open access when released", "Direct contact"],
-      tag: isPt ? "ACESSO" : "ACCESS", highlight: isPt ? "Próxima etapa" : "Next step",
-      status: isPt ? "EM PREPARAÇÃO" : "IN PREPARATION", badgeColor: "bg-[#CCFF00] text-black",
+      status: isPt ? "EM PREPARAÇÃO" : "IN PREPARATION",
     },
   ];
 
@@ -336,242 +286,103 @@ export const BlogEventCarousel = () => {
   };
 
   return (
-    <div className="w-full relative my-8 md:my-14 px-3 sm:px-6 max-w-[1440px] mx-auto select-none">
-      
-      {/* Outer Banner with Electric Blue & Grid Pattern from User Template */}
-      <div className="relative rounded-[2.5rem] md:rounded-[3.5rem] bg-[#0038FF] text-white overflow-hidden shadow-[0_25px_70px_rgba(0,56,255,0.4)] border-[3px] border-white/20">
-        
-        {/* Background Grid Pattern Extracted from Template */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff15_1px,transparent_1px),linear-gradient(to_bottom,#ffffff15_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] pointer-events-none z-0" />
-
-        {/* Decorative Ambient Glow Orbs */}
-        <div className="absolute -top-32 -left-32 w-80 h-80 bg-[#CCFF00]/25 rounded-full blur-[100px] pointer-events-none z-0" />
-        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-cyan-400/25 rounded-full blur-[120px] pointer-events-none z-0" />
-
-        {/* Floating Accents */}
-        <div className="hidden lg:block absolute top-6 right-8 w-24 h-24 z-20 pointer-events-none opacity-80">
-          <ArrowGreenRight />
-        </div>
-        <div className="hidden lg:block absolute bottom-6 left-8 w-24 h-24 z-20 pointer-events-none opacity-80">
-          <ArrowGreenLeft />
-        </div>
-
-        {/* Top Header Bar Inside the Banner */}
-        <div className="relative z-10 p-6 sm:p-10 md:p-12 pb-4 md:pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/15">
-          <div className="max-w-3xl">
-            {/* Live Indicator Pill */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/40 border border-white/20 backdrop-blur-md mb-4 shadow-sm">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#CCFF00] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#CCFF00]"></span>
-              </span>
-              <span className="font-mono font-bold text-[11px] md:text-xs uppercase tracking-[0.2em] text-[#CCFF00]">
-                {isPt ? "O AETHERCORE EM CINCO CAMADAS" : "AETHERCORE IN FIVE LAYERS"}
-              </span>
-            </div>
-
-            {/* Massive 3D Layered Typography from User Template */}
-            <div className="space-y-1">
-              <h2 
-                className="text-[clamp(2.2rem,6vw,4.2rem)] font-black leading-[0.9] tracking-tighter text-[#CCFF00] uppercase m-0 p-0"
-                style={{ 
-                  fontFamily: '"Arial Black", Impact, sans-serif',
-                  textShadow: '1px 1px 0 var(--aether-blue-deep), 2px 2px 0 var(--aether-blue-deep), 3px 3px 0 var(--aether-blue-deep), 4px 4px 0 var(--aether-blue-deep), 5px 5px 0 var(--aether-blue-deep), 6px 6px 0 var(--aether-blue-deep), 7px 7px 0 var(--aether-blue-deep), 8px 8px 0 var(--aether-blue-deep)'
-                }}
-              >
-                {isPt ? "#AETHERCORE BETA" : "#AETHERCORE BETA"}
-              </h2>
-              <h3 
-                className="text-[clamp(2rem,5.5vw,3.8rem)] font-black leading-[0.9] tracking-tighter text-[#f7f4ec] uppercase m-0 p-0"
-                style={{ 
-                  fontFamily: '"Arial Black", Impact, sans-serif',
-                  textShadow: '1px 1px 0 var(--aether-blue-deep), 2px 2px 0 var(--aether-blue-deep), 3px 3px 0 var(--aether-blue-deep), 4px 4px 0 var(--aether-blue-deep), 5px 5px 0 var(--aether-blue-deep), 6px 6px 0 var(--aether-blue-deep), 7px 7px 0 var(--aether-blue-deep), 8px 8px 0 var(--aether-blue-deep)'
-                }}
-              >
-                {isPt ? "DA ARQUITETURA AO USO" : "FROM ARCHITECTURE TO USE"}
-              </h3>
-            </div>
-
-            <p className="mt-4 text-[#f7f4ec]/90 text-sm md:text-base font-medium max-w-2xl leading-relaxed">
+    <section
+      className="ac-layers"
+      aria-label={isPt ? "O AetherCore em cinco camadas" : "AetherCore in five layers"}
+      aria-roledescription={isPt ? "carrossel" : "carousel"}
+    >
+      <div className="ac-layers-inner">
+        <div className="ac-layers-heading">
+          <div>
+            <p className="ac-layers-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4.5" aria-hidden="true">
+                <path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17" />
+              </svg>
+              {isPt ? "O AETHERCORE EM CINCO CAMADAS" : "AETHERCORE IN FIVE LAYERS"}
+            </p>
+            <h2>
+              {isPt ? "Da arquitetura" : "From architecture"}{" "}
+              <em>{isPt ? "ao uso." : "to use."}</em>
+            </h2>
+            <p className="ac-layers-intro">
               {isPt
                 ? "A evolução do AetherCore conecta arquitetura, uso e distribuição em etapas mensuráveis."
                 : "AetherCore connects architecture, usage, and distribution through measurable steps."}
             </p>
           </div>
 
-          {/* Rotating Circular Badge & Navigation Controls */}
-          <div className="flex items-center gap-5 sm:gap-6 self-start md:self-end">
-            <div className="hidden sm:block">
-              <CircularEventBadge 
-                text={isPt ? "AETHERCORE • ARQUITETURA EM AÇÃO • " : "AETHERCORE • ARCHITECTURE IN ACTION • "}
-              />
-            </div>
-
-            {/* Next / Prev Controls */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollTo("left")}
-                disabled={!canScrollLeft}
-                aria-label="Previous card"
-                className={`p-3 md:p-3.5 rounded-full border border-white/30 text-[#f7f4ec] backdrop-blur-md transition-all duration-200 ${
-                  canScrollLeft
-                    ? "bg-white/20 hover:bg-[#CCFF00] hover:text-[#211d18] hover:border-[#211d18] cursor-pointer shadow-lg active:scale-95"
-                    : "opacity-35 cursor-not-allowed bg-black/20"
-                }`}
-              >
-                <CaretLeft className="w-5 h-5 md:w-6 md:h-6" weight="bold" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => scrollTo("right")}
-                disabled={!canScrollRight}
-                aria-label="Next card"
-                className={`p-3 md:p-3.5 rounded-full border border-white/30 text-[#f7f4ec] backdrop-blur-md transition-all duration-200 ${
-                  canScrollRight
-                    ? "bg-white/20 hover:bg-[#CCFF00] hover:text-[#211d18] hover:border-[#211d18] cursor-pointer shadow-lg active:scale-95"
-                    : "opacity-35 cursor-not-allowed bg-black/20"
-                }`}
-              >
-                <CaretRight className="w-5 h-5 md:w-6 md:h-6" weight="bold" />
-              </button>
-            </div>
+          <div className="ac-layers-controls">
+            <span aria-live="polite" aria-atomic="true">
+              {String(activeIndex + 1).padStart(2, "0")} / {String(CAROUSEL_CARDS.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={() => scrollTo("left")}
+              disabled={!canScrollLeft}
+              aria-label="Previous card"
+              aria-labelledby="ac-layers-previous"
+            >
+              <span className="sr-only" id="ac-layers-previous">{isPt ? "Cartão anterior" : "Previous card"}</span>
+              <CaretLeft size={20} weight="bold" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollTo("right")}
+              disabled={!canScrollRight}
+              aria-label="Next card"
+              aria-labelledby="ac-layers-next"
+            >
+              <span className="sr-only" id="ac-layers-next">{isPt ? "Próximo cartão" : "Next card"}</span>
+              <CaretRight size={20} weight="bold" aria-hidden="true" />
+            </button>
           </div>
         </div>
 
-        {/* Horizontal Carousel Track */}
-        <div
-          ref={scrollRef}
-          className="relative z-10 flex gap-4 md:gap-6 overflow-x-auto px-6 sm:px-10 md:px-12 py-8 md:py-10 text-[#f7f4ec] [&::-webkit-scrollbar]:hidden"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
+        <div ref={scrollRef} className="ac-layers-track overflow-x-auto">
           {CAROUSEL_CARDS.map((card, idx) => {
             const Icon = card.icon;
             const isSelected = activeIndex === idx;
-
             return (
-              <div
+              <button
                 key={card.id}
+                type="button"
                 onClick={() => scrollToIndex(idx)}
-                className={`event-carousel-card flex-shrink-0 w-[290px] sm:w-[340px] md:w-[380px] rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 cursor-pointer relative overflow-hidden group border ${
-                  isSelected
-                    ? "bg-[#f7f4ec] text-[#211d18] shadow-2xl border-white scale-[1.02]"
-                    : "bg-[color:var(--aether-blue-deep)]/80 hover:bg-[color:var(--aether-blue-deep)]/90 text-[#f7f4ec] backdrop-blur-xl border-white/30 hover:border-[#CCFF00]/60 shadow-lg"
-                }`}
+                aria-pressed={isSelected}
+                className={`event-carousel-card ${isSelected ? "bg-[#f7f4ec]" : ""}`}
               >
-                {/* Top Card Badge & Phase */}
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className={`px-3 py-1 rounded-full font-mono text-[10px] sm:text-xs font-black tracking-wider uppercase shadow-sm ${
-                      isSelected ? "bg-[#0038FF] text-[#f7f4ec]" : card.badgeColor
-                    }`}>
-                      {card.tag}
-                    </span>
-
-                    <span className={`font-mono text-[10px] uppercase tracking-wider font-bold ${
-                      isSelected ? "text-[#211d18]/65" : "text-[#f7f4ec]/80"
-                    }`}>
-                      {card.phase}
-                    </span>
-                  </div>
-
-                  {/* Icon & Subtitle */}
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className={`p-2.5 rounded-2xl flex items-center justify-center transition-colors ${
-                      isSelected ? "bg-[#0038FF] text-[#CCFF00]" : "bg-white/25 text-[#CCFF00] group-hover:bg-[#CCFF00] group-hover:text-black"
-                    }`}>
-                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" weight="bold" />
-                    </div>
-                    <div>
-                      <span className={`block font-mono text-[11px] font-bold uppercase tracking-wider ${
-                        isSelected ? "text-[#0038FF]" : "text-[#CCFF00]"
-                      }`}>
-                        {card.subtitle}
-                      </span>
-                      <h4 className={`text-lg sm:text-xl font-black leading-tight tracking-tight ${
-                      isSelected ? "text-[#211d18]" : "text-[#f7f4ec]"
-                      }`}>
-                        {card.title}
-                      </h4>
-                    </div>
-                  </div>
-
-                  {/* Body Description */}
-                  <p className={`text-xs sm:text-sm leading-relaxed mt-3 ${
-                    isSelected ? "text-[#211d18]/85 font-medium" : "text-[#f7f4ec]/90 font-normal"
-                  }`}>
-                    {card.description}
-                  </p>
-                </div>
-
-                {/* Bottom Metrics Pill & Status */}
-                <div className={`mt-6 pt-4 border-t ${isSelected ? "border-black/15" : "border-white/30"}`}>
-                  <div className="flex flex-wrap gap-1.5 mb-3">
-                    {card.metrics.map((m, mIdx) => (
-                      <span
-                        key={mIdx}
-                        className={`text-[9px] sm:text-[10px] font-mono px-2 py-0.5 rounded-md font-bold ${
-                          isSelected
-                            ? "bg-[#211d18]/5 text-[#211d18]/90 border border-[#211d18]/10"
-                            : "bg-white/25 text-[#f7f4ec] border border-white/30"
-                        }`}
-                      >
-                        {m}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider">
-                    <span className={isSelected ? "text-[#0038FF]" : "text-[#CCFF00]"}>
-                      ● {card.status}
-                    </span>
-                    <span className={`inline-flex items-center gap-1 ${
-                      isSelected ? "text-[#211d18]/70" : "text-[#f7f4ec]/85"
-                    }`}>
-                      {card.highlight}
-                      <ArrowUpRight className="w-3 h-3" />
-                    </span>
-                  </div>
-                </div>
-              </div>
+                <span className="ac-layer-phase">
+                  {card.phase}
+                  <Icon size={32} weight="regular" aria-hidden="true" />
+                </span>
+                <span className="ac-layer-subtitle">{card.subtitle}</span>
+                <span className="ac-layer-title">{card.title}</span>
+                <span className="ac-layer-description">{card.description}</span>
+                <span className="ac-layer-metrics">{card.metrics.join(" · ")}</span>
+                <span className="ac-layer-status">{card.status}</span>
+              </button>
             );
           })}
         </div>
 
-        {/* Bottom Bar: Carousel Pagination Dots & Project Status */}
-        <div className="relative z-10 px-6 sm:px-10 md:px-12 py-4 sm:py-5 bg-black/25 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10">
-          {/* Direct Slide Jump Pills */}
-          <div className="flex items-center gap-2">
-            {CAROUSEL_CARDS.map((c, i) => (
+        <div className="ac-layers-base">
+          <div className="ac-layers-index">
+            {CAROUSEL_CARDS.map((card, i) => (
               <button
-                key={c.id}
+                key={card.id}
                 type="button"
                 onClick={() => scrollToIndex(i)}
                 aria-label={`Jump to announcement ${i + 1}`}
+                aria-labelledby={`ac-layers-jump-${card.id}`}
                 aria-current={activeIndex === i ? "true" : undefined}
-                className={`transition-all duration-300 rounded-full ${
-                  activeIndex === i
-                    ? "w-8 h-2.5 bg-[#CCFF00]"
-                    : "w-2.5 h-2.5 bg-white/40 hover:bg-white/80"
-                }`}
-              />
+              >
+                <span className="sr-only" id={`ac-layers-jump-${card.id}`}>{card.phase}</span>
+              </button>
             ))}
           </div>
-
-          {/* Project Status Notice */}
-          <div className="flex items-center gap-2 text-xs font-mono text-[#f7f4ec]/90 font-bold">
-            <CalendarBlank className="w-4 h-4 text-[#CCFF00]" />
-            <span>
-              {isPt
-                ? "AETHERCORE: DO CONTEXTO À EXECUÇÃO"
-                : "AETHERCORE: FROM CONTEXT TO EXECUTION"}
-            </span>
-          </div>
+          <span>{isPt ? "AetherCore Beta · Do contexto à execução" : "AetherCore Beta · From context to execution"}</span>
         </div>
-
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -3,32 +3,38 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "@/lib/motionPreference";
 import { useLenis } from "lenis/react";
-import { List as Menu, X, ArrowUpRight, House as Home, Briefcase, FileText, CurrencyDollar as DollarSign, Cpu, ShieldCheck, Heart, Question as HelpCircle, Plant as Leaf, User, PuzzlePiece as Blocks, TrendUp } from "@phosphor-icons/react";
-import { ScrollProgress, Magnetic } from "@/components/site/interactions";
+import { List as Menu, X, ArrowUpRight } from "@phosphor-icons/react";
+import { ScrollProgress } from "@/components/site/interactions";
 import { ExpandableTabs } from "@/components/ui/expandable-tabs";
 import { useTranslation } from "@/hooks/useTranslation";
-import { TextReveal } from "@/components/ui/cascade-text";
+import { CONTENT_PT } from "../../data/content";
+import "./Nav.css";
 
-const tabs = [
-  { title: "Início", icon: Home, to: "/" },
-  { title: "Ecossistema", icon: Blocks, to: "/ecossistema" },
-  { title: "Sobre", icon: User, to: "/sobre" },
-  { title: "Validação", icon: TrendUp, to: "/validacao" },
-  { title: "Produto", icon: Briefcase, to: "/produto" },
-  { title: "Sustentabilidade", icon: Leaf, to: "/sustentabilidade" },
-  { title: "Blog", icon: FileText, to: "/blog" },
-  { title: "Preços", icon: DollarSign, to: "/precos" },
-  { title: "Arquitetura", icon: Cpu, to: "/arquitetura" },
-  { title: "Plugins", icon: Blocks, to: "/plugins" },
-  { title: "Casos", icon: ShieldCheck, to: "/casos-de-uso" },
-  { title: "Princípios", icon: Heart, to: "/principios" },
-  { title: "FAQ", icon: HelpCircle, to: "/faq" },
+const primaryRoutes = ["/produto", "/ecossistema", "/precos", "/blog"];
+const menuGroups = [
+  { pt: "AetherCore", en: "AetherCore", routes: ["/arquitetura", "/plugins", "/casos-de-uso", "/validacao"] },
+  { pt: "Exvorn", en: "Exvorn", routes: ["/sobre", "/principios", "/sustentabilidade", "/roadmap"] },
+  { pt: "Recursos", en: "Resources", routes: ["/faq", "/dossie", "/referencias", "/privacidade"] },
 ];
+const extraPages = [
+  { pt: "Roadmap", en: "Roadmap", to: "/roadmap" },
+  { pt: "Dossiê técnico", en: "Technical brief", to: "/dossie" },
+  { pt: "Referências", en: "References", to: "/referencias" },
+  { pt: "Privacidade", en: "Privacy", to: "/privacidade" },
+];
+
+const Brand = ({ name }) => (
+  <span className="ac-nav-brand">
+    <img src="/assets/img/brand/logo-aether.png" alt="" fetchPriority="high" decoding="async" />
+    {name}
+  </span>
+);
 
 const Nav = () => {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { t, language, setLanguage } = useTranslation();
@@ -37,29 +43,22 @@ const Nav = () => {
   const menuRef = useRef(null);
   const menuOpenRef = useRef(null);
   const menuCloseRef = useRef(null);
+  const moreId = useId();
+  const moreRef = useRef(null);
+  const moreButtonRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const BRAND = t.BRAND;
-  const NAV_LINKS = t.NAV_LINKS;
-  const FOOTER_LINKS = t.FOOTER_LINKS;
-
-  const translatedTabs = tabs.map((tab) => {
-    const link = NAV_LINKS.find((l) => l.to === tab.to);
-    return {
-      ...tab,
-      title: link ? link.label : tab.title,
-    };
-  });
-
-  const activeIndex = translatedTabs.findIndex((t) => {
-    if (t.to === "/") {
-      return location.pathname === "/";
-    }
-    if (t.to.startsWith("/#")) {
-      return location.pathname === "/" && location.hash === t.to.substring(1);
-    }
-    return location.pathname === t.to || location.pathname.startsWith(`${t.to}/`);
-  });
+  const isPt = language === "pt";
+  const navLabel = isPt ? "Menu principal" : "Main navigation";
+  const translatedTabs = CONTENT_PT.NAV_LINKS.map(({ to, label }) => ({
+    to,
+    title: t.NAV_LINKS.find((link) => link.to === to)?.label ?? label,
+  })).concat(extraPages.map((page) => ({ to: page.to, title: page[language] })));
+  const activeIndex = translatedTabs.findIndex(({ to }) => (
+    location.pathname === to || (to !== "/" && location.pathname.startsWith(`${to}/`))
+  ));
+  const currentRoute = translatedTabs[activeIndex]?.to;
+  const moreActive = menuGroups.some(({ routes }) => routes.includes(currentRoute));
 
   const updateHeader = useCallback((scrollY) => {
     const currentScrollY = Math.max(0, scrollY);
@@ -109,8 +108,30 @@ const Nav = () => {
 
   useEffect(() => {
     setOpen(false);
+    setMoreOpen(false);
     setHidden(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!moreOpen) return undefined;
+    const closeOutside = (event) => {
+      if (!moreRef.current?.contains(event.target)) setMoreOpen(false);
+    };
+    const closeWithEscape = (event) => {
+      if (event.key === "Escape") {
+        setMoreOpen(false);
+        moreButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", closeWithEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", closeWithEscape);
+    };
+  }, [moreOpen]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -149,20 +170,22 @@ const Nav = () => {
   }, [open]);
 
   useEffect(() => {
-    const desktopQuery = window.matchMedia?.("(min-width: 1280px)");
+    const desktopQuery = window.matchMedia?.("(min-width: 1024px)");
     if (!desktopQuery) return undefined;
 
-    const closeMenuAtDesktop = (event) => {
+    const closeInactiveMenu = (event) => {
       if (event.matches) setOpen(false);
+      else setMoreOpen(false);
     };
 
-    closeMenuAtDesktop(desktopQuery);
-    desktopQuery.addEventListener?.("change", closeMenuAtDesktop);
-    return () => desktopQuery.removeEventListener?.("change", closeMenuAtDesktop);
+    desktopQuery.addEventListener?.("change", closeInactiveMenu);
+    return () => desktopQuery.removeEventListener?.("change", closeInactiveMenu);
   }, []);
 
   const handleNavigate = (to) => {
     if (!to) return;
+    setMoreOpen(false);
+    setOpen(false);
     lenis?.start();
     if (to.startsWith("/#") || to.startsWith("#")) {
       const hash = to.startsWith("/#") ? to.substring(1) : to;
@@ -205,106 +228,114 @@ const Nav = () => {
     }
   };
 
+  const follow = (event, to) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    handleNavigate(to);
+  };
+
+  const menuLink = (to) => {
+    const tab = translatedTabs.find((item) => item.to === to);
+    return (
+      <Link
+        key={to}
+        to={to}
+        aria-current={to === currentRoute ? "page" : undefined}
+        data-testid={open ? `mobile-nav-${tab.title.toLowerCase()}` : undefined}
+        onClick={(event) => follow(event, to)}
+      >
+        {tab.title}
+      </Link>
+    );
+  };
+
+  const groups = menuGroups.map((group) => (
+    <div key={group.pt} className="ac-nav-group">
+      <span>{group[language]}</span>
+      {group.routes.map(menuLink)}
+    </div>
+  ));
+  const hideHeader = hidden && !open && !moreOpen;
+
   return (
     <>
       <ScrollProgress />
       <motion.header
-        initial={prefersReducedMotion ? false : { y: "-100%", opacity: 0 }}
-        animate={{ 
-          y: hidden && !open ? "-100%" : "0%",
-          opacity: hidden && !open ? 0 : 1
-        }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-0 inset-x-0 z-50"
+        initial={prefersReducedMotion ? false : { y: "-30%", opacity: 0 }}
+        animate={{ y: hideHeader ? "-100%" : "0%", opacity: hideHeader ? 0 : 1 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="ac-nav"
         data-testid="site-header"
-        data-nav-hidden={hidden && !open ? "true" : "false"}
-        data-nav-scrolled={scrolled ? "true" : "false"}
+        data-nav-hidden={hideHeader}
+        data-nav-scrolled={scrolled}
         onFocusCapture={() => setHidden(false)}
       >
-        <div className="nav-glass absolute inset-0 z-0 pointer-events-none" aria-hidden="true" />
-
-        <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 h-16 md:h-[72px] flex items-center justify-between">
-          <Link
-            to="/"
-            onClick={(event) => {
-              if (location.pathname === "/" && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-                event.preventDefault();
-                handleNavigate("/");
-              }
-            }}
-            className="flex items-center gap-2.5 group"
-            data-testid="brand-logo"
-          >
-            <img
-              src="/assets/img/brand/logo-aether.png"
-              alt="AetherCore"
-              fetchPriority="high"
-              decoding="async"
-              className="h-7 w-7 object-contain transition-transform duration-500 group-hover:rotate-[20deg] logo-invert"
-            />
-            <span className="flex items-baseline gap-2">
-              <TextReveal
-                text={BRAND.name}
-                as="span"
-                fontSize="15px"
-                className="font-medium tracking-tight"
-                style={{ padding: 0 }}
-                color="#211d18"
-                hoverColor="#0038FF"
-              />
-              <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
-                {BRAND.tagline}
-              </span>
-            </span>
+        <div className="ac-nav-bar">
+          <Link to="/" onClick={(event) => follow(event, "/")} data-testid="brand-logo">
+            <Brand name={t.BRAND.name} />
           </Link>
 
-          <div className="hidden xl:block shrink-0">
+          <nav className="ac-nav-links" aria-label={navLabel}>
             <ExpandableTabs
               tabs={translatedTabs}
-              activeTab={activeIndex !== -1 ? activeIndex : null}
-              onChange={(index) => {
-                if (index !== null && translatedTabs[index] && translatedTabs[index].to) {
-                  handleNavigate(translatedTabs[index].to);
-                }
-              }}
+              primaryRoutes={primaryRoutes}
+              className="ac-nav-primary"
+              activeTab={activeIndex === -1 ? null : activeIndex}
+              onChange={(index) => handleNavigate(translatedTabs[index]?.to)}
             />
-          </div>
+            <div ref={moreRef}>
+              <button
+                type="button"
+                className="ac-nav-more"
+                aria-expanded={moreOpen}
+                aria-controls={moreOpen ? moreId : undefined}
+                data-active={moreActive}
+                ref={moreButtonRef}
+                onClick={() => setMoreOpen((value) => !value)}
+              >
+                {isPt ? "Mais" : "More"}
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="1.6" />
+                </svg>
+              </button>
+              {moreOpen && (
+                <div className="ac-nav-panel" id={moreId} data-lenis-prevent>
+                  {groups}
+                </div>
+              )}
+            </div>
+          </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="ac-nav-actions">
             <button
               type="button"
-              onClick={() => setLanguage(language === "pt" ? "en" : "pt")}
-              className="font-mono text-[10px] font-bold text-zinc-400 hover:text-white px-2.5 py-1 rounded-full border border-orange-300/15 bg-orange-400/[0.035] hover:bg-orange-400/[0.08] hover:border-orange-200/30 transition-all duration-300"
-              aria-label={language === "pt" ? "Switch to English" : "Mudar para Português"}
+              onClick={() => setLanguage(isPt ? "en" : "pt")}
+              className="ac-nav-language"
+              aria-label={isPt ? "Switch to English" : "Mudar para Português"}
+              title={isPt ? "Switch to English" : "Mudar para Português"}
             >
-              {language === "pt" ? "EN" : "PT"}
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                <circle cx="12" cy="12" r="9.5" />
+                <ellipse cx="12" cy="12" rx="4.4" ry="9.5" />
+                <path d="M2.5 12h19" />
+              </svg>
+              <span key={language}>{language.toUpperCase()}</span>
             </button>
-
-            <Magnetic strength={0.4} className="hidden xl:inline-block">
-              <a
-                href="#cta"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavigate("/#cta");
-                }}
-                data-testid="nav-cta"
-                className="group inline-flex items-center gap-1.5 rounded-full border border-[#211d18] bg-[#211d18] !text-[#f7f4ec] px-4 py-2 text-sm font-medium shadow-[0_14px_30px_-14px_rgba(33,29,24,0.45)] hover:bg-[#0038FF] hover:border-[#0038FF] hover:shadow-[0_18px_38px_-12px_rgba(0,56,255,0.45)] transition-all duration-300 cursor-pointer"
-              >
-                {language === "pt" ? "Beta público" : "Public beta"}
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
-              </a>
-            </Magnetic>
+            <Link to="/#cta" onClick={(event) => follow(event, "/#cta")} data-testid="nav-cta" className="ac-nav-beta">
+              {isPt ? "Beta público" : "Public beta"}
+              <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
+            </Link>
             <button
               type="button"
               ref={menuOpenRef}
               onClick={() => setOpen(true)}
-              className="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#211d18]/20 text-[#211d18] hover:bg-[#211d18]/5 transition-colors"
+              className="ac-nav-toggle"
               data-testid="menu-open"
-              aria-label={language === "pt" ? "Abrir menu" : "Open menu"}
+              aria-label={isPt ? "Abrir menu" : "Open menu"}
               aria-expanded={open}
-              aria-controls={menuId}
+              aria-controls={open ? menuId : undefined}
             >
-              <Menu className="h-5 w-5" strokeWidth={1.5} />
+              <Menu size={26} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -314,64 +345,44 @@ const Nav = () => {
         {open && (
           <motion.div
             ref={menuRef}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
-            className="fixed inset-0 z-[70] bg-black/95 supports-[backdrop-filter]:backdrop-blur-lg xl:hidden overflow-y-auto"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.19 }}
+            className="ac-nav-mobile"
             data-testid="mobile-menu"
             data-lenis-prevent
             id={menuId}
             role="dialog"
             aria-modal="true"
-            aria-label="Menu principal"
+            aria-label={navLabel}
           >
-            <div className="flex items-center justify-between px-6 h-16 shrink-0">
-              <span className="text-[15px] font-medium tracking-tight">{BRAND.name}</span>
+            <div className="ac-nav-bar">
+              <Brand name={t.BRAND.name} />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 ref={menuCloseRef}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15"
+                className="ac-nav-toggle"
                 data-testid="menu-close"
-                aria-label={language === "pt" ? "Fechar menu" : "Close menu"}
+                aria-label={isPt ? "Fechar menu" : "Close menu"}
               >
-                <X className="h-5 w-5" strokeWidth={1.5} />
+                <X size={26} aria-hidden="true" />
               </button>
             </div>
-            <div className="px-6 pt-6 pb-12 flex flex-col gap-1">
-              {[...NAV_LINKS, ...FOOTER_LINKS].map((l, i) => (
-                <motion.div
-                  key={l.to + i}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={prefersReducedMotion ? { duration: 0 } : { delay: 0.05 * i }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOpen(false);
-                      handleNavigate(l.to);
-                    }}
-                    className="block w-full text-left py-3 text-2xl font-medium tracking-tight text-zinc-200 hover:text-white"
-                    data-testid={`mobile-nav-${l.label.toLowerCase()}`}
-                  >
-                    {l.label}
-                  </button>
-                </motion.div>
-              ))}
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  handleNavigate("/#cta");
-                }}
-                className="mt-6 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#211d18] bg-[#211d18] !text-[#f7f4ec] px-5 py-3 font-medium shadow-[0_14px_30px_-14px_rgba(33,29,24,0.45)]"
-                data-testid="mobile-nav-cta"
-              >
-                {language === "pt" ? "Beta público" : "Public beta"} <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-              </button>
-            </div>
+            <nav className="ac-nav-mobile-links" aria-label={navLabel}>
+              <div className="ac-nav-mobile-primary">{["/", ...primaryRoutes].map(menuLink)}</div>
+              {groups}
+            </nav>
+            <button
+              type="button"
+              onClick={() => handleNavigate("/#cta")}
+              className="ac-nav-beta"
+              data-testid="mobile-nav-cta"
+            >
+              {isPt ? "Falar sobre o beta" : "Ask about the beta"}
+              <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

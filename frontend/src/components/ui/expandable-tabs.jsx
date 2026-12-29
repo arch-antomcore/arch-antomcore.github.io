@@ -31,6 +31,7 @@ export function ExpandableTabs({
   activeColor = "text-white",
   onChange,
   activeTab,
+  primaryRoutes,
 }) {
   const [selected, setSelected] = React.useState(activeTab ?? null);
   const [hovered, setHovered] = React.useState(null);
@@ -70,7 +71,7 @@ export function ExpandableTabs({
 
   const handleKeyDown = (event) => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    const buttons = Array.from(outsideClickRef.current?.querySelectorAll("button:not(:disabled)") || []);
+    const buttons = Array.from(outsideClickRef.current?.querySelectorAll("button:not(:disabled), a[href]") || []);
     const currentIndex = buttons.indexOf(event.currentTarget);
     if (currentIndex < 0) return;
     event.preventDefault();
@@ -79,6 +80,33 @@ export function ExpandableTabs({
       : (currentIndex + (event.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length;
     buttons[nextIndex]?.focus();
   };
+
+  // Text navigation can surface a subset without renumbering the route list.
+  if (primaryRoutes) {
+    return (
+      <div ref={outsideClickRef} className={className}>
+        {primaryRoutes.map((to) => {
+          const index = tabs.findIndex((tab) => tab.to === to);
+          if (index < 0) return null;
+          return (
+            <a
+              key={to}
+              href={to}
+              aria-current={selectedIndex === index ? "page" : undefined}
+              onKeyDown={handleKeyDown}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                handleSelect(index);
+              }}
+            >
+              {tabs[index].title}
+            </a>
+          );
+        })}
+      </div>
+    );
+  }
 
   const Separator = () => (
     <div className="mx-1 h-[22px] w-[1px] bg-white/10" aria-hidden="true" />

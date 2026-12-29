@@ -17,9 +17,9 @@
   --aether-ultraviolet: var(--aether-blue);
   --aether-lumen: var(--aether-blue);
   --a-terracotta: var(--aether-blue);
-  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
-  --font-headline: "Arial Black", "SF Pro Display", "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --font-headline: var(--font-display);
   --font-code: "Azeret Mono", "SF Mono", ui-monospace, Consolas, monospace;
   --aether-surface: #f7f4ec;
   --aether-surface-solid: #f7f4ec;
@@ -47,12 +47,12 @@
 :focus-visible { outline-color: var(--aether-blue); }
 body { background: var(--paper); }
 button, input, select, textarea { font-family: inherit; }
-.aether-container { max-width: 1456px; padding-inline: 32px; }
+.aether-container { width: min(89%, 1560px); max-width: none; padding-inline: 0; }
 .aether-section { padding-block: clamp(40px, 5vw, 80px); }
 .aether-section-header { max-width: 920px; }
 .aether-section-title {
-  font-family: var(--font-headline); font-weight: 900;
-  font-size: clamp(1.85rem, 3.8vw, 3.75rem); line-height: 1.04;
+  font-family: var(--font-headline); font-weight: 650; text-transform: none;
+  font-size: clamp(1.85rem, 3.8vw, 3.75rem); line-height: 1.06;
   letter-spacing: -0.035em !important; text-wrap: balance;
   color: var(--ink); background: none; -webkit-text-fill-color: currentColor;
 }
@@ -64,45 +64,7 @@ button, input, select, textarea { font-family: inherit; }
 .aether-kicker > span { background: var(--aether-blue); }
 .text-gradient { background-image: none; -webkit-text-fill-color: currentColor; }
 .aether-font-display { font-family: var(--font-display); }
-.aether-font-display:is(h2,h3), h3.font-medium { font-weight: 800 !important; }
-
-/* Shared page covers with interactive tiles. */
-.reference-page-cover { padding-top: 116px; padding-bottom: 24px; }
-.reference-cover-panel {
-  position: relative; overflow: hidden;
-  border-radius: clamp(28px, 4vw, 58px); border: 2px solid var(--aether-blue);
-  padding: clamp(28px, 4vw, 58px); color: var(--card);
-  background-color: var(--aether-blue);
-  box-shadow: 0 20px 60px -30px rgb(0 56 255 / 45%);
-}
-.reference-cover-meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-right: 78px; }
-.reference-cover-kicker {
-  display: inline-flex; align-items: center; gap: 9px; border-radius: 999px;
-  padding: 8px 14px; max-width: 100%; background: rgb(247 244 236 / 74%); color: #08258f;
-  font: 700 10px/1.5 var(--font-code); text-transform: uppercase; letter-spacing: 0.14em;
-}
-.reference-cover-kicker > span { width: 9px; height: 9px; background: var(--aether-blue); border-radius: 50%; flex-shrink: 0; }
-.reference-cover-edition { font: 600 10px/1.5 var(--font-code); letter-spacing: 0.15em; color: rgb(247 244 236 / 75%); white-space: nowrap; }
-.reference-cover-arrow { position: absolute; width: 68px; height: 90px; right: 32px; top: 26px; color: var(--aether-lime); transform: rotate(10deg); }
-.reference-cover-title {
-  position: relative; max-width: 1200px; margin-top: 26px;
-  font-family: var(--font-headline); font-size: clamp(2.2rem, 5.4vw, 5rem); font-weight: 900;
-  text-transform: uppercase; line-height: 0.99; letter-spacing: -0.04em !important;
-  overflow-wrap: break-word; text-shadow: 6px 7px 0 #08258f;
-}
-.reference-cover-title > span { display: block; padding-block: 3px; }
-.reference-title-lime { color: var(--aether-lime); }
-.reference-title-paper { color: var(--card); }
-.reference-cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-top: 28px; }
-.reference-cover-lead { max-width: 720px; color: var(--card); font-size: clamp(15px, 1.2vw, 18px); line-height: 1.65; }
-.reference-cover-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; flex-shrink: 0; max-width: 400px; }
-.reference-action { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: 999px; padding: 14px 22px; min-height: 48px; font-size: 12px; font-weight: 700; transition: transform 180ms ease, background-color 180ms ease; }
-main .reference-action-primary { background: var(--aether-lime) !important; border-color: var(--aether-lime) !important; color: #08258f !important; box-shadow: none; }
-main .reference-action-primary:hover { background: var(--card) !important; border-color: var(--card) !important; }
-main .reference-action-secondary { background: #08258f !important; border-color: rgb(247 244 236 / 24%) !important; color: var(--card) !important; }
-main .reference-action-secondary:hover { background: #051a6e !important; }
-.reference-cover-rule { margin-top: 32px; border-top: 1px solid rgb(247 244 236 / 25%); text-align: right; }
-.reference-cover-rule > span { display: inline-block; padding-top: 14px; font: 600 9px var(--font-code); letter-spacing: 0.2em; color: var(--card); }
+.aether-font-display:is(h2,h3), h3.font-medium { font-weight: 680 !important; }
 
 /* Rounded paper cards and numbered editorial chapters. */
 :is(.aether-card, .aether-interactive-card, .aether-ui-card, .founder-card) { border-radius: 32px !important; }
@@ -158,7 +120,6 @@ main .reference-action-secondary:hover { background: #051a6e !important; }
 .modern-mobile-menu .menu__item { color: var(--ink-muted); }
 .modern-mobile-menu .menu__item.active { background: var(--aether-blue); color: #f7f4ec; }
 .modern-mobile-menu .menu__item.active .menu__icon { color: var(--aether-lime); }
-.aether-reel-heading { padding-right: 110px; }
 [data-testid="blog-post-read"] > div:first-child { background-color: var(--aether-blue) !important; }
 [data-testid="blog-post-read"] > div:first-child > div:first-child { color: var(--aether-lime) !important; font-family: var(--font-headline); }
 [data-testid="blog-post-read"] .aether-ui-badge { background: #08258f !important; color: var(--card) !important; }
@@ -192,22 +153,8 @@ main .reference-action-secondary:hover { background: #051a6e !important; }
 [data-testid="site-footer"] a:hover { color: var(--aether-blue); }
 [data-testid="site-footer"] .footer-grid-plane { opacity: 0.2; }
 
-@media (max-width: 1100px) {
-  .reference-cover-bottom { align-items: flex-start; flex-direction: column; gap: 24px; }
-  .reference-cover-actions { max-width: none; }
-}
 @media (max-width: 767px) {
-  .aether-container { padding-inline: 20px; }
-  .reference-page-cover { padding-top: 96px; padding-bottom: 12px; }
-  .reference-cover-meta { padding-right: 25px; }
-  .reference-cover-edition { display: none; }
-  .reference-cover-kicker { font-size: 8px; letter-spacing: 0.08em; padding: 7px 10px; }
-  .reference-cover-arrow { width: 32px; height: 44px; top: 22px; right: 12px; }
-  .reference-cover-title { font-size: clamp(1.8rem, 7.3vw, 3.6rem); text-shadow: 3px 4px #08258f; }
-  .reference-cover-actions { width: 100%; gap: 10px; }
-  .reference-cover-actions > *, .reference-cover-actions .reference-action { width: 100%; }
-  .reference-action { padding-inline: 16px; }
-  .aether-reel-heading { padding-right: 0; }
+  .aether-container { width: 90%; }
   #what-is-aether { padding-inline: 20px; }
   #what-is-aether > .aether-container { width: 100%; padding: 24px; }
   #what-is-aether .grid { gap: 14px; }

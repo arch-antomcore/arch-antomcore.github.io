@@ -10,6 +10,10 @@ Arquitetura: https://exvorn.tech/arquitetura
 Beta público: https://exvorn.tech/validacao
 Contato: business@exvorn.tech
 
+## Demonstração na página inicial
+
+A galeria reúne cinco capturas de tela do AetherCore e do Quintessence. A sequência de vendas em planilha é ilustrativa. A página não abre arquivos, não executa um modelo nem valida uma versão específica do aplicativo.
+
 ## O produto
 
 AetherCore é uma aplicação desktop para trabalho com arquivos. A interface em React/TypeScript se conecta a um runtime em Rust que coordena provedores, ferramentas, permissões e eventos. A configuração pode usar modelos locais via Ollama ou provedores externos. Disponibilidade, formatos e capacidades variam por integração.

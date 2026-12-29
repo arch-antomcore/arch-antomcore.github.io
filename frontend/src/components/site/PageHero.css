@@ -1,0 +1,217 @@
+.chapter-cover {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  padding-block: calc(88px + clamp(44px, 4vw, 78px)) 1.5rem;
+}
+
+.chapter-cover__page {
+  display: grid;
+  grid-template-columns: 63% 37%;
+  grid-template-areas:
+    "kicker orbit"
+    "title orbit"
+    "lead orbit"
+    "actions orbit"
+    "folio folio";
+  width: min(89%, 1560px);
+  margin-inline: auto;
+}
+
+.chapter-cover__kicker {
+  grid-area: kicker;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font: 600 clamp(0.7rem, 0.83vw, 0.81rem)/1.4 var(--font-code);
+  color: var(--aether-blue);
+}
+.chapter-cover__kicker::before {
+  content: "";
+  flex: none;
+  width: 0.85em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.chapter-cover__title {
+  grid-area: title;
+  margin-block: clamp(20px, 1.8vw, 32px) 0;
+  font: 650 clamp(2.5rem, 5.78vw, 6.3rem)/1 var(--font-display);
+  letter-spacing: -0.066em !important;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.chapter-cover__title > span {
+  display: block;
+  animation: chapter-rise 540ms var(--ease-out-expo) backwards;
+  animation-delay: calc(var(--line, 0) * 70ms);
+}
+.chapter-cover__title em {
+  color: var(--aether-blue);
+  font: italic 400 1.13em/0.96 "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.035em;
+}
+
+.chapter-cover__lead {
+  grid-area: lead;
+  max-width: 61ch;
+  margin-top: clamp(22px, 2vw, 32px);
+  font-size: clamp(1rem, 1.24vw, 1.2rem);
+  line-height: 1.55;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+  color: var(--ink-soft);
+}
+
+.chapter-cover__actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  margin-top: clamp(20px, 2vw, 32px);
+}
+.chapter-cover__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.024em;
+  transition: background-color 200ms, color 200ms;
+}
+.chapter-cover__action svg {
+  flex: none;
+  transition: transform 240ms var(--ease-out-expo);
+}
+.chapter-cover__action:hover { color: var(--aether-blue); }
+.chapter-cover__action:hover svg { transform: translateX(4px); }
+.chapter-cover__action--primary {
+  background: var(--aether-blue);
+  color: var(--card);
+  border-radius: 999px;
+  padding: 12px 22px;
+}
+.chapter-cover__action--primary:hover {
+  background: var(--ink);
+  color: var(--card);
+}
+.chapter-cover__action--primary:hover svg { transform: translate(2px, -2px); }
+.chapter-cover__action:focus-visible {
+  outline: 2px solid var(--aether-blue);
+  outline-offset: 4px;
+}
+
+.chapter-cover__folio {
+  grid-area: folio;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: clamp(40px, 4vw, 70px);
+  font: 500 0.67rem/1.5 var(--font-code);
+  color: var(--ink-muted);
+}
+.chapter-cover__folio::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.28;
+}
+.chapter-cover__folio span:first-child { order: -1; }
+
+.cover-orbit {
+  grid-area: orbit;
+  place-self: center;
+  width: 100%;
+  overflow: visible;
+}
+.cover-orbit__star, .cover-orbit__eyes, .cover-orbit__planet {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cover-orbit__star {
+  animation: orbit-arrive 680ms cubic-bezier(.26, 1.36, .4, 1) backwards;
+  transition: transform 520ms cubic-bezier(.26, 1.36, .4, 1);
+}
+.cover-orbit__planet { animation: orbit-arrive 350ms 460ms cubic-bezier(.26, 1.36, .4, 1) backwards; }
+.cover-orbit__line {
+  stroke-dasharray: 1;
+  animation: orbit-draw 520ms 220ms ease-out backwards;
+}
+.cover-orbit:hover .cover-orbit__eyes { animation: orbit-blink 300ms; }
+.cover-orbit:hover .cover-orbit__star { transform: rotate(22deg); }
+.cover-reader__paper {
+  transform-origin: 210px 230px;
+  transform: rotate(-4deg);
+  animation: paper-open 550ms 130ms var(--ease-out-expo) backwards;
+  transition: transform 450ms var(--ease-out-expo);
+}
+.cover-orbit:hover .cover-reader__paper { transform: translateY(11px) rotate(3deg); }
+.cover-team > g:nth-last-child(2) .cover-orbit__star { animation-delay: 110ms; }
+.cover-team > g:last-child .cover-orbit__star { animation-delay: 190ms; }
+.cover-team:hover > g:nth-last-child(2) .cover-orbit__star { transform: rotate(-28deg); }
+.cover-team:hover > g:last-child .cover-orbit__star { transform: translateY(-24px) rotate(12deg); }
+
+@keyframes paper-open {
+  from { opacity: 0; transform: translateY(24px) rotate(12deg) scale(0.84); }
+}
+@keyframes chapter-rise {
+  from { opacity: 0; transform: translateY(0.38em); }
+}
+@keyframes orbit-arrive {
+  from { opacity: 0; transform: rotate(-48deg) scale(0.6); }
+}
+@keyframes orbit-draw {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes orbit-blink {
+  42%, 56% { transform: scaleY(0.08); }
+}
+
+@supports (animation-timeline: view()) {
+  .cover-orbit {
+    animation: orbit-depart linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes orbit-depart {
+    to { transform: rotate(12deg) translateY(-8%); }
+  }
+}
+
+@media (max-width: 900px) {
+  .chapter-cover__page {
+    grid-template-areas:
+      "kicker orbit"
+      "title orbit"
+      "lead lead"
+      "actions actions"
+      "folio folio";
+  }
+}
+@media (max-width: 700px) {
+  .chapter-cover { padding-block: 90px 1rem; }
+  .chapter-cover__page {
+    width: 90%;
+    grid-template-columns: 68% 32%;
+    grid-template-areas:
+      "kicker orbit"
+      "title title"
+      "lead lead"
+      "actions actions"
+      "folio folio";
+  }
+  .cover-orbit { max-width: 140px; justify-self: end; }
+  .chapter-cover__title { margin-top: 10px; font-size: clamp(1.8rem, 9.3vw, 4rem); }
+  .chapter-cover__folio { margin-top: 28px; font-size: 0.6rem; gap: 12px; }
+}
+@media (max-width: 510px) {
+  .chapter-cover__actions { gap: 4px; }
+  .chapter-cover__actions .magnetic, .chapter-cover__action { width: 100%; text-align: center; }
+}

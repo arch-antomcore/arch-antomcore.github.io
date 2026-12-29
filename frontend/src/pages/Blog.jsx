@@ -5,7 +5,7 @@ import { GlassBlogCard } from "@/components/ui/glass-blog-card";
 import { BlogEventCarousel } from "@/components/blog/BlogEventCarousel";
 import { BLOG_POSTS } from "@/data/blogPosts";
 import CtaSection from "@/components/site/CtaSection";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import {
   Pagination,
   PaginationContent,
@@ -182,7 +182,7 @@ const Blog = () => {
   const TEXTS = {
     pt: {
       kicker: "ANÚNCIOS & ATUALIZAÇÕES",
-      lines: ["Notas de", "Lançamento da", "AetherCore."],
+      lines: ["Notas de", "lançamento do", "AetherCore."],
       lead: "Notas de engenharia e registros históricos do AetherCore. Cada publicação descreve o estado e as evidências disponíveis na época.",
       back: "Voltar",
       by: "Por",
@@ -249,6 +249,7 @@ const Blog = () => {
                 <div key={post.id} data-reveal="rise" data-reveal-index={index % 3} className="h-full">
                   <GlassBlogCard
                     title={title}
+                    readLabel={language === "en" ? "Read notes" : "Ler notas"}
                     excerpt={excerpt}
                     version={post.version}
                     author={post.author}
@@ -348,7 +349,7 @@ const Blog = () => {
             <div className="max-h-[85vh] overflow-y-auto" data-lenis-prevent>
               {/* Header Version Banner */}
               <div className="reference-blog-banner relative aspect-[21/9] w-full overflow-hidden bg-white flex items-center justify-center select-none border-b border-white/10">
-                <div className="text-black font-mono font-bold text-6xl tracking-tighter uppercase">
+                <div className="text-black font-mono font-bold text-4xl sm:text-6xl tracking-tighter text-center uppercase">
                   {selectedPost.version || "v1.0.0"}
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/20 to-transparent" />
@@ -385,9 +386,12 @@ const Blog = () => {
                     ))}
                   </div>
 
-                  <h2 className="text-2xl md:text-3xl font-medium tracking-tight text-white leading-snug">
+                  <DialogTitle className="text-2xl md:text-3xl font-medium tracking-tight text-white leading-snug">
                     {selectedTitle}
-                  </h2>
+                  </DialogTitle>
+                  <DialogDescription className="sr-only">
+                    {language === "en" && selectedPost.excerptEn ? selectedPost.excerptEn : selectedPost.excerpt}
+                  </DialogDescription>
 
                   {/* Metadata */}
                   <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-500 font-mono border-b border-white/5 pb-5">

@@ -13,6 +13,12 @@ const LABELS = {
   "plugins-conectores": ["Conectores", "Connectors"],
   "plugins-skills": ["Skills", "Skills"],
   "plugins-seguranca": ["Segurança", "Security"],
+  pricing: ["Preços", "Pricing"],
+  "precos-editorial": ["Planos", "Plans"],
+  "comparison-section": ["Comparação", "Comparison"],
+  funcionamento: ["Como funciona", "How it works"],
+  edicoes: ["Edições", "Editions"],
+  sustentavel: ["Sustentabilidade", "Sustainability"],
   "blog-posts": ["Artigos", "Articles"],
   configuracao: ["Configuração", "Configuration"],
 };
@@ -26,9 +32,10 @@ const titleFromId = (id, language) => {
 const isChapterElement = (element) => {
   const { id, tagName } = element;
   if (!id || id.includes(":") || /(?:^|-)title$/.test(id)) return false;
+  if (/-hero$/.test(id)) return false; // The intro already links to the cover.
   if (tagName === "SECTION") return true;
   if (Object.prototype.hasOwnProperty.call(LABELS, id)) return true;
-  return /(?:^|-)hero$|(?:^|-)compare$|(?:^|-)audience$|(?:^|-)editorial$|(?:^|-)cards$|^(?:projetos|pricing|pricing-extras|configuracao|blog-posts|plano)$/.test(id);
+  return /(?:^|-)compare$|(?:^|-)audience$|(?:^|-)editorial$|(?:^|-)cards$|^(?:projetos|pricing|pricing-extras|configuracao|blog-posts|plano)$/.test(id);
 };
 
 const getDiscoveredItems = (language) => {
@@ -178,14 +185,9 @@ const SectionRail = ({ items: providedItems }) => {
             data-cursor-text={language === "pt" ? "Ir" : "Jump"}
             aria-current={isActive ? "location" : undefined}
           >
-            <motion.span
-              initial={false}
-              animate={{ opacity: isActive ? 1 : 0, x: shouldReduceMotion || isActive ? 0 : 8 }}
-              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#211d18]/80 rounded-full bg-[#f4f1e8]/90 px-2.5 py-1 shadow-[0_6px_18px_-10px_rgba(33,29,24,0.4)] whitespace-nowrap"
-            >
+            <span className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 font-mono text-[10px] uppercase tracking-[0.22em] text-[#211d18]/80 rounded-full bg-[#f4f1e8]/90 px-2.5 py-1 shadow-[0_6px_18px_-10px_rgba(33,29,24,0.4)] whitespace-nowrap">
               {item.number} · {item.label}
-            </motion.span>
+            </span>
             <motion.span
               initial={false}
               animate={{
