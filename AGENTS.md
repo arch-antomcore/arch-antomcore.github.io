@@ -116,10 +116,13 @@ Regras:
   `--aether-gold`, sem par no app, foram removidos no fechamento de
   2026-12-28). Não recrie definição duplicada nem token fora do espelho
   sem recalcular contraste.
-- **Movimento reduzido**: `frontend/src/App.js` usa
-  `<MotionConfig reducedMotion="user">`, respeitando o
-  `prefers-reduced-motion` do visitante. Não volte para `"never"` e não
-  adicione animação que ignore essa preferência.
+- **Animações sempre ligadas** (decisão do Matheus, 2026-12-28, ao
+  ver o site sem elas): a composição do site é animada por desenho —
+  `frontend/src/App.js` usa `<MotionConfig reducedMotion="never">` e
+  `frontend/src/lib/motionPreference.js` responde sempre "animated",
+  sem consultar o `prefers-reduced-motion` do sistema. Não reintroduza
+  trava de movimento reduzido sem ordem expressa dele. Efeitos ainda
+  pausam fora da tela.
 - Tipografia do site (sistema/Arial Black/Azeret Mono nos tokens de
   fonte do `reference-theme.css`) diverge da do app por desenho — é o
   tratamento de marketing. Mudar fonte é decisão de design do Matheus,

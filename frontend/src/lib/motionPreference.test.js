@@ -13,7 +13,6 @@ import {
 let container;
 let root;
 let media;
-let onMediaChange;
 let mountCount;
 const value = () => container.querySelector('[data-testid="preference"]').textContent;
 const render = () => act(() => root.render(<Probe />));
@@ -24,14 +23,9 @@ beforeEach(() => {
   document.body.appendChild(container);
   root = createRoot(container);
   mountCount = 0;
-  onMediaChange = null;
   window.localStorage.clear();
   window.history.replaceState({}, "", "/");
-  media = {
-    matches: true,
-    addEventListener: jest.fn((event, listener) => { onMediaChange = listener; }),
-    removeEventListener: jest.fn(),
-  };
+  media = { matches: true, addEventListener: jest.fn(), removeEventListener: jest.fn() };
   window.matchMedia = jest.fn(() => media);
 });
 afterEach(() => {
@@ -45,18 +39,19 @@ function Probe() {
   const reduced = useReducedMotion();
   const preference = useMotionPreference();
   useEffect(() => { mountCount += 1; }, []);
-  return <output data-testid="preference">{reduced && preference.shouldReduceMotion ? "reduced" : preference.preference}</output>;
+  return <output data-testid="preference">{reduced ? "reduced" : preference.preference}</output>;
 }
 
-test("follows the system reduced-motion setting on first visit", () => {
+test("always animates on a first visit even when the system requests reduced motion", () => {
   render();
-  expect(getMotionPreference()).toBe("reduced");
-  expect(prefersReducedMotion()).toBe(true);
-  expect(value()).toBe("reduced");
+  expect(getMotionPreference()).toBe("animated");
+  expect(prefersReducedMotion()).toBe(false);
+  expect(value()).toBe("animated");
+  expect(window.matchMedia).not.toHaveBeenCalled();
 });
 
 test.each(["reduced", "system", "low", "light", "animated"])(
-  "ignores the legacy saved %s motion preference and follows the system",
+  "ignores the legacy saved %s motion preference and URL overrides",
   (preference) => {
     window.localStorage.setItem(MOTION_STORAGE_KEY, preference);
     window.localStorage.setItem("aether-motion-override", "low");
@@ -64,32 +59,38 @@ test.each(["reduced", "system", "low", "light", "animated"])(
     window.history.replaceState({}, "", "/?motion=low&experience=light");
     render();
     applyMotionPreferenceToDocument();
-    expect(getMotionPreference()).toBe("reduced");
-    expect(value()).toBe("reduced");
-    expect(document.documentElement.dataset.motionPreference).toBe("reduced");
-    expect(document.documentElement.dataset.motionSource).toBe("system");
+    expect(getMotionPreference()).toBe("animated");
+    expect(value()).toBe("animated");
+    expect(document.documentElement.dataset.motionPreference).toBe("animated");
+    expect(document.documentElement.dataset.motionSource).toBe("animated");
   },
 );
 
-test("updates when the system preference changes without remounting consumers", () => {
+test("does not subscribe to changes or remount consumers when legacy settings change", () => {
+  const addListener = jest.spyOn(window, "addEventListener");
   render();
-  expect(value()).toBe("reduced");
-  expect(mountCount).toBe(1);
-  media.matches = false;
-  act(() => onMediaChange?.());
+  act(() => {
+    window.localStorage.setItem(MOTION_STORAGE_KEY, "reduced");
+    window.dispatchEvent(new StorageEvent("storage", { key: MOTION_STORAGE_KEY }));
+    window.dispatchEvent(new Event("aether:motion-preference"));
+    setMotionPreference("reduced");
+  });
+  render();
   expect(value()).toBe("animated");
   expect(mountCount).toBe(1);
-  expect(media.addEventListener).toHaveBeenCalledWith("change", expect.any(Function));
+  expect(window.matchMedia).not.toHaveBeenCalled();
+  expect(media.addEventListener).not.toHaveBeenCalled();
+  expect(addListener).not.toHaveBeenCalled();
 });
 
-test("works without browser storage and reflects the current system setting", () => {
+test("works without browser storage and repairs stale document reduction state", () => {
   jest.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("blocked"); });
   jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("blocked"); });
-  document.documentElement.dataset.motionPreference = "animated";
-  document.documentElement.dataset.motionSource = "legacy";
+  document.documentElement.dataset.motionPreference = "reduced";
+  document.documentElement.dataset.motionSource = "system";
   render();
-  expect(() => setMotionPreference()).not.toThrow();
-  expect(value()).toBe("reduced");
-  expect(document.documentElement.dataset.motionPreference).toBe("reduced");
-  expect(document.documentElement.dataset.motionSource).toBe("system");
+  expect(() => setMotionPreference("system")).not.toThrow();
+  expect(value()).toBe("animated");
+  expect(document.documentElement.dataset.motionPreference).toBe("animated");
+  expect(document.documentElement.dataset.motionSource).toBe("animated");
 });

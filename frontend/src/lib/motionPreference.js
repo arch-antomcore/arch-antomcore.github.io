@@ -1,55 +1,26 @@
-import { useSyncExternalStore } from "react";
-
+// The website has one animated composition. System accessibility settings,
+// hardware hints and preferences left by older versions do not select a
+// different motion runtime. Individual effects still pause when out of view.
 export const MOTION_STORAGE_KEY = "aether-motion-preference";
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
-const getMediaQuery = () => {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return null;
-  return window.matchMedia(REDUCED_MOTION_QUERY);
-};
-
-const getReducedMotionSnapshot = () => getMediaQuery()?.matches === true;
-
-const subscribeToReducedMotion = (onChange) => {
-  const mediaQuery = getMediaQuery();
-  if (!mediaQuery) return () => {};
-
-  if (typeof mediaQuery.addEventListener === "function") {
-    mediaQuery.addEventListener("change", onChange);
-    return () => mediaQuery.removeEventListener("change", onChange);
-  }
-
-  if (typeof mediaQuery.addListener === "function") {
-    mediaQuery.addListener(onChange);
-    return () => mediaQuery.removeListener(onChange);
-  }
-
-  return () => {};
-};
-
-export const getMotionPreference = () =>
-  getReducedMotionSnapshot() ? "reduced" : "animated";
-
-export const prefersReducedMotion = getReducedMotionSnapshot;
+export const getMotionPreference = () => "animated";
+export const prefersReducedMotion = () => false;
 
 export function applyMotionPreferenceToDocument() {
   if (typeof document === "undefined") return;
-  const preference = getMotionPreference();
-  document.documentElement.dataset.motionPreference = preference;
-  document.documentElement.dataset.motionSource = "system";
+  document.documentElement.dataset.motionPreference = "animated";
+  document.documentElement.dataset.motionSource = "animated";
 }
 
-// Keep compatibility with older callers while following the current OS setting.
+// Retain compatibility with old callers without reading storage, installing
+// listeners or causing the application tree to remount.
 export const setMotionPreference = () => applyMotionPreferenceToDocument();
+export const useReducedMotion = () => false;
 
-export const useReducedMotion = () =>
-  useSyncExternalStore(subscribeToReducedMotion, getReducedMotionSnapshot, () => false);
+const motionPreference = Object.freeze({
+  preference: "animated",
+  shouldReduceMotion: false,
+  setMotionPreference,
+});
 
-export const useMotionPreference = () => {
-  const shouldReduceMotion = useReducedMotion();
-  return {
-    preference: shouldReduceMotion ? "reduced" : "animated",
-    shouldReduceMotion,
-    setMotionPreference,
-  };
-};
+export const useMotionPreference = () => motionPreference;
