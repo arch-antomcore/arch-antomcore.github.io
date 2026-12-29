@@ -98,7 +98,7 @@ export const ImageBand = ({ media, kicker, lines, caption, testId = "image-band"
           loading="lazy"
           decoding="async"
           style={{ scale: shouldReduceMotion ? 1 : scale, y: shouldReduceMotion ? 0 : imgY }}
-          className="absolute inset-0 h-full w-full object-cover grayscale-[45%] transition-[filter] duration-1000 ease-out group-hover:grayscale-0"
+          className="absolute inset-0 h-full w-full object-cover grayscale-[45%] motion-safe:transition-[filter] motion-safe:duration-1000 motion-safe:ease-out group-hover:grayscale-0"
         />
         {/* Ink wash + grain */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0b0a08]/85 via-[#0b0a08]/25 to-[#0b0a08]/40" />
@@ -112,10 +112,10 @@ export const ImageBand = ({ media, kicker, lines, caption, testId = "image-band"
               {lines.map((ln, i) => (
                 <motion.span
                   key={i}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
+                  whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: 0.15 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.15 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                   className={
                     ln.serif
                       ? "aether-font-serif mr-3 inline-block text-4xl italic text-[#0038FF] sm:text-5xl md:text-6xl"
@@ -145,34 +145,34 @@ export const ImageBand = ({ media, kicker, lines, caption, testId = "image-band"
    ------------------------------------------------------------ */
 const SHOWCASE = {
   pt: {
-    kicker: "Soberania física — 04",
-    meta: "//GLASS.OVER.METAL",
+    kicker: "Modelos no mesmo fluxo — 04",
+    meta: "//LOCAL.OR.CONNECTED",
     lines: [
-      { t: "A nuvem é", style: "solid" },
-      { t: "o computador", style: "stroke" },
-      { t: "dos outros.", style: "serif" },
+      { t: "Modelos à escolha.", style: "solid" },
+      { t: "locais ou conectados.", style: "stroke" },
+      { t: "no workspace.", style: "serif" },
     ],
-    sub: "O AetherCore devolve a inteligência para onde seus dados sempre deveriam ter ficado: dentro da sua própria infraestrutura, atrás da sua própria porta.",
+    sub: "Reúna arquivos, ferramentas e modelos locais ou provedores externos no mesmo workspace. Com modelo e endpoint locais configurados, a inferência pode ocorrer no dispositivo; ao usar um serviço externo, o conteúdo incluído no pedido segue para esse serviço. A continuidade da mesma tarefa entre provedores ainda está em validação.",
     stats: [
-      { v: "0 BYTES", k: "enviados para fora" },
-      { v: "100%", k: "no seu hardware" },
-      { v: "24/7", k: "funciona offline" },
+      { v: "LOCAL", k: "inferência pode ocorrer com modelo e endpoint locais" },
+      { v: "EXTERNO", k: "com provedor externo escolhido" },
+      { v: "WORKSPACE", k: "arquivos e ferramentas" },
     ],
     cta: "Conhecer a arquitetura",
   },
   en: {
-    kicker: "Physical sovereignty — 04",
-    meta: "//GLASS.OVER.METAL",
+    kicker: "Models in one workflow — 04",
+    meta: "//LOCAL.OR.CONNECTED",
     lines: [
-      { t: "The cloud is", style: "solid" },
-      { t: "someone else's", style: "stroke" },
-      { t: "computer.", style: "serif" },
+      { t: "Models to choose from.", style: "solid" },
+      { t: "local or connected.", style: "stroke" },
+      { t: "in one workspace.", style: "serif" },
     ],
-    sub: "AetherCore brings intelligence back to where your data should have always lived: inside your own infrastructure, behind your own door.",
+    sub: "Bring files, tools, and local models or external providers into one workspace. With a local model and endpoint configured, inference may run on-device; when you choose an external service, the content included in the request is sent to that service. Continuing the same task across providers is still being validated.",
     stats: [
-      { v: "0 BYTES", k: "sent outside" },
-      { v: "100%", k: "on your hardware" },
-      { v: "24/7", k: "works offline" },
+      { v: "LOCAL", k: "inference may run with a local model and endpoint" },
+      { v: "EXTERNAL", k: "with an external provider selected" },
+      { v: "WORKSPACE", k: "files and tools" },
     ],
     cta: "Explore the architecture",
   },
@@ -212,7 +212,7 @@ export const GlassShowcase = () => {
           {/* Meta strip */}
           <div className="flex items-center justify-between border-b border-white/15 pb-5">
             <span className="flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-[#f7f4ec]/70">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0038FF]" />
+              <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-[#0038FF]" />
               {c.kicker}
             </span>
             <span className="hidden font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-[#f7f4ec]/40 md:block">
@@ -223,18 +223,18 @@ export const GlassShowcase = () => {
           {/* Statement */}
           <motion.div
             className="py-14 md:py-20"
-            initial="hidden"
-            whileInView="visible"
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView={shouldReduceMotion ? undefined : "visible"}
             viewport={{ once: true, amount: 0.2 }}
           >
             {c.lines.map((ln, i) => (
               <div key={i} className="overflow-hidden">
                 <motion.span
                   variants={{
-                    hidden: { y: "105%" },
+                    hidden: { y: shouldReduceMotion ? 0 : "105%" },
                     visible: {
                       y: 0,
-                      transition: { duration: 0.95, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] },
+                      transition: shouldReduceMotion ? { duration: 0 } : { duration: 0.95, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] },
                     },
                   }}
                   className={`aether-showcase-line ${ln.style === "serif" ? "aether-showcase-line--accent" : ""}`}
@@ -245,11 +245,11 @@ export const GlassShowcase = () => {
             ))}
             <motion.p
               variants={{
-                hidden: { opacity: 0, y: 24 },
+                hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
                 visible: {
                   opacity: 1,
                   y: 0,
-                  transition: { duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] },
+                  transition: shouldReduceMotion ? { duration: 0 } : { duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] },
                 },
               }}
               className="mt-8 max-w-xl text-base leading-relaxed text-[#f7f4ec]/70 md:text-lg"
@@ -262,10 +262,10 @@ export const GlassShowcase = () => {
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <motion.div
               className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-3 md:max-w-2xl"
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
+              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
               {c.stats.map((s, i) => (
                 <div

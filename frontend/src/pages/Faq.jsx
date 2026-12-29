@@ -22,7 +22,7 @@ const Faq = () => {
         lines={FAQ.title}
         lead={FAQ.lead}
         primary={{ 
-          label: language === "en" ? "Request early access" : "Solicitar acesso antecipado", 
+          label: language === "en" ? "Follow the public beta" : "Acompanhar o beta público",
           to: "/#cta" 
         }}
         secondary={{ 

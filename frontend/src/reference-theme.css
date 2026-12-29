@@ -5,10 +5,10 @@
   --paper-deep: #eae6db;
   --card: #f7f4ec;
   --ink: #211d18;
-  --ink-soft: #36332e;
-  --ink-muted: #5b5851;
-  --ink-faint: #6a665e;
-  --ink-ghost: #777268;
+  --ink-soft: #2c291e; /* mirrors AetherCore --a-text-soft (light) */
+  --ink-muted: #575346; /* mirrors AetherCore --a-text-muted (light) */
+  --ink-faint: #5d584b; /* mirrors AetherCore --a-text-faint (light) */
+  --ink-ghost: #605b4e; /* mirrors AetherCore --a-text-ghost (light); AA >= 5.43:1 on paper/card/paper-deep (was #777268: 4.23/4.35/3.83) */
   --aether-blue: #0038ff;
   --aether-blue-deep: #08258f;
   --aether-lime: #ccff00;
@@ -155,7 +155,7 @@ main .reference-action-secondary:hover { background: #051a6e !important; }
 [data-testid="section-rail"] a { position: relative; justify-content: center; width: 16px; min-height: 16px; }
 [data-testid="section-rail"] a > span:first-child { position: absolute; right: 24px; pointer-events: none; }
 .modern-mobile-menu { background: #f7f4ec; border-color: rgb(0 56 255 / 16%); box-shadow: 0 10px 32px -14px rgb(8 37 143 / 28%); }
-.modern-mobile-menu .menu__item { color: #5b5851; }
+.modern-mobile-menu .menu__item { color: var(--ink-muted); }
 .modern-mobile-menu .menu__item.active { background: var(--aether-blue); color: #f7f4ec; }
 .modern-mobile-menu .menu__item.active .menu__icon { color: var(--aether-lime); }
 .aether-reel-heading { padding-right: 110px; }
