@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Container, Kicker } from "@/components/site/primitives";
+import { useReducedMotion } from "@/lib/motionPreference";
 
 /**
  * Numbered reading cards. The number establishes the sequence; the content
@@ -8,6 +9,7 @@ import { Container, Kicker } from "@/components/site/primitives";
  */
 
 const EditorialChapters = ({ items = [], leftLabel }) => {
+  const shouldReduceMotion = useReducedMotion();
   if (!items.length) return null;
 
   return (
@@ -17,10 +19,10 @@ const EditorialChapters = ({ items = [], leftLabel }) => {
           return (
             <motion.article
               key={it.n || it.t || i}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 40 }}
+              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
               className="editorial-chapter group grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 transition-colors duration-500"
               data-testid={`editorial-chapter-${i}`}
             >

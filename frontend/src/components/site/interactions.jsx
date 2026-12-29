@@ -25,7 +25,11 @@ const serverIsVisible = () => true;
 
 // All buttons/cards share one browser listener. Rendering the animated state
 // immediately also avoids mounting a static headline before its first effect.
-export const useMotionBudget = () => useSyncExternalStore(subscribeVisibility, pageIsVisible, serverIsVisible);
+export const useMotionBudget = () => {
+  const pageVisible = useSyncExternalStore(subscribeVisibility, pageIsVisible, serverIsVisible);
+  const shouldReduceMotion = useReducedMotion();
+  return pageVisible && !shouldReduceMotion;
+};
 
 /* Thin scroll-progress bar fixed at the very top of the viewport */
 export const ScrollProgress = () => {

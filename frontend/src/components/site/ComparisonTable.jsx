@@ -20,7 +20,7 @@ const ComparisonRow = ({ row, index, language }) => (
       </div>
       <div className="md:col-span-5 md:col-start-8 md:pl-4">
         <span className="mb-2 block font-mono text-[9px] uppercase tracking-[0.18em] text-[#0038FF]">
-          {language === "en" ? "AetherCore beta" : "AetherCore beta"}
+          {language === "en" ? "AetherCore · public beta" : "AetherCore · beta público"}
         </span>
         <p className="text-sm leading-relaxed text-[#211d18]/80">{row.aether}</p>
       </div>
@@ -40,8 +40,8 @@ const ComparisonTable = () => {
         <Reveal className="mt-8">
           <div className="rounded-2xl border border-[#0038FF]/15 bg-[#0038FF]/[0.035] p-5 text-sm leading-relaxed text-[#211d18]/65 md:p-6">
             {language === "en"
-              ? "This is an architecture-level guide, not a security or legal assessment of any provider. Data handling varies by service, model, settings, and contract. AetherCore is in beta; its integrations and boundaries still require validation."
-              : "Este guia compara caminhos de arquitetura; não é uma avaliação jurídica ou de segurança de nenhum provedor. O tratamento de dados varia conforme serviço, modelo, configuração e contrato. O AetherCore está em beta e suas integrações e fronteiras ainda precisam de validação."}
+              ? "This is an architecture-level guide, not a security or legal assessment of any provider. Data handling varies by service, model, settings, and contract. AetherCore's public beta is still in preparation; its integrations and boundaries require validation."
+              : "Este guia compara caminhos de arquitetura; não é uma avaliação jurídica ou de segurança de nenhum provedor. O tratamento de dados varia conforme serviço, modelo, configuração e contrato. O beta público do AetherCore ainda está em preparação; suas integrações e fronteiras precisam de validação."}
           </div>
         </Reveal>
 

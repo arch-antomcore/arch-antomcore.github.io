@@ -20,7 +20,7 @@ const Produto = () => {
           lines={PRODUTO.title}
           lead={PRODUTO.lead}
           ghostWord={language === "en" ? "Product" : "Produto"}
-          primary={{ label: language === "en" ? "Request early access" : "Solicitar acesso antecipado", to: "/#cta" }}
+          primary={{ label: language === "en" ? "Follow the public beta" : "Acompanhar o beta público", to: "/#cta" }}
           secondary={{ label: language === "en" ? "View architecture" : "Ver arquitetura", to: "/arquitetura" }}
         />
       </div>
@@ -56,7 +56,7 @@ const Produto = () => {
                   className={`flex h-full flex-col rounded-[28px] p-7 md:p-8 transition-all duration-500 border ${
                     i === 1
                       ? "design-blue-panel bg-[#08258f] text-[#f4f1e8] border-[#08258f] hover:border-[#0038FF]"
-                      : "bg-[#fbf9f2] text-[#211d18] border-[#211d18]/10 hover:border-[#0038FF] hover:-translate-y-1"
+                      : "bg-[var(--card)] text-[#211d18] border-[#211d18]/10 hover:border-[#0038FF] hover:-translate-y-1"
                   }`}
                 >
                   <div className="flex items-baseline gap-3">
@@ -107,7 +107,7 @@ const Produto = () => {
 
               return (
                 <Reveal key={c.t} delay={i * 0.08}>
-                  <SpotlightCard as="article" cursorText={c.t} className="flex h-full flex-col rounded-[28px] bg-[#fbf9f2] border border-[#211d18]/10 p-8 hover:border-[#0038FF] hover:-translate-y-1 transition-all duration-500">
+                  <SpotlightCard as="article" cursorText={c.t} className="flex h-full flex-col rounded-[28px] bg-[var(--card)] border border-[#211d18]/10 p-8 hover:border-[#0038FF] hover:-translate-y-1 transition-all duration-500">
                     <div className="flex items-center gap-3">
                       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0038FF]/10 text-[#0038FF]">
                         <IconComponent className="h-5 w-5" strokeWidth={2} />

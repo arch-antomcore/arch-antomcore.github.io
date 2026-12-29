@@ -1,6 +1,6 @@
-import React, { useEffect, useLayoutEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { applyMotionPreferenceToDocument } from "@/lib/motionPreference";
+import { applyMotionPreferenceToDocument, useReducedMotion } from "@/lib/motionPreference";
 import { ReactLenis, useLenis } from "lenis/react";
 import Nav from "@/components/site/Nav";
 import Footer from "@/components/site/Footer";
@@ -28,9 +28,10 @@ const LENIS_OPTIONS = {
 const SiteContent = ({ lenis = null, previousNavigation }) => {
   const { pathname, hash, key: locationKey } = useLocation();
   const { language } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => initGsapReveals(), []);
-  useEffect(() => initScrollAnimations(), []);
+  useEffect(() => initGsapReveals(), [shouldReduceMotion]);
+  useEffect(() => initScrollAnimations(), [shouldReduceMotion]);
 
   useEffect(() => {
     applyRouteSeo(pathname, language);
@@ -40,7 +41,9 @@ const SiteContent = ({ lenis = null, previousNavigation }) => {
     // Router gives repeated visits to the same URL a new key. That includes
     // the mobile dock and links to an already-current section.
     const navigation = `${pathname}${hash}:${locationKey}`;
-    if (previousNavigation.current === navigation) return undefined;
+    // If reduced motion turns on during an in-flight hash scroll, Lenis is
+    // recreated below. Re-run this hash once so the target lands immediately.
+    if (previousNavigation.current === navigation && !shouldReduceMotion) return undefined;
     if (hash) {
       let retries = 0;
       let retryTimer;
@@ -57,8 +60,8 @@ const SiteContent = ({ lenis = null, previousNavigation }) => {
             lenis.resize();
             lenis.scrollTo(el, {
               offset: -80,
-              duration: 1.2,
-              immediate: false,
+              duration: shouldReduceMotion ? 0 : 1.2,
+              immediate: shouldReduceMotion,
               force: true,
             });
           } else {
@@ -77,7 +80,7 @@ const SiteContent = ({ lenis = null, previousNavigation }) => {
     if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo({ top: 0, behavior: "auto" });
     return undefined;
-  }, [pathname, hash, locationKey, lenis, previousNavigation]);
+  }, [pathname, hash, locationKey, lenis, previousNavigation, shouldReduceMotion]);
 
   useEffect(() => {
     document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
@@ -136,11 +139,20 @@ const SmoothSiteContent = ({ previousNavigation }) => {
 
 const CinematicRuntime = () => {
   const previousNavigation = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+  const lenisOptions = useMemo(
+    () => ({
+      ...LENIS_OPTIONS,
+      anchors: !shouldReduceMotion,
+      smoothWheel: !shouldReduceMotion,
+    }),
+    [shouldReduceMotion],
+  );
 
-  useLayoutEffect(() => applyMotionPreferenceToDocument(), []);
+  useLayoutEffect(() => applyMotionPreferenceToDocument(), [shouldReduceMotion]);
 
   return (
-    <ReactLenis root options={LENIS_OPTIONS}>
+    <ReactLenis key={shouldReduceMotion ? "reduced-motion" : "full-motion"} root options={lenisOptions}>
       <SmoothSiteContent previousNavigation={previousNavigation} />
     </ReactLenis>
   );
