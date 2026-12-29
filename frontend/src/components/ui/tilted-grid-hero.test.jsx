@@ -93,15 +93,13 @@ describe("curved screenshot reel", () => {
     expect(tiles().map((tile) => tile.querySelector("img").getAttribute("src"))).toEqual(initialSources);
   });
 
-  it("pauses and resumes when the system motion preference changes", () => {
+  it("keeps the band moving when the system motion preference changes", () => {
     render();
-    expect(reel().dataset.carouselState).toBe("playing");
     act(() => { preference.matches = true; preferenceListeners.forEach((listener) => listener()); });
-    expect(reel().dataset.carouselState).toBe("paused");
-    expect(tiles().every((tile) => tile.style.animationPlayState === "paused")).toBe(true);
+    expect(reel().dataset.carouselState).toBe("playing");
+    expect(tiles().length).toBeGreaterThan(1);
     act(() => { preference.matches = false; preferenceListeners.forEach((listener) => listener()); });
     expect(reel().dataset.carouselState).toBe("playing");
-    expect(tiles().every((tile) => tile.style.animationPlayState === "running")).toBe(true);
   });
 
   it("keeps the explicit pause state when responsive geometry changes", () => {
@@ -115,19 +113,16 @@ describe("curved screenshot reel", () => {
     expect(tiles().every((tile) => tile.style.animationPlayState === "running")).toBe(true);
   });
 
-  it("uses the system preference and ignores legacy saved motion settings", () => {
-    preference.matches = false;
+  it("ignores both system reduction and old saved reduction settings", () => {
+    preference.matches = true;
     window.localStorage.setItem(MOTION_STORAGE_KEY, "reduced");
     render();
     expect(reel().dataset.carouselState).toBe("playing");
+    act(() => setMotionPreference("animated"));
+    expect(reel().dataset.carouselState).toBe("playing");
     act(() => setMotionPreference("reduced"));
     expect(reel().dataset.carouselState).toBe("playing");
-
-    act(() => { preference.matches = true; preferenceListeners.forEach((listener) => listener()); });
-    expect(reel().dataset.carouselState).toBe("paused");
-    act(() => setMotionPreference("animated"));
-    expect(reel().dataset.carouselState).toBe("paused");
     act(() => setMotionPreference("system"));
-    expect(reel().dataset.carouselState).toBe("paused");
+    expect(reel().dataset.carouselState).toBe("playing");
   });
 });

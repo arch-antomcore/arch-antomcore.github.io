@@ -210,11 +210,7 @@ const Blog = () => {
     if (nextPage === currentPage) return;
     setCurrentPage(nextPage);
     requestAnimationFrame(() => {
-      const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-      postsAnchorRef.current?.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "start",
-      });
+      postsAnchorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   };
 

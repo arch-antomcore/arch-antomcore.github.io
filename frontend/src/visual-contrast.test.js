@@ -95,9 +95,11 @@ describe("reference theme tokens mirror AetherCore", () => {
     expect(indexCss).not.toContain("--aether-gold");
   });
 
-  it("honors the system reduced-motion preference", () => {
+  it("keeps the site animated composition (Matheus decision, 2026-12-28)", () => {
     const app = fs.readFileSync(path.join(__dirname, "App.js"), "utf8");
-    expect(app).toContain('reducedMotion="user"');
-    expect(app).not.toContain('reducedMotion="never"');
+    expect(app).toContain('reducedMotion="never"');
+    const motion = fs.readFileSync(path.join(__dirname, "lib", "motionPreference.js"), "utf8");
+    expect(motion).toContain('getMotionPreference = () => "animated"');
+    expect(indexCss).not.toContain("prefers-reduced-motion");
   });
 });
